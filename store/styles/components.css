@@ -915,3 +915,50 @@ html:has(.basket[open]) {
     width: 400px;
   }
 }
+
+/* The button that stands in for the chat widget. Same size, place and colours as the widget's. */
+.chat-button {
+  position: fixed;
+  right: var(--s-4);
+  bottom: calc(var(--s-4) + var(--chat-offset, 0px));
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--s-7);
+  padding: 0 20px 0 var(--s-4);
+  border: 0;
+  border-radius: var(--s-5);
+  background: var(--pine);
+  color: var(--page);
+  font-weight: var(--w-medium);
+}
+
+.chat-button:hover,
+.chat-button:active {
+  background: color-mix(in srgb, var(--pine) 75%, black);
+}
+
+.chat-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.chat-button .icon {
+  stroke-width: 1.5;
+}
+
+@media (max-width: 767px) {
+  .chat-button {
+    width: var(--s-7);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .chat-button__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

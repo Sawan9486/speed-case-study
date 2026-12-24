@@ -11,9 +11,8 @@ const sizes = [
   { width: 390, height: 844 },
 ];
 
-// Two things are allowed to differ: the demo bar says which version it is, and the simulated chat
-// button exists only where the vendor scripts are loaded.
-const ignore = '.demo-bar p, .rlchat-launcher { visibility: hidden !important; }';
+// One thing is allowed to differ: the demo bar says which version it is.
+const ignore = '.demo-bar p { visibility: hidden !important; }';
 
 async function open(page: Page, base: string, path: string) {
   await page.emulateMedia({ reducedMotion: 'reduce' });

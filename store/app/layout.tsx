@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { ChatButton } from '@/components/ChatButton';
 import { IconSprite } from '@/components/Icon';
 import { env } from '@/lib/env';
 import '../styles/tokens.css';
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
-        <script src={`${env.vendorOrigin}/chat.js`} data-theme="pine" />
+        <ChatButton />
         {/* After the page has loaded and the browser has nothing better to do. */}
         <Script src={`${env.vendorOrigin}/analytics.js`} strategy="lazyOnload" />
       </body>

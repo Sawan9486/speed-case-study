@@ -61,6 +61,34 @@ test.describe('simulated vendor scripts', () => {
     expect(await context.cookies()).toEqual([]);
   });
 
+  test('the chat is fetched only when somebody wants it', async ({ page }) => {
+    const chat: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('/chat')) chat.push(r.url());
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(chat).toEqual([]);
+    await page.getByRole('button', { name: 'Questions? Ask us' }).click();
+    await expect(page.getByRole('dialog', { name: 'Ask Rowe & Lind' })).toBeVisible({
+      timeout: 1000,
+    });
+    expect(chat).toHaveLength(2);
+    // The real button has taken the place of the stand-in.
+    await expect(page.locator('.chat-button')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Questions? Ask us' })).toHaveCount(1);
+  });
+
+  test('the chat button can be tried again when the vendor was down', async ({ page }) => {
+    await page.route('**/chat.js', (route) => route.abort());
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const button = page.getByRole('button', { name: 'Questions? Ask us' });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-busy', 'false');
+    await page.unroute('**/chat.js');
+    await button.click();
+    await expect(page.getByRole('dialog', { name: 'Ask Rowe & Lind' })).toBeVisible();
+  });
+
   test('the chat opens, answers to the keyboard and sends nothing', async ({ page }) => {
     await page.goto('/shop/living', { waitUntil: 'networkidle' });
     const launcher = page.getByRole('button', { name: 'Questions? Ask us' });
