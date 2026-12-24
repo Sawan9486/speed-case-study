@@ -746,7 +746,7 @@ export default function StyleguidePage() {
       <Section
         id="icons"
         title="Icons"
-        intro="The 12 Lucide icons the store uses, at 20 px, from the full Lucide icon font."
+        intro="The 12 Lucide icons the store uses, at 20 px, from one small sprite in the page."
       >
         <ul className="sg-icons sg-list">
           {(Object.keys(iconBodies) as IconName[]).map((name) => (

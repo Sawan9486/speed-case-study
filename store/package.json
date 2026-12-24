@@ -14,7 +14,6 @@
     "test:parity": "bash scripts/parity.sh",
     "fonts": "node scripts/copy-fonts.mjs",
     "icons": "node scripts/gen-icons.mjs",
-    "icons:font": "node scripts/copy-lucide-font.mjs",
     "images": "node scripts/build-images.ts"
   },
   "dependencies": {

@@ -11,7 +11,6 @@ const published: Record<string, string> = {
   'slick/slick.css': 'de1e399b07289f3b0a8d35142e363e128124a1185770e214e25e58030dad48e5',
   'slick/slick-theme.css': '7adaf08052c6a6a0f8a0d0055b4f191fd07389fe41c972b69573472b2ecb406a',
   'animate/animate.min.css': '5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f',
-  'lucide/lucide.css': '6cbba06c4d40b355bf9d5ae1ac5fcbe9beb3cf6f360d7f482fb6817ec37346b3',
 };
 
 describe('files from other projects', () => {

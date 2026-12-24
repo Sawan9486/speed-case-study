@@ -3,22 +3,21 @@
  * [data-force] shows a hover, pressed or focus state statically on /styleguide.
  */
 
-/* Icon: one character from the full Lucide icon font, 20 px. SLOW_PATTERNS.md S8. */
-i.icon {
-  display: block;
+/* Icon: Lucide, 20 px, with the 2 px stroke Lucide draws at 24 px */
+.icon {
   width: var(--icon);
   height: var(--icon);
   flex: none;
-  font-size: var(--icon);
-  font-weight: var(--w-regular);
-  line-height: 1;
-  letter-spacing: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.icon::before {
-  /* Not block: a link would underline its arrow. */
-  display: inline-block;
-  vertical-align: top;
+/* The drawings themselves are never shown, only their copies. */
+.icon-sprite {
+  display: none;
 }
 
 /* Button */

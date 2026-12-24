@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { IconSprite } from '@/components/Icon';
 import { env } from '@/lib/env';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -28,7 +29,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link rel="stylesheet" href="/theme/legacy-theme.css" />
         <link rel="stylesheet" href="/vendor/animate/animate.min.css" />
-        <link rel="stylesheet" href="/vendor/lucide/lucide.css" />
         <link rel="stylesheet" href="/vendor/slick/slick.css" />
         <link rel="stylesheet" href="/vendor/slick/slick-theme.css" />
         <script src="/vendor/jquery/jquery-3.7.1.min.js" />
@@ -36,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script src={`${env.vendorOrigin}/analytics.js`} />
       </head>
       <body>
+        <IconSprite />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

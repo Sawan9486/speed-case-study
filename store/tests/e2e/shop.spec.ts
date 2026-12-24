@@ -263,7 +263,7 @@ test.describe('header and other pages', () => {
     await visit(page, '/');
     await page.getByRole('button', { name: 'Next products' }).click();
     await expect(page.locator('.carousel .card').first()).toBeVisible();
-    await expect(page.locator('.carousel [aria-hidden="true"]:not(i)')).toHaveCount(0);
+    await expect(page.locator('.carousel [aria-hidden="true"]:not(svg)')).toHaveCount(0);
   });
 
   test('the 404 page answers 404 and links to all four categories', async ({ page }) => {
@@ -436,12 +436,8 @@ test.describe('fonts', () => {
     await page.evaluate(() => document.fonts.ready);
     expect(files.size).toBe(3);
     expect(bytes).toBeLessThan(90_000);
-    const waits = await page.evaluate(() =>
-      [...document.fonts]
-        .filter((f) => f.family.replaceAll('"', '') !== 'lucide' && f.display === 'block')
-        .map((f) => f.family),
-    );
-    expect(waits).toEqual([]);
+    const styles = await page.evaluate(() => [...document.fonts].map((f) => f.display));
+    expect(styles).not.toContain('block');
   });
 
   test('the stand-in fonts take the same room, so no heading or paragraph moves', async ({
