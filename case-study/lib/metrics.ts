@@ -1,0 +1,109 @@
+import type { Delta, SummaryMetric } from '../../measure/schema.ts';
+import type { MetricKind } from './format';
+
+type Metric = {
+  name: string;
+  short: string;
+  kind: MetricKind;
+  gloss: string;
+  /** Google's published limits: up to the first is good, above the second is poor. */
+  limits?: [good: number, poor: number];
+};
+
+/** Names and glosses from docs/DEMO_DATA.md section 5. */
+export const metrics: Partial<Record<SummaryMetric, Metric>> = {
+  lcpMs: {
+    name: 'Largest Contentful Paint',
+    short: 'LCP',
+    kind: 'seconds',
+    gloss: 'When the biggest thing on screen, usually the main photo, finishes loading',
+    limits: [2500, 4000],
+  },
+  cls: {
+    name: 'Cumulative Layout Shift',
+    short: 'CLS',
+    kind: 'cls',
+    gloss: 'How much the page jumps around while it loads',
+    limits: [0.1, 0.25],
+  },
+  inpMs: {
+    name: 'Interaction to Next Paint, scripted taps',
+    short: 'INP (lab)',
+    kind: 'millis',
+    gloss: 'How long the page takes to respond when you tap something',
+    limits: [200, 500],
+  },
+  tbtMs: {
+    name: 'Total Blocking Time',
+    short: 'TBT',
+    kind: 'millis',
+    gloss: 'How long the browser was too busy running scripts to respond',
+    limits: [200, 600],
+  },
+  fcpMs: {
+    name: 'First Contentful Paint',
+    short: 'FCP',
+    kind: 'seconds',
+    gloss: 'When the first text or image appears',
+    limits: [1800, 3000],
+  },
+  siMs: {
+    name: 'Speed Index',
+    short: 'Speed Index',
+    kind: 'seconds',
+    gloss: 'How quickly the visible page fills in, overall',
+    limits: [3400, 5800],
+  },
+  totalBytes: {
+    name: 'Total bytes',
+    short: 'Total bytes',
+    kind: 'bytes',
+    gloss: 'How much data the page downloads',
+  },
+  requests: {
+    name: 'Requests',
+    short: 'Requests',
+    kind: 'count',
+    gloss: 'How many separate files the page asks for',
+  },
+  repeatViewBytes: {
+    name: 'Second visit',
+    short: 'Second visit',
+    kind: 'bytes',
+    gloss: 'How much data the same page downloads when you come back',
+  },
+};
+
+export const reportRows: SummaryMetric[] = [
+  'lcpMs',
+  'cls',
+  'inpMs',
+  'tbtMs',
+  'fcpMs',
+  'siMs',
+  'totalBytes',
+  'requests',
+  'repeatViewBytes',
+];
+
+/** What a fix section looks at. */
+export const fixRows: SummaryMetric[] = [
+  'lcpMs',
+  'fcpMs',
+  'tbtMs',
+  'cls',
+  'totalBytes',
+  'repeatViewBytes',
+];
+
+export function rating(value: number, limits?: [number, number]): string {
+  if (!limits) return '';
+  return value <= limits[0] ? 'good' : value <= limits[1] ? 'needs improvement' : 'poor';
+}
+
+/** The components call a change noise when it is smaller than the spread between the runs. */
+export const compare = (d: Delta) => ({
+  before: d.before,
+  after: d.after,
+  spread: d.withinNoise ? Infinity : 0,
+});

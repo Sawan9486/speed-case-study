@@ -1,0 +1,1982 @@
+{
+  "status": "fixture",
+  "generatedAt": "2026-01-01T12:00:00.000Z",
+  "before": {
+    "sha": "0000000000000000000000000000000000000000",
+    "ref": "before-v1",
+    "fixId": "S0",
+    "status": "fixture",
+    "measuredAt": "2026-01-01T12:00:00.000Z",
+    "environment": "local",
+    "machine": {
+      "name": "Sample",
+      "os": "sample",
+      "cpu": "sample",
+      "benchmarkIndex": {
+        "median": 1000,
+        "min": 995,
+        "max": 1005,
+        "runs": [1000, 995, 1005, 998, 1003]
+      }
+    },
+    "tools": {
+      "lighthouse": "0.0.0",
+      "chrome": "0.0.0",
+      "node": "v0.0.0",
+      "lhci": "0.0.0"
+    },
+    "settings": {
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "cpuSlowdown": 4,
+      "runs": 5
+    },
+    "urls": [
+      {
+        "url": "/",
+        "score": {
+          "median": 0.2,
+          "min": 0.19,
+          "max": 0.21,
+          "runs": [0.2, 0.19, 0.21, 0.196, 0.206]
+        },
+        "fcpMs": {
+          "median": 5000,
+          "min": 4925,
+          "max": 5075,
+          "runs": [5000, 4925, 5075, 4970, 5045]
+        },
+        "lcpMs": {
+          "median": 12000,
+          "min": 11850,
+          "max": 12150,
+          "runs": [12000, 11850, 12150, 11940, 12090]
+        },
+        "cls": {
+          "median": 0.4,
+          "min": 0.395,
+          "max": 0.405,
+          "runs": [0.4, 0.395, 0.405, 0.398, 0.403]
+        },
+        "tbtMs": {
+          "median": 2000,
+          "min": 1960,
+          "max": 2040,
+          "runs": [2000, 1960, 2040, 1984, 2024]
+        },
+        "siMs": {
+          "median": 10000,
+          "min": 9850,
+          "max": 10150,
+          "runs": [10000, 9850, 10150, 9940, 10090]
+        },
+        "bytes": {
+          "total": {
+            "median": 20480000,
+            "min": 20480000,
+            "max": 20480000,
+            "runs": [20480000, 20480000, 20480000, 20480000, 20480000]
+          },
+          "js": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "css": {
+            "median": 61440,
+            "min": 61440,
+            "max": 61440,
+            "runs": [61440, 61440, 61440, 61440, 61440]
+          },
+          "img": {
+            "median": 18432000,
+            "min": 18432000,
+            "max": 18432000,
+            "runs": [18432000, 18432000, 18432000, 18432000, 18432000]
+          },
+          "font": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "runs": [60, 60, 60, 60, 60]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/shop/living",
+        "score": {
+          "median": 0.2,
+          "min": 0.19,
+          "max": 0.21,
+          "runs": [0.2, 0.19, 0.21, 0.196, 0.206]
+        },
+        "fcpMs": {
+          "median": 5000,
+          "min": 4925,
+          "max": 5075,
+          "runs": [5000, 4925, 5075, 4970, 5045]
+        },
+        "lcpMs": {
+          "median": 12000,
+          "min": 11850,
+          "max": 12150,
+          "runs": [12000, 11850, 12150, 11940, 12090]
+        },
+        "cls": {
+          "median": 0.4,
+          "min": 0.395,
+          "max": 0.405,
+          "runs": [0.4, 0.395, 0.405, 0.398, 0.403]
+        },
+        "tbtMs": {
+          "median": 2000,
+          "min": 1960,
+          "max": 2040,
+          "runs": [2000, 1960, 2040, 1984, 2024]
+        },
+        "siMs": {
+          "median": 10000,
+          "min": 9850,
+          "max": 10150,
+          "runs": [10000, 9850, 10150, 9940, 10090]
+        },
+        "bytes": {
+          "total": {
+            "median": 20480000,
+            "min": 20480000,
+            "max": 20480000,
+            "runs": [20480000, 20480000, 20480000, 20480000, 20480000]
+          },
+          "js": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "css": {
+            "median": 61440,
+            "min": 61440,
+            "max": 61440,
+            "runs": [61440, 61440, 61440, 61440, 61440]
+          },
+          "img": {
+            "median": 18432000,
+            "min": 18432000,
+            "max": 18432000,
+            "runs": [18432000, 18432000, 18432000, 18432000, 18432000]
+          },
+          "font": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "runs": [60, 60, 60, 60, 60]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/product/ancoats-lounge-chair",
+        "score": {
+          "median": 0.2,
+          "min": 0.19,
+          "max": 0.21,
+          "runs": [0.2, 0.19, 0.21, 0.196, 0.206]
+        },
+        "fcpMs": {
+          "median": 5000,
+          "min": 4925,
+          "max": 5075,
+          "runs": [5000, 4925, 5075, 4970, 5045]
+        },
+        "lcpMs": {
+          "median": 12000,
+          "min": 11850,
+          "max": 12150,
+          "runs": [12000, 11850, 12150, 11940, 12090]
+        },
+        "cls": {
+          "median": 0.4,
+          "min": 0.395,
+          "max": 0.405,
+          "runs": [0.4, 0.395, 0.405, 0.398, 0.403]
+        },
+        "tbtMs": {
+          "median": 2000,
+          "min": 1960,
+          "max": 2040,
+          "runs": [2000, 1960, 2040, 1984, 2024]
+        },
+        "siMs": {
+          "median": 10000,
+          "min": 9850,
+          "max": 10150,
+          "runs": [10000, 9850, 10150, 9940, 10090]
+        },
+        "bytes": {
+          "total": {
+            "median": 20480000,
+            "min": 20480000,
+            "max": 20480000,
+            "runs": [20480000, 20480000, 20480000, 20480000, 20480000]
+          },
+          "js": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "css": {
+            "median": 61440,
+            "min": 61440,
+            "max": 61440,
+            "runs": [61440, 61440, 61440, 61440, 61440]
+          },
+          "img": {
+            "median": 18432000,
+            "min": 18432000,
+            "max": 18432000,
+            "runs": [18432000, 18432000, 18432000, 18432000, 18432000]
+          },
+          "font": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "runs": [60, 60, 60, 60, 60]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/about",
+        "score": {
+          "median": 0.2,
+          "min": 0.19,
+          "max": 0.21,
+          "runs": [0.2, 0.19, 0.21, 0.196, 0.206]
+        },
+        "fcpMs": {
+          "median": 5000,
+          "min": 4925,
+          "max": 5075,
+          "runs": [5000, 4925, 5075, 4970, 5045]
+        },
+        "lcpMs": {
+          "median": 12000,
+          "min": 11850,
+          "max": 12150,
+          "runs": [12000, 11850, 12150, 11940, 12090]
+        },
+        "cls": {
+          "median": 0.4,
+          "min": 0.395,
+          "max": 0.405,
+          "runs": [0.4, 0.395, 0.405, 0.398, 0.403]
+        },
+        "tbtMs": {
+          "median": 2000,
+          "min": 1960,
+          "max": 2040,
+          "runs": [2000, 1960, 2040, 1984, 2024]
+        },
+        "siMs": {
+          "median": 10000,
+          "min": 9850,
+          "max": 10150,
+          "runs": [10000, 9850, 10150, 9940, 10090]
+        },
+        "bytes": {
+          "total": {
+            "median": 20480000,
+            "min": 20480000,
+            "max": 20480000,
+            "runs": [20480000, 20480000, 20480000, 20480000, 20480000]
+          },
+          "js": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "css": {
+            "median": 61440,
+            "min": 61440,
+            "max": 61440,
+            "runs": [61440, 61440, 61440, 61440, 61440]
+          },
+          "img": {
+            "median": 18432000,
+            "min": 18432000,
+            "max": 18432000,
+            "runs": [18432000, 18432000, 18432000, 18432000, 18432000]
+          },
+          "font": {
+            "median": 921600,
+            "min": 921600,
+            "max": 921600,
+            "runs": [921600, 921600, 921600, 921600, 921600]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "runs": [60, 60, 60, 60, 60]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      }
+    ],
+    "inp": [
+      {
+        "interaction": "basket-open",
+        "median": 500,
+        "min": 480,
+        "max": 520,
+        "runs": [500, 480, 520, 492, 512]
+      },
+      {
+        "interaction": "filter-change",
+        "median": 500,
+        "min": 480,
+        "max": 520,
+        "runs": [500, 480, 520, 492, 512]
+      },
+      {
+        "interaction": "gallery-thumb",
+        "median": 500,
+        "min": 480,
+        "max": 520,
+        "runs": [500, 480, 520, 492, 512]
+      }
+    ],
+    "repeatViewBytes": {
+      "median": 20480000,
+      "min": 20480000,
+      "max": 20480000,
+      "runs": [20480000, 20480000, 20480000, 20480000, 20480000]
+    },
+    "filmstrip": {
+      "lcpMs": 12000,
+      "stoppedAtMs": 13000,
+      "frames": [
+        {
+          "timingMs": 500,
+          "file": "filmstrips/0000000000000000000000000000000000000000/000500.svg"
+        },
+        {
+          "timingMs": 4000,
+          "file": "filmstrips/0000000000000000000000000000000000000000/004000.svg"
+        },
+        {
+          "timingMs": 6000,
+          "file": "filmstrips/0000000000000000000000000000000000000000/006000.svg"
+        },
+        {
+          "timingMs": 9000,
+          "file": "filmstrips/0000000000000000000000000000000000000000/009000.svg"
+        },
+        {
+          "timingMs": 12000,
+          "file": "filmstrips/0000000000000000000000000000000000000000/012000.svg"
+        }
+      ]
+    }
+  },
+  "after": {
+    "sha": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "ref": "after",
+    "fixId": "C11",
+    "status": "fixture",
+    "measuredAt": "2026-01-01T12:00:00.000Z",
+    "environment": "local",
+    "machine": {
+      "name": "Sample",
+      "os": "sample",
+      "cpu": "sample",
+      "benchmarkIndex": {
+        "median": 1000,
+        "min": 995,
+        "max": 1005,
+        "runs": [1000, 995, 1005, 998, 1003]
+      }
+    },
+    "tools": {
+      "lighthouse": "0.0.0",
+      "chrome": "0.0.0",
+      "node": "v0.0.0",
+      "lhci": "0.0.0"
+    },
+    "settings": {
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "cpuSlowdown": 4,
+      "runs": 5
+    },
+    "urls": [
+      {
+        "url": "/",
+        "score": {
+          "median": 0.97,
+          "min": 0.96,
+          "max": 0.98,
+          "runs": [0.97, 0.96, 0.98, 0.966, 0.976]
+        },
+        "fcpMs": {
+          "median": 1200,
+          "min": 1125,
+          "max": 1275,
+          "runs": [1200, 1125, 1275, 1170, 1245]
+        },
+        "lcpMs": {
+          "median": 2000,
+          "min": 1850,
+          "max": 2150,
+          "runs": [2000, 1850, 2150, 1940, 2090]
+        },
+        "cls": {
+          "median": 0.02,
+          "min": 0.015,
+          "max": 0.025,
+          "runs": [0.02, 0.015, 0.025, 0.018, 0.023]
+        },
+        "tbtMs": {
+          "median": 150,
+          "min": 110,
+          "max": 190,
+          "runs": [150, 110, 190, 134, 174]
+        },
+        "siMs": {
+          "median": 1900,
+          "min": 1750,
+          "max": 2050,
+          "runs": [1900, 1750, 2050, 1840, 1990]
+        },
+        "bytes": {
+          "total": {
+            "median": 1192960,
+            "min": 1192960,
+            "max": 1192960,
+            "runs": [1192960, 1192960, 1192960, 1192960, 1192960]
+          },
+          "js": {
+            "median": 409600,
+            "min": 409600,
+            "max": 409600,
+            "runs": [409600, 409600, 409600, 409600, 409600]
+          },
+          "css": {
+            "median": 10240,
+            "min": 10240,
+            "max": 10240,
+            "runs": [10240, 10240, 10240, 10240, 10240]
+          },
+          "img": {
+            "median": 614400,
+            "min": 614400,
+            "max": 614400,
+            "runs": [614400, 614400, 614400, 614400, 614400]
+          },
+          "font": {
+            "median": 92160,
+            "min": 92160,
+            "max": 92160,
+            "runs": [92160, 92160, 92160, 92160, 92160]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 41,
+          "min": 41,
+          "max": 41,
+          "runs": [41, 41, 41, 41, 41]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/shop/living",
+        "score": {
+          "median": 0.97,
+          "min": 0.96,
+          "max": 0.98,
+          "runs": [0.97, 0.96, 0.98, 0.966, 0.976]
+        },
+        "fcpMs": {
+          "median": 1200,
+          "min": 1125,
+          "max": 1275,
+          "runs": [1200, 1125, 1275, 1170, 1245]
+        },
+        "lcpMs": {
+          "median": 2000,
+          "min": 1850,
+          "max": 2150,
+          "runs": [2000, 1850, 2150, 1940, 2090]
+        },
+        "cls": {
+          "median": 0.02,
+          "min": 0.015,
+          "max": 0.025,
+          "runs": [0.02, 0.015, 0.025, 0.018, 0.023]
+        },
+        "tbtMs": {
+          "median": 150,
+          "min": 110,
+          "max": 190,
+          "runs": [150, 110, 190, 134, 174]
+        },
+        "siMs": {
+          "median": 1900,
+          "min": 1750,
+          "max": 2050,
+          "runs": [1900, 1750, 2050, 1840, 1990]
+        },
+        "bytes": {
+          "total": {
+            "median": 1192960,
+            "min": 1192960,
+            "max": 1192960,
+            "runs": [1192960, 1192960, 1192960, 1192960, 1192960]
+          },
+          "js": {
+            "median": 409600,
+            "min": 409600,
+            "max": 409600,
+            "runs": [409600, 409600, 409600, 409600, 409600]
+          },
+          "css": {
+            "median": 10240,
+            "min": 10240,
+            "max": 10240,
+            "runs": [10240, 10240, 10240, 10240, 10240]
+          },
+          "img": {
+            "median": 614400,
+            "min": 614400,
+            "max": 614400,
+            "runs": [614400, 614400, 614400, 614400, 614400]
+          },
+          "font": {
+            "median": 92160,
+            "min": 92160,
+            "max": 92160,
+            "runs": [92160, 92160, 92160, 92160, 92160]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 41,
+          "min": 41,
+          "max": 41,
+          "runs": [41, 41, 41, 41, 41]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/product/ancoats-lounge-chair",
+        "score": {
+          "median": 0.97,
+          "min": 0.96,
+          "max": 0.98,
+          "runs": [0.97, 0.96, 0.98, 0.966, 0.976]
+        },
+        "fcpMs": {
+          "median": 1200,
+          "min": 1125,
+          "max": 1275,
+          "runs": [1200, 1125, 1275, 1170, 1245]
+        },
+        "lcpMs": {
+          "median": 2000,
+          "min": 1850,
+          "max": 2150,
+          "runs": [2000, 1850, 2150, 1940, 2090]
+        },
+        "cls": {
+          "median": 0.02,
+          "min": 0.015,
+          "max": 0.025,
+          "runs": [0.02, 0.015, 0.025, 0.018, 0.023]
+        },
+        "tbtMs": {
+          "median": 150,
+          "min": 110,
+          "max": 190,
+          "runs": [150, 110, 190, 134, 174]
+        },
+        "siMs": {
+          "median": 1900,
+          "min": 1750,
+          "max": 2050,
+          "runs": [1900, 1750, 2050, 1840, 1990]
+        },
+        "bytes": {
+          "total": {
+            "median": 1192960,
+            "min": 1192960,
+            "max": 1192960,
+            "runs": [1192960, 1192960, 1192960, 1192960, 1192960]
+          },
+          "js": {
+            "median": 409600,
+            "min": 409600,
+            "max": 409600,
+            "runs": [409600, 409600, 409600, 409600, 409600]
+          },
+          "css": {
+            "median": 10240,
+            "min": 10240,
+            "max": 10240,
+            "runs": [10240, 10240, 10240, 10240, 10240]
+          },
+          "img": {
+            "median": 614400,
+            "min": 614400,
+            "max": 614400,
+            "runs": [614400, 614400, 614400, 614400, 614400]
+          },
+          "font": {
+            "median": 92160,
+            "min": 92160,
+            "max": 92160,
+            "runs": [92160, 92160, 92160, 92160, 92160]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 41,
+          "min": 41,
+          "max": 41,
+          "runs": [41, 41, 41, 41, 41]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      },
+      {
+        "url": "/about",
+        "score": {
+          "median": 0.97,
+          "min": 0.96,
+          "max": 0.98,
+          "runs": [0.97, 0.96, 0.98, 0.966, 0.976]
+        },
+        "fcpMs": {
+          "median": 1200,
+          "min": 1125,
+          "max": 1275,
+          "runs": [1200, 1125, 1275, 1170, 1245]
+        },
+        "lcpMs": {
+          "median": 2000,
+          "min": 1850,
+          "max": 2150,
+          "runs": [2000, 1850, 2150, 1940, 2090]
+        },
+        "cls": {
+          "median": 0.02,
+          "min": 0.015,
+          "max": 0.025,
+          "runs": [0.02, 0.015, 0.025, 0.018, 0.023]
+        },
+        "tbtMs": {
+          "median": 150,
+          "min": 110,
+          "max": 190,
+          "runs": [150, 110, 190, 134, 174]
+        },
+        "siMs": {
+          "median": 1900,
+          "min": 1750,
+          "max": 2050,
+          "runs": [1900, 1750, 2050, 1840, 1990]
+        },
+        "bytes": {
+          "total": {
+            "median": 1192960,
+            "min": 1192960,
+            "max": 1192960,
+            "runs": [1192960, 1192960, 1192960, 1192960, 1192960]
+          },
+          "js": {
+            "median": 409600,
+            "min": 409600,
+            "max": 409600,
+            "runs": [409600, 409600, 409600, 409600, 409600]
+          },
+          "css": {
+            "median": 10240,
+            "min": 10240,
+            "max": 10240,
+            "runs": [10240, 10240, 10240, 10240, 10240]
+          },
+          "img": {
+            "median": 614400,
+            "min": 614400,
+            "max": 614400,
+            "runs": [614400, 614400, 614400, 614400, 614400]
+          },
+          "font": {
+            "median": 92160,
+            "min": 92160,
+            "max": 92160,
+            "runs": [92160, 92160, 92160, 92160, 92160]
+          },
+          "doc": {
+            "median": 5000,
+            "min": 5000,
+            "max": 5000,
+            "runs": [5000, 5000, 5000, 5000, 5000]
+          },
+          "thirdParty": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [0, 0, 0, 0, 0]
+          }
+        },
+        "requests": {
+          "median": 41,
+          "min": 41,
+          "max": 41,
+          "runs": [41, 41, 41, 41, 41]
+        },
+        "lcpElement": "sample",
+        "medianRunReport": "raw/sample.json.gz"
+      }
+    ],
+    "inp": [
+      {
+        "interaction": "basket-open",
+        "median": 120,
+        "min": 100,
+        "max": 140,
+        "runs": [120, 100, 140, 112, 132]
+      },
+      {
+        "interaction": "filter-change",
+        "median": 120,
+        "min": 100,
+        "max": 140,
+        "runs": [120, 100, 140, 112, 132]
+      },
+      {
+        "interaction": "gallery-thumb",
+        "median": 120,
+        "min": 100,
+        "max": 140,
+        "runs": [120, 100, 140, 112, 132]
+      }
+    ],
+    "repeatViewBytes": {
+      "median": 30720,
+      "min": 30720,
+      "max": 30720,
+      "runs": [30720, 30720, 30720, 30720, 30720]
+    },
+    "filmstrip": {
+      "lcpMs": 2000,
+      "stoppedAtMs": 3000,
+      "frames": [
+        {
+          "timingMs": 500,
+          "file": "filmstrips/0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b/000500.svg"
+        },
+        {
+          "timingMs": 1500,
+          "file": "filmstrips/0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b/001500.svg"
+        },
+        {
+          "timingMs": 2000,
+          "file": "filmstrips/0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b/002000.svg"
+        }
+      ]
+    }
+  },
+  "overall": {
+    "score": {
+      "before": 0.2,
+      "after": 0.97,
+      "delta": 0.77,
+      "withinNoise": false
+    },
+    "fcpMs": {
+      "before": 5000,
+      "after": 1200,
+      "delta": -3800,
+      "withinNoise": false
+    },
+    "lcpMs": {
+      "before": 12000,
+      "after": 2000,
+      "delta": -10000,
+      "withinNoise": false
+    },
+    "cls": {
+      "before": 0.4,
+      "after": 0.02,
+      "delta": -0.38,
+      "withinNoise": false
+    },
+    "tbtMs": {
+      "before": 2000,
+      "after": 150,
+      "delta": -1850,
+      "withinNoise": false
+    },
+    "siMs": {
+      "before": 10000,
+      "after": 1900,
+      "delta": -8100,
+      "withinNoise": false
+    },
+    "totalBytes": {
+      "before": 20480000,
+      "after": 1192960,
+      "delta": -19287040,
+      "withinNoise": false
+    },
+    "jsBytes": {
+      "before": 921600,
+      "after": 409600,
+      "delta": -512000,
+      "withinNoise": false
+    },
+    "cssBytes": {
+      "before": 61440,
+      "after": 10240,
+      "delta": -51200,
+      "withinNoise": false
+    },
+    "imgBytes": {
+      "before": 18432000,
+      "after": 614400,
+      "delta": -17817600,
+      "withinNoise": false
+    },
+    "fontBytes": {
+      "before": 921600,
+      "after": 92160,
+      "delta": -829440,
+      "withinNoise": false
+    },
+    "requests": {
+      "before": 60,
+      "after": 41,
+      "delta": -19,
+      "withinNoise": false
+    },
+    "inpMs": {
+      "before": 500,
+      "after": 120,
+      "delta": -380,
+      "withinNoise": false
+    },
+    "repeatViewBytes": {
+      "before": 20480000,
+      "after": 30720,
+      "delta": -20449280,
+      "withinNoise": false
+    }
+  },
+  "steps": [
+    {
+      "fixId": "C1",
+      "sha": "0101010101010101010101010101010101010101",
+      "changes": {
+        "score": {
+          "before": 0.2,
+          "after": 0.22,
+          "delta": 0.02,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 5000,
+          "after": 4000,
+          "delta": -1000,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 12000,
+          "after": 12000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.4,
+          "after": 0.4,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 10000,
+          "after": 9000,
+          "delta": -1000,
+          "withinNoise": false
+        },
+        "totalBytes": {
+          "before": 20480000,
+          "after": 20480000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 61440,
+          "after": 61440,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 18432000,
+          "after": 18432000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 60,
+          "after": 59,
+          "delta": -1,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 20480000,
+          "after": 20480000,
+          "delta": 0,
+          "withinNoise": true
+        }
+      }
+    },
+    {
+      "fixId": "C2",
+      "sha": "0202020202020202020202020202020202020202",
+      "changes": {
+        "score": {
+          "before": 0.22,
+          "after": 0.3,
+          "delta": 0.08,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 4000,
+          "after": 4000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 12000,
+          "after": 8000,
+          "delta": -4000,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.4,
+          "after": 0.4,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 20480000,
+          "after": 2662400,
+          "delta": -17817600,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 61440,
+          "after": 61440,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 18432000,
+          "after": 614400,
+          "delta": -17817600,
+          "withinNoise": false
+        },
+        "fontBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 59,
+          "after": 59,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 20480000,
+          "after": 2662400,
+          "delta": -17817600,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C3",
+      "sha": "0303030303030303030303030303030303030303",
+      "changes": {
+        "score": {
+          "before": 0.3,
+          "after": 0.42,
+          "delta": 0.12,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 4000,
+          "after": 4000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 8000,
+          "after": 8000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.4,
+          "after": 0.05,
+          "delta": -0.35,
+          "withinNoise": false
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 2662400,
+          "after": 2662400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 61440,
+          "after": 61440,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 59,
+          "after": 59,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 2662400,
+          "after": 2662400,
+          "delta": 0,
+          "withinNoise": true
+        }
+      }
+    },
+    {
+      "fixId": "C4",
+      "sha": "0404040404040404040404040404040404040404",
+      "changes": {
+        "score": {
+          "before": 0.42,
+          "after": 0.46,
+          "delta": 0.04,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 4000,
+          "after": 3400,
+          "delta": -600,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 8000,
+          "after": 7000,
+          "delta": -1000,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.05,
+          "after": 0.02,
+          "delta": -0.03,
+          "withinNoise": false
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 2662400,
+          "after": 2048000,
+          "delta": -614400,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 61440,
+          "after": 61440,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 921600,
+          "after": 409600,
+          "delta": -512000,
+          "withinNoise": false
+        },
+        "requests": {
+          "before": 59,
+          "after": 54,
+          "delta": -5,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 2662400,
+          "after": 2048000,
+          "delta": -614400,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C5",
+      "sha": "0505050505050505050505050505050505050505",
+      "changes": {
+        "score": {
+          "before": 0.46,
+          "after": 0.46,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 3400,
+          "after": 3000,
+          "delta": -400,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 7000,
+          "after": 6500,
+          "delta": -500,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 2048000,
+          "after": 1638400,
+          "delta": -409600,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 61440,
+          "after": 46080,
+          "delta": -15360,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 409600,
+          "after": 92160,
+          "delta": -317440,
+          "withinNoise": false
+        },
+        "requests": {
+          "before": 54,
+          "after": 52,
+          "delta": -2,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 2048000,
+          "after": 1638400,
+          "delta": -409600,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C6",
+      "sha": "0606060606060606060606060606060606060606",
+      "changes": {
+        "score": {
+          "before": 0.46,
+          "after": 0.55,
+          "delta": 0.09,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 3000,
+          "after": 2600,
+          "delta": -400,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 6500,
+          "after": 6500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2000,
+          "after": 1500,
+          "delta": -500,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1638400,
+          "after": 1638400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 921600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 46080,
+          "after": 46080,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 52,
+          "after": 52,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 1638400,
+          "after": 1638400,
+          "delta": 0,
+          "withinNoise": true
+        }
+      }
+    },
+    {
+      "fixId": "C7",
+      "sha": "0707070707070707070707070707070707070707",
+      "changes": {
+        "score": {
+          "before": 0.55,
+          "after": 0.65,
+          "delta": 0.1,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 2600,
+          "after": 2600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 6500,
+          "after": 6500,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 1500,
+          "after": 900,
+          "delta": -600,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1638400,
+          "after": 1331200,
+          "delta": -307200,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 921600,
+          "after": 563200,
+          "delta": -358400,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 46080,
+          "after": 46080,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 52,
+          "after": 49,
+          "delta": -3,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 500,
+          "after": 350,
+          "delta": -150,
+          "withinNoise": false
+        },
+        "repeatViewBytes": {
+          "before": 1638400,
+          "after": 1331200,
+          "delta": -307200,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C8",
+      "sha": "0808080808080808080808080808080808080808",
+      "changes": {
+        "score": {
+          "before": 0.65,
+          "after": 0.78,
+          "delta": 0.13,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 2600,
+          "after": 1900,
+          "delta": -700,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 6500,
+          "after": 4500,
+          "delta": -2000,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 900,
+          "after": 600,
+          "delta": -300,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 9000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1331200,
+          "after": 1228800,
+          "delta": -102400,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 563200,
+          "after": 430080,
+          "delta": -133120,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 46080,
+          "after": 46080,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 49,
+          "after": 45,
+          "delta": -4,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 350,
+          "after": 250,
+          "delta": -100,
+          "withinNoise": false
+        },
+        "repeatViewBytes": {
+          "before": 1331200,
+          "after": 1228800,
+          "delta": -102400,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C9",
+      "sha": "0909090909090909090909090909090909090909",
+      "changes": {
+        "score": {
+          "before": 0.78,
+          "after": 0.96,
+          "delta": 0.18,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 1900,
+          "after": 1300,
+          "delta": -600,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 4500,
+          "after": 2000,
+          "delta": -2500,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 600,
+          "after": 150,
+          "delta": -450,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 9000,
+          "after": 1900,
+          "delta": -7100,
+          "withinNoise": false
+        },
+        "totalBytes": {
+          "before": 1228800,
+          "after": 1228800,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 430080,
+          "after": 409600,
+          "delta": -20480,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 46080,
+          "after": 46080,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 45,
+          "after": 43,
+          "delta": -2,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 250,
+          "after": 120,
+          "delta": -130,
+          "withinNoise": false
+        },
+        "repeatViewBytes": {
+          "before": 1228800,
+          "after": 1228800,
+          "delta": 0,
+          "withinNoise": true
+        }
+      }
+    },
+    {
+      "fixId": "C10",
+      "sha": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "changes": {
+        "score": {
+          "before": 0.96,
+          "after": 0.97,
+          "delta": 0.01,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1300,
+          "after": 1200,
+          "delta": -100,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 150,
+          "after": 150,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 1900,
+          "after": 1900,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1228800,
+          "after": 1192960,
+          "delta": -35840,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 409600,
+          "after": 409600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 46080,
+          "after": 10240,
+          "delta": -35840,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 43,
+          "after": 41,
+          "delta": -2,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 120,
+          "after": 120,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 1228800,
+          "after": 1192960,
+          "delta": -35840,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C11",
+      "sha": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "changes": {
+        "score": {
+          "before": 0.97,
+          "after": 0.97,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1200,
+          "after": 1200,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 2000,
+          "after": 2000,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.02,
+          "after": 0.02,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 150,
+          "after": 150,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 1900,
+          "after": 1900,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1192960,
+          "after": 1192960,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 409600,
+          "after": 409600,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 10240,
+          "after": 10240,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 614400,
+          "after": 614400,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 92160,
+          "after": 92160,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 41,
+          "after": 41,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 120,
+          "after": 120,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 1192960,
+          "after": 30720,
+          "delta": -1162240,
+          "withinNoise": false
+        }
+      }
+    }
+  ]
+}

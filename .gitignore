@@ -16,3 +16,6 @@ measure/.work/
 
 # Styleguide pictures, made on demand
 docs/screens/
+
+# Copied from results/ or the sample at build time
+case-study/public/evidence/

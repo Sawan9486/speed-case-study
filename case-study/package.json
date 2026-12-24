@@ -4,8 +4,8 @@
   "description": "The report site: Speed case study, Rowe & Lind demo store.",
   "type": "module",
   "scripts": {
-    "dev": "next dev -p ${PORT:-3001}",
-    "build": "next build",
+    "dev": "ALLOW_SAMPLE_RESULTS=1 node scripts/prepare.ts && ALLOW_SAMPLE_RESULTS=1 next dev -p ${PORT:-3001}",
+    "build": "node scripts/prepare.ts && next build",
     "start": "serve out -l ${PORT:-3001}",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
     "fonts": "node scripts/copy-fonts.mjs",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "build:sample": "ALLOW_SAMPLE_RESULTS=1 pnpm build",
+    "sample": "node scripts/make-sample.ts"
   },
   "dependencies": {
     "next": "16.5.3",
