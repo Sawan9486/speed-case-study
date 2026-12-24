@@ -259,6 +259,42 @@ test.describe('header and other pages', () => {
     });
   }
 
+  test('the carousel can be swiped, and no library is loaded for it', async ({ browser }) => {
+    const phone = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await phone.newPage();
+    const scripts: string[] = [];
+    page.on('request', (r) => {
+      if (r.resourceType() === 'script') scripts.push(r.url());
+    });
+    await visit(page, '/');
+    const list = page.locator('.carousel').getByRole('list');
+    await list.scrollIntoViewIfNeeded();
+    const box = (await list.boundingBox())!;
+    const cdp = await phone.newCDPSession(page);
+    await cdp.send('Input.synthesizeScrollGesture', {
+      x: box.x + box.width - 60,
+      y: box.y + 100,
+      xDistance: -250,
+      yDistance: 0,
+    });
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(200);
+    // It comes to rest with a card at the left margin.
+    await expect
+      .poll(async () => {
+        const lefts = await list
+          .getByRole('listitem')
+          .evaluateAll((all) => all.map((li) => Math.abs(li.getBoundingClientRect().left - 16)));
+        return Math.min(...lefts);
+      })
+      .toBeLessThan(2);
+    expect(scripts.filter((s) => /jquery|slick/.test(s))).toEqual([]);
+    await phone.close();
+  });
+
   test('nothing in the carousel is hidden from screen readers', async ({ page }) => {
     await visit(page, '/');
     await page.getByRole('button', { name: 'Next products' }).click();
@@ -345,7 +381,6 @@ test.describe('left over and never cached (SLOW_PATTERNS.md S7 and S9)', () => {
       '/about',
       '/fonts/zilla-slab-600.woff2',
       '/images/originals/fika-stool.jpg',
-      '/vendor/jquery/jquery-3.7.1.min.js',
     ]) {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);

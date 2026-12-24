@@ -722,9 +722,9 @@ export default function StyleguidePage() {
         <div className="sg-frame">
           <Carousel heading="New in the mill">
             {newest(8).map((p) => (
-              <div key={p.slug} role="listitem" className="carousel__item">
+              <li key={p.slug}>
                 <ProductCard product={p} />
-              </div>
+              </li>
             ))}
           </Carousel>
         </div>

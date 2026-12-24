@@ -43,9 +43,9 @@ export function HomeView() {
 
       <Carousel heading={home.carousel}>
         {newest(catalogue, 8).map((p) => (
-          <div key={p.slug} role="listitem" className="carousel__item">
+          <li key={p.slug}>
             <ProductCard product={p} width={{ base: '70vw', md: '38vw', lg: '312px' }} />
-          </div>
+          </li>
         ))}
       </Carousel>
 

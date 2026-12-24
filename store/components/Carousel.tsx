@@ -1,90 +1,50 @@
 'use client';
 
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import { Icon } from './Icon';
-
-// Slick comes from public/vendor through script tags in the layout, as in many older themes.
-type Slider = {
-  slick: (options: string | Record<string, unknown>, ...rest: unknown[]) => unknown;
-  on: (
-    events: string,
-    handler: (event: Event, slick: SlickState, ...rest: number[]) => void,
-  ) => Slider;
-  off: () => Slider;
-};
-type SlickState = {
-  slideCount: number;
-  currentSlide: number;
-  options: { slidesToShow: number };
-};
-declare global {
-  interface Window {
-    jQuery?: (target: Element | null) => Slider;
-  }
-}
 
 type Props = { heading: string; children: ReactNode };
 
-/** The products slider, driven by jQuery and Slick. SLOW_PATTERNS.md S4. */
+/** A scroll-snap row with previous and next buttons. Swipe and keyboard work natively. */
 export function Carousel({ heading, children }: Props) {
-  const list = useRef<HTMLDivElement>(null);
-  const previous = useRef<HTMLButtonElement>(null);
-  const next = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
-  useLayoutEffect(() => {
+  const update = useCallback(() => {
     const el = list.current;
-    const $ = window.jQuery;
-    if (!el || !$) return;
-    const slider = $(el);
-
-    const markEnd = (slick: SlickState, index: number) =>
-      el.toggleAttribute('data-end', index + slick.options.slidesToShow >= slick.slideCount);
-
-    // Slick marks every card outside the view aria-hidden, although its link can still be reached
-    // with Tab. Undo that, so a screen reader hears the same list as in the fast version.
-    const watcher = new MutationObserver((changes) => {
-      for (const { target } of changes) (target as Element).removeAttribute('aria-hidden');
-    });
-    watcher.observe(el, { attributes: true, attributeFilter: ['aria-hidden'], subtree: true });
-
-    slider
-      .on('init reInit', (_event, slick) => markEnd(slick, slick.currentSlide))
-      .on('beforeChange', (_event, slick, _from, to) => markEnd(slick, to!))
-      .slick({
-        rows: 0,
-        infinite: false,
-        dots: false,
-        draggable: false,
-        accessibility: false,
-        speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
-        prevArrow: $(previous.current),
-        nextArrow: $(next.current),
-        // Whole cards only: with 2.5 here Slick can never reach the last card. The half card at the
-        // edge comes from the CSS.
-        slidesToShow: 4,
-        slidesToScroll: 4,
-        responsive: [
-          { breakpoint: 1024, settings: { slidesToShow: 2, slidesToScroll: 2 } },
-          { breakpoint: 768, settings: { slidesToShow: 1, slidesToScroll: 1 } },
-        ],
-      });
-
-    // Tabbing to a card outside the view brings it in.
-    const follow = (event: FocusEvent) => {
-      const card = (event.target as Element).closest('[data-slick-index]');
-      const index = Number(card?.getAttribute('data-slick-index'));
-      const shown = Number(slider.slick('slickGetOption', 'slidesToShow'));
-      const current = Number(slider.slick('slickCurrentSlide'));
-      if (card && (index < current || index >= current + shown)) slider.slick('slickGoTo', index);
-    };
-    el.addEventListener('focusin', follow);
-
-    return () => {
-      el.removeEventListener('focusin', follow);
-      watcher.disconnect();
-      slider.off().slick('unslick');
-    };
+    if (!el) return;
+    setAtStart(el.scrollLeft < 8);
+    setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 8);
   }, []);
+
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const watcher = new ResizeObserver(update);
+    watcher.observe(el);
+    return () => watcher.disconnect();
+  }, [update]);
+
+  // Moves by the number of whole cards on screen, so nothing is skipped.
+  function move(direction: 1 | -1) {
+    const el = list.current;
+    const card = el?.firstElementChild;
+    if (!el || !card) return;
+    const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
+    const whole = Math.max(1, Math.floor((el.clientWidth + 1) / step));
+    el.scrollBy({ left: direction * whole * step });
+  }
+
+  // The browser only makes sure that the link itself can be seen, not its whole card.
+  function reveal(event: FocusEvent<HTMLUListElement>) {
+    const card = event.target.closest('li');
+    if (!card) return;
+    const { left, right } = card.getBoundingClientRect();
+    if (left < 0 || right > document.documentElement.clientWidth) {
+      card.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  }
 
   return (
     <section className="carousel" aria-labelledby="carousel-heading">
@@ -92,28 +52,28 @@ export function Carousel({ heading, children }: Props) {
         <h2 id="carousel-heading">{heading}</h2>
         <div className="carousel__buttons">
           <button
-            ref={previous}
             type="button"
             className="icon-btn"
             aria-label="Previous products"
-            aria-disabled="true"
+            aria-disabled={atStart}
+            onClick={() => move(-1)}
           >
             <Icon name="chevron-left" />
           </button>
           <button
-            ref={next}
             type="button"
             className="icon-btn"
             aria-label="Next products"
-            aria-disabled="false"
+            aria-disabled={atEnd}
+            onClick={() => move(1)}
           >
             <Icon name="chevron-right" />
           </button>
         </div>
       </div>
-      <div ref={list} className="carousel__list" role="list">
+      <ul ref={list} className="carousel__list" onScroll={update} onFocus={reveal}>
         {children}
-      </div>
+      </ul>
     </section>
   );
 }

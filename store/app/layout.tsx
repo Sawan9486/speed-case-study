@@ -20,7 +20,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
-      {/* eslint-disable @next/next/no-sync-scripts, @next/next/no-css-tags -- slow on purpose, see SLOW_PATTERNS.md */}
+      {/* eslint-disable @next/next/no-css-tags -- slow on purpose, see SLOW_PATTERNS.md */}
       <head>
         <link
           rel="preload"
@@ -31,10 +31,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link rel="stylesheet" href="/theme/legacy-theme.css" />
         <link rel="stylesheet" href="/vendor/animate/animate.min.css" />
-        <link rel="stylesheet" href="/vendor/slick/slick.css" />
-        <link rel="stylesheet" href="/vendor/slick/slick-theme.css" />
-        <script src="/vendor/jquery/jquery-3.7.1.min.js" />
-        <script src="/vendor/slick/slick.min.js" />
       </head>
       <body>
         <IconSprite />

@@ -381,8 +381,6 @@ main:focus {
 /* Home: carousel */
 .carousel {
   padding-top: var(--s-8);
-  /* Cards may run past the container to the edge of the screen, but never widen the page. */
-  overflow-x: clip;
 }
 
 .carousel__head {
@@ -397,61 +395,43 @@ main:focus {
   gap: var(--s-2);
 }
 
-/* As wide as the whole cards Slick shows; the part of a card after them is only looked at. */
 .carousel__list {
   --per-view: 1.3;
-  --whole: 1;
-  --space: var(--s-4);
   --edge: max(var(--page-margin), calc((100% - var(--container)) / 2));
 
-  display: flex;
-  /* Whole pixels, because Slick rounds each card up to one. */
-  width: calc(
-    var(--whole) *
-      round((100% - 2 * var(--edge) - 2 * var(--page-margin) + var(--space)) / var(--per-view), 1px)
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - 2 * var(--edge) - (var(--per-view) - 1) * var(--s-4)) / var(--per-view)
   );
-  margin-left: var(--edge);
-  padding-block: var(--s-5);
+  column-gap: var(--s-4);
+  margin: 0;
+  /* Room for the focus ring, which overflow would otherwise cut off. */
+  padding: var(--s-5) var(--edge);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
-.carousel__list.slick-initialized {
-  display: block;
-}
-
-.carousel__item {
-  flex: none;
-  width: calc(100% / var(--whole) - var(--space));
-  margin-right: var(--space);
-}
-
-.carousel .slick-list {
-  overflow: visible;
-  transition: transform 300ms ease;
-}
-
-/* At the end the last card lines up with the right edge of the container. */
-.carousel__list[data-end] .slick-list {
-  transform: translateX(calc(2 * var(--page-margin) + 100% * (var(--per-view) / var(--whole) - 1)));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel .slick-list {
-    transition: none;
-  }
+.carousel__list > li {
+  scroll-snap-align: start;
 }
 
 @media (min-width: 768px) {
   .carousel__list {
     --per-view: 2.5;
-    --whole: 2;
   }
 }
 
 @media (min-width: 1024px) {
   .carousel__list {
     --per-view: 4;
-    --whole: 4;
-    --space: var(--gutter);
+
+    column-gap: var(--gutter);
+    grid-auto-columns: calc((100% - 2 * var(--edge) - 3 * var(--gutter)) / 4);
   }
 }
 
