@@ -5,7 +5,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/zilla-slab-600.woff2') format('woff2');
+  src: url('/fonts/zilla-slab-600.fd78ed94.woff2') format('woff2');
 }
 
 @font-face {
@@ -13,7 +13,7 @@
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/zilla-slab-600-italic.woff2') format('woff2');
+  src: url('/fonts/zilla-slab-600-italic.1343fc14.woff2') format('woff2');
 }
 
 @font-face {
@@ -21,7 +21,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url('/fonts/albert-sans-variable.woff2') format('woff2');
+  src: url('/fonts/albert-sans-variable.c2fb6fda.woff2') format('woff2');
 }
 
 /* Shown until the real font arrives: a font the visitor already has, scaled to the same letter

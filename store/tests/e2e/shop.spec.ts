@@ -350,7 +350,7 @@ test.describe('header and other pages', () => {
   });
 });
 
-test.describe('stylesheets and caching (SLOW_PATTERNS.md S7)', () => {
+test.describe('stylesheets and caching', () => {
   test('the only CSS is the shop’s own, under 20 KB', async ({ page }) => {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Network.enable');
@@ -370,16 +370,30 @@ test.describe('stylesheets and caching (SLOW_PATTERNS.md S7)', () => {
     );
   });
 
-  test('every kind of file says no-store', async ({ request }) => {
-    for (const path of [
-      '/',
-      '/about',
-      '/fonts/zilla-slab-600.woff2',
-      '/images/originals/fika-stool.jpg',
-    ]) {
+  test('files with a version in their name are kept for a year, pages are asked for again', async ({
+    page,
+    request,
+  }) => {
+    const cache = async (path: string) => {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
-      expect(response.headers()['cache-control'], path).toBe('no-store');
+      return response.headers()['cache-control'];
+    };
+    for (const path of ['/', '/about', '/product/fika-stool']) {
+      expect(await cache(path), path).toBe(
+        'public, max-age=0, s-maxage=600, stale-while-revalidate=86400',
+      );
+    }
+    const files = new Set<string>();
+    page.on('request', (r) => {
+      const { pathname, port } = new URL(r.url());
+      const kind = ['image', 'font', 'script', 'stylesheet'].includes(r.resourceType());
+      if (kind && port !== '4001') files.add(pathname);
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(files.size).toBeGreaterThan(8);
+    for (const path of files) {
+      expect(await cache(path), path).toBe('public, max-age=31536000, immutable');
     }
   });
 });
@@ -429,8 +443,10 @@ test.describe('photos', () => {
     await expect(hero).toHaveAttribute('fetchpriority', 'high');
     await expect(hero).not.toHaveAttribute('loading', 'lazy');
     await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(1);
-    expect(await hero.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-400\.avif$/);
-    expect(photos[0]).toMatch(/hero-mill-interior-400\.avif$/);
+    expect(await hero.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(
+      /\.[0-9a-f]{8}-400\.avif$/,
+    );
+    expect(photos[0]).toMatch(/hero-mill-interior\.[0-9a-f]{8}-400\.avif$/);
     expect(photos.filter((p) => p.includes('originals'))).toEqual([]);
     await expect(page.locator('main img:not([loading="lazy"])')).toHaveCount(1);
   });

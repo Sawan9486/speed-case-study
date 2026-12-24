@@ -1,3 +1,4 @@
+import versions from '../content/photo-versions.generated.json' with { type: 'json' };
 import type { ImageRef } from '../content/schema';
 
 /**
@@ -10,8 +11,13 @@ export const widthsOf = (photoWidth: number) => {
 };
 export const fallbackWidth = 1200;
 
-export const photoFile = (file: string, width: number, type: 'avif' | 'webp' | 'jpg') =>
-  `/images/r/${file.replace(/\.jpg$/, '')}-${width}.${type}`;
+/** The name holds the photo's version, so browsers may keep the file for a year. */
+export const photoFile = (
+  file: string,
+  width: number,
+  type: 'avif' | 'webp' | 'jpg',
+  version = (versions as Record<string, string>)[file],
+) => `/images/r/${file.replace(/\.jpg$/, '')}.${version}-${width}.${type}`;
 
 /** How wide the photo's box is: on a phone, from 768 px and from 1024 px. */
 export type BoxWidth = { base: string; md?: string; lg?: string };
