@@ -1,5 +1,3 @@
-'use client';
-
 import { Photo } from '@/components/Photo';
 import { about } from '@/content/pages';
 import { wrap } from '@/lib/wrap';

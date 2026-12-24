@@ -4,7 +4,7 @@ import { home } from '@/content/pages';
 import { heroWidth, sources } from '@/lib/photo';
 
 export default function HomePage() {
-  // The page is still built in the browser, so without this the hero would be found late.
+  // In the head, so the hero starts to load before the browser has read that far.
   const { avif, src, sizes } = sources(home.heroImage, heroWidth);
   preload(src, {
     as: 'image',

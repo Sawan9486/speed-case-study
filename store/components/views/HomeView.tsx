@@ -1,20 +1,17 @@
-'use client';
-
 import Link from 'next/link';
 import { Carousel } from '@/components/Carousel';
 import { CategoryTiles } from '@/components/CategoryTiles';
 import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ProductCard } from '@/components/ProductCard';
-import { useCatalogue } from '@/components/StoreApp';
 import { YardMap } from '@/components/YardMap';
+import { catalogue } from '@/content/catalogue';
 import { home, shop } from '@/content/pages';
 import { newest } from '@/lib/catalogue';
 import { heroWidth } from '@/lib/photo';
 import { wrap } from '@/lib/wrap';
 
 export function HomeView() {
-  const catalogue = useCatalogue();
   const { founders, quote, visit } = home;
   return (
     <>

@@ -349,35 +349,6 @@ main:focus {
   }
 }
 
-/* The spinner shown until the catalogue has arrived */
-.loading {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-}
-
-.loading__spinner {
-  display: block;
-  width: var(--s-7);
-  height: var(--s-7);
-  border: 3px solid var(--rule);
-  border-top-color: var(--pine);
-  border-radius: 50%;
-  animation: loading-turn 800ms linear infinite;
-}
-
-@keyframes loading-turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loading__spinner {
-    animation: none;
-  }
-}
-
 /* Home: carousel */
 .carousel {
   padding-top: var(--s-8);

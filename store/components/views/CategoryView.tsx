@@ -1,14 +1,11 @@
-'use client';
-
 import { ProductBrowser } from '@/components/ProductBrowser';
-import { useCatalogue } from '@/components/StoreApp';
+import { catalogue } from '@/content/catalogue';
 import { madeToOrder } from '@/content/pages';
 import type { CategorySlug } from '@/content/schema';
 import { getCategory, productsIn } from '@/lib/catalogue';
 import { wrap } from '@/lib/wrap';
 
 export function CategoryView({ slug }: { slug: CategorySlug }) {
-  const catalogue = useCatalogue();
   const category = getCategory(catalogue, slug);
   if (!category) return null;
   return (

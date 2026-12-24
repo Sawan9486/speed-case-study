@@ -389,12 +389,13 @@ test.describe('left over and never cached (SLOW_PATTERNS.md S7 and S9)', () => {
   });
 });
 
-test.describe('built in the browser (SLOW_PATTERNS.md S5)', () => {
-  test('the HTML has no product names, the page title still does', async ({ page, request }) => {
-    for (const path of ['/', '/shop/living', '/product/ancoats-lounge-chair']) {
-      const html = await (await request.get(path)).text();
-      for (const p of catalogue.products) expect(html, path).not.toContain(p.name);
-    }
+test.describe('built before anybody asks for it', () => {
+  test('the HTML has the products and the right titles', async ({ page, request }) => {
+    const html = async (path: string) => (await request.get(path)).text();
+    expect(await html('/')).toContain('Moorland rug');
+    expect(await html('/shop/living')).toContain('Lind bench');
+    const chair = await html('/product/ancoats-lounge-chair');
+    expect(chair).toContain('<title>Ancoats lounge chair · Rowe &amp; Lind</title>');
     await visit(page, '/product/ancoats-lounge-chair');
     await expect(page).toHaveTitle('Ancoats lounge chair · Rowe & Lind');
     await page.getByRole('link', { name: 'Canal side table' }).click();
@@ -411,10 +412,13 @@ test.describe('built in the browser (SLOW_PATTERNS.md S5)', () => {
     await expect(page).toHaveTitle('Rowe & Lind');
   });
 
-  test('says so when the catalogue does not arrive', async ({ page }) => {
-    await page.route('**/data/catalogue.json', (route) => route.abort());
-    await page.goto('/shop/living');
-    await expect(page.getByText('The shop did not load.')).toBeVisible();
+  test('everything can be read without JavaScript', async ({ browser }) => {
+    const plain = await browser.newContext({ javaScriptEnabled: false });
+    const page = await plain.newPage();
+    await visit(page, '/shop/kitchen');
+    await expect(page.locator('.grid .card')).toHaveCount(5);
+    await expect(page.getByRole('navigation', { name: 'Shop' }).getByRole('link')).toHaveCount(5);
+    await plain.close();
   });
 });
 

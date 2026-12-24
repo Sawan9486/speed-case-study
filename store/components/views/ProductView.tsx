@@ -1,6 +1,3 @@
-'use client';
-
-import { useEffect } from 'react';
 import Link from 'next/link';
 import { BuyBox } from '@/components/BuyBox';
 import { DetailsTable } from '@/components/DetailsTable';
@@ -9,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import { MakerStamp } from '@/components/MakerStamp';
 import { ProductCard } from '@/components/ProductCard';
 import { StockBadge } from '@/components/StockBadge';
-import { useCatalogue } from '@/components/StoreApp';
+import { catalogue } from '@/content/catalogue';
 import { productPage } from '@/content/pages';
 import { maxQuantity } from '@/lib/basket';
 import { getCategory, getProduct, relatedTo } from '@/lib/catalogue';
@@ -17,23 +14,7 @@ import { formatPrice } from '@/lib/price';
 import { wrap } from '@/lib/wrap';
 
 export function ProductView({ slug }: { slug: string }) {
-  const catalogue = useCatalogue();
   const product = getProduct(catalogue, slug);
-
-  // The HTML has only the shop's name as its title, so the browser has to fill it in.
-  // Next.js puts that generic title back shortly after a move between pages, hence the observer.
-  useEffect(() => {
-    if (!product) return;
-    const title = `${product.name} · Rowe & Lind`;
-    const fill = () => {
-      const here = window.location.pathname.endsWith(`/${product.slug}`);
-      if (here && document.title !== title) document.title = title;
-    };
-    fill();
-    const watcher = new MutationObserver(fill);
-    watcher.observe(document.head, { childList: true, subtree: true, characterData: true });
-    return () => watcher.disconnect();
-  }, [product]);
 
   if (!product) return null;
   const category = getCategory(catalogue, product.category);
