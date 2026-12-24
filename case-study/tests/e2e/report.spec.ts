@@ -39,7 +39,7 @@ test('a phone shows title, result and both numbers without scrolling', async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText('LCP, home page')).toBeInViewport();
+  await expect(page.getByText('LCP, home page', { exact: true })).toBeInViewport();
   await expect(page.getByText('Lighthouse score out of 100')).toBeInViewport();
   await expect(page.getByText(/was built slow on purpose/)).toBeInViewport({ ratio: 0.5 });
 });

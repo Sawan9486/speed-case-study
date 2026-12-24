@@ -81,6 +81,26 @@ export default function MethodPage() {
             ]}
           />
         </section>
+        <section aria-labelledby="photos">
+          <h2 id="photos" className={heading}>
+            The photos in the slow shop
+          </h2>
+          <div className="mt-3 grid max-w-measure gap-3">
+            <p>
+              Every photo is 2,400 pixels on its long side, saved as a JPEG at quality 88. That is
+              an ordinary export for the web, and what a small shop puts online when it uploads a
+              photographer’s files as they are. It suits a large screen and is far too big for a
+              phone.
+            </p>
+            <p>
+              The rule was chosen once, is the same for every photo, and was not adjusted to get a
+              certain result. An earlier draft used the downloads from Unsplash at full size. That
+              made the home page heavier than almost any real shop, so the photos were made smaller
+              before the official measurement.
+            </p>
+            <p>The fast shop makes its photos from the same files.</p>
+          </div>
+        </section>
         <section aria-labelledby="tools">
           <h2 id="tools" className={heading}>
             Tools and computer

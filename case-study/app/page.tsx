@@ -5,6 +5,7 @@ import { Headline } from '@/components/Headline';
 import { Icon } from '@/components/Icon';
 import { MetricTable } from '@/components/MetricTable';
 import { Page } from '@/components/Page';
+import { StepDownChart } from '@/components/StepDownChart';
 import { StoreLinks } from '@/components/StoreLinks';
 import { TextLink } from '@/components/TextLink';
 import { TitleBlock } from '@/components/TitleBlock';
@@ -91,6 +92,20 @@ export default function ReportPage() {
         <h2 id="log" className={heading}>
           What each fix did
         </h2>
+        <div className="mt-5 mb-6 grid gap-6 md:grid-cols-2">
+          <StepDownChart
+            title="LCP, home page, after each fix"
+            steps={summary.steps}
+            metric="lcpMs"
+            kind="seconds"
+          />
+          <StepDownChart
+            title="TBT, home page, after each fix"
+            steps={summary.steps}
+            metric="tbtMs"
+            kind="millis"
+          />
+        </div>
         <FixLog steps={summary.steps} />
         <p className="mt-3 max-w-measure text-sm">
           LCP is when the biggest thing on screen has loaded, TBT how long the browser was too busy

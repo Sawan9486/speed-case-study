@@ -76,7 +76,7 @@ export function FixSection({ fix, step }: { fix: Fix; step: Step }) {
                   <th scope="col" className="px-3 py-2 text-right">
                     Is
                   </th>
-                  <th scope="col" className="py-2 text-right">
+                  <th scope="col" className="hidden py-2 text-right md:table-cell">
                     Change
                   </th>
                 </tr>
@@ -89,12 +89,16 @@ export function FixSection({ fix, step }: { fix: Fix; step: Step }) {
                     <tr key={metric.short} className="rule-b">
                       <th scope="row" className="py-2 text-left font-normal">
                         {metric.short}
+                        {/* On a phone the change stands under the name, so it stays in one piece. */}
+                        <span className="block md:hidden">
+                          <DeltaBadge {...c} kind={metric.kind} />
+                        </span>
                       </th>
-                      <td className="px-3 py-2 text-right whitespace-nowrap text-ink-muted">
+                      <td className="px-3 py-2 text-right align-top whitespace-nowrap text-ink-muted">
                         {`${was.value} ${was.unit}`}
                       </td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">{`${is.value} ${is.unit}`}</td>
-                      <td className="py-2 text-right">
+                      <td className="px-3 py-2 text-right align-top whitespace-nowrap">{`${is.value} ${is.unit}`}</td>
+                      <td className="hidden py-2 text-right md:table-cell">
                         <DeltaBadge {...c} kind={metric.kind} />
                       </td>
                     </tr>

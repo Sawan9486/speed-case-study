@@ -12,6 +12,7 @@ import { Icon } from '@/components/Icon';
 import { iconBodies, type IconName } from '@/components/icons.generated';
 import { MeasuredValue } from '@/components/MeasuredValue';
 import { MetricTable } from '@/components/MetricTable';
+import { StepDownChart } from '@/components/StepDownChart';
 import { TextLink } from '@/components/TextLink';
 import { TitleBlock } from '@/components/TitleBlock';
 import {
@@ -592,6 +593,17 @@ export default function StyleguidePage() {
             }}
           />
           <FixLog steps={sampleSummary.steps.slice(0, 2)} />
+        </div>
+      </Section>
+
+      <Section id="chart" title="Step-down chart" intro={sampleNote}>
+        <div className="max-w-measure">
+          <StepDownChart
+            title="LCP after each fix"
+            steps={sampleSummary.steps}
+            metric="lcpMs"
+            kind="seconds"
+          />
         </div>
       </Section>
 

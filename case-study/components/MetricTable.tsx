@@ -4,7 +4,8 @@ import { compare, metrics, rating } from '@/lib/metrics';
 import { DeltaBadge } from './DeltaBadge';
 
 const cell = 'rule-b px-3 py-2 align-baseline';
-const number = `${cell} text-right whitespace-nowrap`;
+// As narrow as the number allows on a phone, so the explanation gets the room.
+const number = `${cell} w-px text-right md:w-auto`;
 
 function Value({
   raw,
@@ -18,7 +19,7 @@ function Value({
   const { value, unit } = formatMetric(raw, kind);
   return (
     <>
-      <span className="text-md">
+      <span className="text-md whitespace-nowrap">
         {value}
         {unit && <span className="unit">{` ${unit}`}</span>}
       </span>

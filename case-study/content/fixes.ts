@@ -237,7 +237,7 @@ export const fixes: Fix[] = [
     seen: 'Misconfigured hosting, caching plugins or CDN rules',
     changes: [
       'Files with a version in their name are kept for a year; a changed file gets a new name',
-      'Pages are checked for changes on each visit',
+      'Pages are checked for changes on each visit, and shown from the cache meanwhile',
       'This helps the second page and the second visit, not the first',
     ],
     excerpt: {
