@@ -4,9 +4,14 @@ import { BeforeAfter } from '@/components/BeforeAfter';
 import { Button } from '@/components/Button';
 import { CodeExcerpt } from '@/components/CodeExcerpt';
 import { DeltaBadge } from '@/components/DeltaBadge';
+import { Filmstrip } from '@/components/Filmstrip';
+import { FixLog } from '@/components/FixLog';
+import { FixSection } from '@/components/FixSection';
+import { Headline } from '@/components/Headline';
 import { Icon } from '@/components/Icon';
 import { iconBodies, type IconName } from '@/components/icons.generated';
 import { MeasuredValue } from '@/components/MeasuredValue';
+import { MetricTable } from '@/components/MetricTable';
 import { TextLink } from '@/components/TextLink';
 import { TitleBlock } from '@/components/TitleBlock';
 import {
@@ -16,10 +21,21 @@ import {
   sampleTitleBlock,
   sampleValues as s,
 } from '@/fixtures/styleguide';
+import { fixes } from '@/content/fixes';
+import sampleResults from '@/fixtures/results/summary.json';
+import { summarySchema } from '../../../measure/schema';
 import { contrastRatio } from '@/lib/contrast';
 import { formatMetric } from '@/lib/format';
 import { palette, textPairs } from '@/lib/palette';
 import { colourTokens } from '@/lib/tokens';
+
+const sampleSummary = summarySchema.parse(sampleResults);
+const delta = (before: number, after: number, withinNoise = false) => ({
+  before,
+  after,
+  delta: after - before,
+  withinNoise,
+});
 
 export const metadata: Metadata = {
   title: 'Styleguide',
@@ -540,6 +556,55 @@ export default function StyleguidePage() {
         <div className="max-w-measure min-w-0">
           <CodeExcerpt file={sampleExcerpt.file} lines={sampleExcerpt.lines} />
         </div>
+      </Section>
+
+      <Section
+        id="headline"
+        title="Headline numbers"
+        intro="Green only when both numbers got better. Otherwise plain, with the change spelled out."
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          <Headline
+            rows={[
+              { label: 'LCP', kind: 'seconds', delta: delta(9600, 1700) },
+              { label: 'Score', kind: 'score', delta: delta(0.21, 0.97) },
+            ]}
+          />
+          <Headline
+            rows={[
+              { label: 'LCP', kind: 'seconds', delta: delta(1700, 2600) },
+              { label: 'Score', kind: 'score', delta: delta(0.96, 0.97, true) },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section id="tables" title="Metric table and fix log" intro={sampleNote}>
+        <div className="grid grid-cols-1 gap-6">
+          <MetricTable
+            caption="An improved, a regressed and a within-noise row"
+            rows={['lcpMs', 'cls', 'fcpMs']}
+            changes={{
+              ...sampleSummary.overall,
+              lcpMs: delta(9600, 1700),
+              cls: delta(0.01, 0.04),
+              fcpMs: delta(1100, 1050, true),
+            }}
+          />
+          <FixLog steps={sampleSummary.steps.slice(0, 2)} />
+        </div>
+      </Section>
+
+      <Section
+        id="film"
+        title="Filmstrip"
+        intro="The report shows it with its pictures. Without them it says so."
+      >
+        <Filmstrip />
+      </Section>
+
+      <Section id="fix" title="Fix section" intro={sampleNote}>
+        <FixSection fix={fixes[1]!} step={sampleSummary.steps[1]!} />
       </Section>
 
       <Section

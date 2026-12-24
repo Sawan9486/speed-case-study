@@ -82,6 +82,62 @@
   --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Arial, scaled to the width and line height of each web font. app/fonts.ts says why. */
+@font-face {
+  font-family: 'Fira Sans Fallback';
+  font-weight: 400;
+  font-style: normal;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 100.96%;
+  ascent-override: 92.61%;
+  descent-override: 26.25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fira Sans Fallback';
+  font-weight: 400;
+  font-style: italic;
+  src: local('Arial Italic'), local('Liberation Sans Italic');
+  size-adjust: 99.8%;
+  ascent-override: 93.68%;
+  descent-override: 26.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fira Sans Fallback';
+  font-weight: 500;
+  font-style: normal;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 94.84%;
+  ascent-override: 98.59%;
+  descent-override: 27.94%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fira Headings Fallback';
+  font-weight: 500;
+  font-style: normal;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 78.91%;
+  ascent-override: 118.48%;
+  descent-override: 33.58%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fira Numbers Fallback';
+  font-weight: 300;
+  font-style: normal;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 73.15%;
+  ascent-override: 127.81%;
+  descent-override: 36.22%;
+  line-gap-override: 0%;
+}
+
 /* Font families come from next/font/local in app/fonts.ts. */
 @theme inline {
   --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;

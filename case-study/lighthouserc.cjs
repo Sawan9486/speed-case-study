@@ -5,7 +5,7 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './out',
-      url: ['/styleguide.html', '/index.html'],
+      url: ['/index.html', '/fixes.html', '/method.html', '/styleguide.html'],
       numberOfRuns: 3,
       settings: { chromeFlags: '--headless=new' },
     },

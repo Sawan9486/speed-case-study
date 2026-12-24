@@ -12,6 +12,12 @@ type Metric = {
 
 /** Names and glosses from docs/DEMO_DATA.md section 5. */
 export const metrics: Partial<Record<SummaryMetric, Metric>> = {
+  score: {
+    name: 'Lighthouse performance score',
+    short: 'Score',
+    kind: 'score',
+    gloss: 'Lighthouse’s own mark out of 100',
+  },
   lcpMs: {
     name: 'Largest Contentful Paint',
     short: 'LCP',
@@ -107,3 +113,17 @@ export const compare = (d: Delta) => ({
   after: d.after,
   spread: d.withinNoise ? Infinity : 0,
 });
+
+/** What the finished shop was meant to reach. Missed ones are shown too. */
+export const targets: Partial<Record<SummaryMetric, number>> = {
+  score: 0.95,
+  lcpMs: 2000,
+  cls: 0.02,
+  inpMs: 150,
+  tbtMs: 150,
+  fcpMs: 1200,
+  siMs: 2000,
+  totalBytes: 800 * 1024,
+  requests: 25,
+  repeatViewBytes: 30 * 1024,
+};

@@ -50,6 +50,9 @@ jobs:
 
       - name: Build
         run: pnpm -r build
+        env:
+          # CI publishes nothing. Until the official results are in, the site is tested with samples.
+          ALLOW_SAMPLE_RESULTS: '1'
 
       - name: Playwright browser
         run: pnpm --filter store exec playwright install --with-deps chromium

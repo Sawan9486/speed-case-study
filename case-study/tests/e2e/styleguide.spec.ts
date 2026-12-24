@@ -52,7 +52,7 @@ test.describe('case-study styleguide', () => {
     expect(new Set(rights).size).toBe(1);
   });
 
-  test('uses the self-hosted Fira fonts and preloads only Extra Condensed 300', async ({
+  test('uses the self-hosted Fira fonts and preloads the three from the top of the page', async ({
     page,
   }) => {
     await page.goto('/styleguide');
@@ -62,7 +62,7 @@ test.describe('case-study styleguide', () => {
     );
     expect(families.length).toBeGreaterThanOrEqual(6);
     const preloads = await page.locator('link[rel="preload"][as="font"]').count();
-    expect(preloads).toBe(1);
+    expect(preloads).toBe(5);
   });
 
   for (const width of headingWidths) {

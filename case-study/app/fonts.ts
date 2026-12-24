@@ -1,9 +1,10 @@
 import localFont from 'next/font/local';
 
 // Self-hosted Fira (Mozilla, SIL OFL 1.1), Latin subset, WOFF2, from @fontsource
-// (scripts/copy-fonts.mjs). next/font adds a size-adjusted Arial fallback for each family,
-// so swapping in the web font does not shift the layout.
-// Only Extra Condensed 300, used by the headline numbers, is preloaded (DESIGN.md A.4).
+// (scripts/copy-fonts.mjs). The fallback faces in globals.css are Arial at the width of each
+// font, measured over this site's own text, so the page does not jump when a font arrives.
+// (next/font guesses that width, and is far off for the condensed fonts.)
+// The three fonts at the top of every page are preloaded (DESIGN.md A.4).
 
 export const firaSans = localFont({
   src: [
@@ -15,8 +16,9 @@ export const firaSans = localFont({
   ],
   variable: '--font-fira-sans',
   display: 'swap',
-  preload: false,
-  adjustFontFallback: 'Arial',
+  preload: true,
+  adjustFontFallback: false,
+  fallback: ['Fira Sans Fallback'],
 });
 
 export const firaCond300 = localFont({
@@ -25,7 +27,8 @@ export const firaCond300 = localFont({
   variable: '--font-fira-cond-300',
   display: 'swap',
   preload: true,
-  adjustFontFallback: 'Arial',
+  adjustFontFallback: false,
+  fallback: ['Fira Numbers Fallback'],
 });
 
 export const firaCond500 = localFont({
@@ -33,8 +36,9 @@ export const firaCond500 = localFont({
   weight: '500',
   variable: '--font-fira-cond-500',
   display: 'swap',
-  preload: false,
-  adjustFontFallback: 'Arial',
+  preload: true,
+  adjustFontFallback: false,
+  fallback: ['Fira Headings Fallback'],
 });
 
 export const firaMono = localFont({
