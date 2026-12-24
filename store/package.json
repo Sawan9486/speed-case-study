@@ -14,7 +14,8 @@
     "test:parity": "bash scripts/parity.sh",
     "fonts": "node scripts/copy-fonts.mjs",
     "icons": "node scripts/gen-icons.mjs",
-    "icons:font": "node scripts/copy-lucide-font.mjs"
+    "icons:font": "node scripts/copy-lucide-font.mjs",
+    "images": "node scripts/build-images.ts"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -31,6 +32,7 @@
     "@types/react-dom": "19.3.0",
     "eslint-config-next": "16.5.3",
     "lucide-static": "1.94.0",
-    "serve": "14.2.8"
+    "serve": "14.2.8",
+    "sharp": "0.35.6"
   }
 }

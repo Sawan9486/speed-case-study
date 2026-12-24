@@ -615,13 +615,13 @@ export default function StyleguidePage() {
       >
         <div className="sg-crops">
           <State label="4:5">
-            <Photo image={chairPhoto} crop="4x5" />
+            <Photo image={chairPhoto} crop="4x5" width={{ base: '100vw', md: '400px' }} />
           </State>
           <State label="1:1">
-            <Photo image={chairPhoto} crop="1x1" />
+            <Photo image={chairPhoto} crop="1x1" width={{ base: '100vw', md: '400px' }} />
           </State>
           <State label="3:2">
-            <Photo image={chairPhoto} crop="3x2" />
+            <Photo image={chairPhoto} crop="3x2" width={{ base: '100vw', md: '400px' }} />
           </State>
         </div>
       </Section>

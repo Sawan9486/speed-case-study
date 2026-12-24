@@ -10,6 +10,7 @@ import { useCatalogue } from '@/components/StoreApp';
 import { YardMap } from '@/components/YardMap';
 import { home, shop } from '@/content/pages';
 import { newest } from '@/lib/catalogue';
+import { heroWidth } from '@/lib/photo';
 import { wrap } from '@/lib/wrap';
 
 export function HomeView() {
@@ -18,7 +19,13 @@ export function HomeView() {
   return (
     <>
       <section className="hero">
-        <Photo image={home.heroImage} crop="fill" loading="lazy" className="hero__photo" />
+        <Photo
+          image={home.heroImage}
+          crop="fill"
+          width={heroWidth}
+          priority
+          className="hero__photo"
+        />
         <div className="container hero__place">
           <div className="hero__sign">
             <h1>
@@ -37,14 +44,14 @@ export function HomeView() {
       <Carousel heading={home.carousel}>
         {newest(catalogue, 8).map((p) => (
           <div key={p.slug} role="listitem" className="carousel__item">
-            <ProductCard product={p} />
+            <ProductCard product={p} width={{ base: '70vw', md: '38vw', lg: '312px' }} />
           </div>
         ))}
       </Carousel>
 
       <section className="founders" aria-labelledby="founders-heading">
         <div className="container founders__grid">
-          <Photo image={founders.image} crop="4x5" />
+          <Photo image={founders.image} crop="4x5" width={{ base: '100vw', md: '42vw' }} />
           <div className="founders__text">
             <h2 id="founders-heading">{wrap(founders.heading)}</h2>
             {founders.text.map((t) => (

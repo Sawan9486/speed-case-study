@@ -14,7 +14,12 @@ export function Gallery({ images, name, force }: Props) {
     <div className="gallery">
       {main && (
         <div data-testid="gallery-main">
-          <Photo image={main} crop="4x5" />
+          <Photo
+            image={main}
+            crop="4x5"
+            width={{ base: '100vw', md: '55vw', lg: '640px' }}
+            priority
+          />
         </div>
       )}
       <div className="gallery__thumbs" role="group" aria-label={`Photos of ${name}`}>
@@ -28,7 +33,7 @@ export function Gallery({ images, name, force }: Props) {
             data-force={i === 1 ? force : undefined}
             onClick={() => setIndex(i)}
           >
-            <Photo image={image} crop="1x1" decorative />
+            <Photo image={image} crop="1x1" width={{ base: '80px' }} decorative />
           </button>
         ))}
       </div>

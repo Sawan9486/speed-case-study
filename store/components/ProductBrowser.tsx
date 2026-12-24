@@ -66,9 +66,9 @@ export function ProductBrowser({ products, photo, madeToOrder }: Props) {
     set('material', next.join(','));
   }
 
-  const cells: ReactNode[] = shown.map((p) => (
+  const cells: ReactNode[] = shown.map((p, i) => (
     <li key={p.slug}>
-      <ProductCard product={p} heading="h2" />
+      <ProductCard product={p} heading="h2" priority={i < 2} />
     </li>
   ));
   // One full-width row breaks the grid, after the first four products.
@@ -86,7 +86,7 @@ export function ProductBrowser({ products, photo, madeToOrder }: Props) {
   if (shown.length % 4 === 1 && shown.length > 4) {
     cells.push(
       <li key="photo" className="grid__photo">
-        <Photo image={photo} crop="fill" />
+        <Photo image={photo} crop="fill" width={{ base: '100vw', lg: '984px' }} />
       </li>,
     );
   }

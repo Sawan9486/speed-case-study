@@ -10,7 +10,7 @@ export function MissingView() {
   const catalogue = useCatalogue();
   return (
     <div className="container missing">
-      <Photo image={notFound.image} crop="3x2" />
+      <Photo image={notFound.image} crop="3x2" width={{ base: '100vw', lg: '740px' }} priority />
       <div>
         <h1>{wrap(notFound.heading)}</h1>
         <p>{notFound.text}</p>

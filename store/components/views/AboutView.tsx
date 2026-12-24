@@ -14,13 +14,24 @@ export function AboutView() {
   );
   return (
     <article className="about">
-      <Photo image={about.image} crop="fill" className="about__wide" />
+      <Photo
+        image={about.image}
+        crop="fill"
+        width={{ base: '100vw' }}
+        priority
+        className="about__wide"
+      />
       <div className="container about__body">
         <h1>{wrap(about.heading)}</h1>
         {story(0, 3)}
         <div className="about__pair">
           {about.pair.map((image) => (
-            <Photo key={image.file} image={image} crop="4x5" />
+            <Photo
+              key={image.file}
+              image={image}
+              crop="4x5"
+              width={{ base: '50vw', md: '560px' }}
+            />
           ))}
         </div>
         {story(3, 5)}

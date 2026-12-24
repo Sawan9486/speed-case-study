@@ -383,3 +383,22 @@ test.describe('built in the browser (SLOW_PATTERNS.md S5)', () => {
     await expect(page.getByText('The shop did not load.')).toBeVisible();
   });
 });
+
+test.describe('photos', () => {
+  test('come in a size that fits, the hero first and the rest when needed', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const photos: string[] = [];
+    page.on('request', (r) => {
+      if (r.resourceType() === 'image') photos.push(new URL(r.url()).pathname);
+    });
+    await visit(page, '/');
+    const hero = page.locator('.hero img');
+    await expect(hero).toHaveAttribute('fetchpriority', 'high');
+    await expect(hero).not.toHaveAttribute('loading', 'lazy');
+    await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(1);
+    expect(await hero.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-400\.avif$/);
+    expect(photos[0]).toMatch(/hero-mill-interior-400\.avif$/);
+    expect(photos.filter((p) => p.includes('originals'))).toEqual([]);
+    await expect(page.locator('main img:not([loading="lazy"])')).toHaveCount(1);
+  });
+});

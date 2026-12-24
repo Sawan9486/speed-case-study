@@ -437,6 +437,11 @@ i.icon {
   overflow: hidden;
 }
 
+/* Only a wrapper: the photo inside is laid out as if it stood alone. */
+.photo picture {
+  display: contents;
+}
+
 /* No room is kept for a photo that has not arrived: SLOW_PATTERNS.md S6. */
 .photo img {
   width: 100%;

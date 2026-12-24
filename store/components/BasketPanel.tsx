@@ -33,7 +33,7 @@ export function BasketPanel({ lines, subtotal, onQuantity, onFollowLink }: Props
       <ul className="basket__lines">
         {lines.map(({ product, quantity, totalPence }) => (
           <li key={product.slug} className="basket__line">
-            <Photo image={product.image} crop="1x1" decorative />
+            <Photo image={product.image} crop="1x1" width={{ base: '80px' }} decorative />
             <div className="basket__item">
               <Link href={`/product/${product.slug}`} onClick={onFollowLink}>
                 {product.name}
