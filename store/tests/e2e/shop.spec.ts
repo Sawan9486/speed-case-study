@@ -350,29 +350,24 @@ test.describe('header and other pages', () => {
   });
 });
 
-test.describe('left over and never cached (SLOW_PATTERNS.md S7 and S9)', () => {
-  test('the old theme and animate.css change nothing on any page', async ({ page }) => {
-    for (const path of Object.values(pages)) {
-      await visit(page, path);
-      await page.locator('main h1').first().waitFor();
-      const used = await page.evaluate(() => {
-        const hits: string[] = [];
-        const check = (rules: CSSRuleList) => {
-          for (const rule of rules) {
-            if (rule instanceof CSSStyleRule && rule.selectorText !== ':root') {
-              if (document.querySelector(rule.selectorText.replace(/:(hover|focus)/g, '')))
-                hits.push(rule.selectorText);
-            } else if (rule instanceof CSSMediaRule) check(rule.cssRules);
-          }
-        };
-        const old = [...document.styleSheets].filter((s) =>
-          /legacy-theme|animate/.test(s.href ?? ''),
-        );
-        for (const sheet of old) check(sheet.cssRules);
-        return { sheets: old.length, hits };
-      });
-      expect(used, path).toEqual({ sheets: 2, hits: [] });
-    }
+test.describe('stylesheets and caching (SLOW_PATTERNS.md S7)', () => {
+  test('the only CSS is the shop’s own, under 20 KB', async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    const sheets = new Set<string>();
+    let bytes = 0;
+    cdp.on('Network.responseReceived', (e) => {
+      if (e.type === 'Stylesheet') sheets.add(e.requestId);
+    });
+    cdp.on('Network.loadingFinished', (e) => {
+      if (sheets.has(e.requestId)) bytes += e.encodedDataLength;
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(bytes).toBeGreaterThan(0);
+    expect(bytes).toBeLessThan(20_000);
+    await expect(page.locator('link[rel="stylesheet"]:not([href^="/_next/static/"])')).toHaveCount(
+      0,
+    );
   });
 
   test('every kind of file says no-store', async ({ request }) => {

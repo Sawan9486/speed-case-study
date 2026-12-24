@@ -20,7 +20,6 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
-      {/* eslint-disable @next/next/no-css-tags -- slow on purpose, see SLOW_PATTERNS.md */}
       <head>
         <link
           rel="preload"
@@ -29,8 +28,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link rel="stylesheet" href="/theme/legacy-theme.css" />
-        <link rel="stylesheet" href="/vendor/animate/animate.min.css" />
       </head>
       <body>
         <IconSprite />
