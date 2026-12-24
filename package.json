@@ -1,0 +1,34 @@
+{
+  "name": "speed-case-study",
+  "private": true,
+  "description": "A measured before/after website speed case study on a fictional shop, Rowe & Lind.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "measure:patterns": "node measure/check-patterns.ts",
+    "measure:headers": "bash measure/check-headers.sh",
+    "measure:local": "node measure/run.ts --rough",
+    "measure:refs": "node measure/measure-refs.ts",
+    "measure:summary": "node measure/aggregate.ts summary",
+    "measure:validate": "node measure/aggregate.ts validate",
+    "check:public": "node measure/check-public.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "26.6.12",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

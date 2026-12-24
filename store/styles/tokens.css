@@ -1,0 +1,99 @@
+/*
+ * Rowe & Lind design tokens (DESIGN.md Part B, sections B.3–B.5).
+ * The only file in the store allowed to contain colour values.
+ */
+:root {
+  /* Colour: B.3 */
+  --page: #ffffff; /* page, cards, inputs: white leads */
+  --blush: #ffe9e2; /* one alternate section per page at most; photo placeholders */
+  --butter: #fff1c2; /* filter chips, basket header, the made-to-order row */
+  --ink: #1c2b2a; /* text and headings */
+  --ink-muted: #4d5f5d; /* secondary text, captions, input borders */
+  --rule: #d3dcda; /* dividers, card borders, disabled fills (decorative) */
+  --primary: #c8321a; /* tomato: buttons, links, sale price */
+  --primary-dark: #9f2411; /* button and link hover, pressed */
+  --pine: #0b5a52; /* maker stamp, focus ring, the one dark band */
+  --sun: #ffc531; /* small highlights: logo underline, dimension lines, details on pine */
+  --success: #1c7a3c; /* in stock, added */
+  --warning: #8a5200; /* low stock, made to order */
+  --error: #a3123a; /* form errors, sold out: always with an icon or text */
+
+  /* Type: B.4 */
+  --font-display: 'Zilla Slab', 'Rockwell', 'Roboto Slab', 'Georgia', serif;
+  --font-text: 'Albert Sans', 'Helvetica Neue', 'Arial', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace; /* token names on /styleguide */
+
+  --t-xs: 0.75rem; /* 12 */
+  --lh-xs: 1rem; /* 16 */
+  --t-sm: 0.875rem; /* 14 */
+  --lh-sm: 1.25rem; /* 20 */
+  --t-base: 1rem; /* 16 */
+  --lh-base: 1.5rem; /* 24 */
+  --t-md: 1.25rem; /* 20 */
+  --lh-md: 1.75rem; /* 28 */
+  --t-lg: 1.75rem; /* 28 */
+  --lh-lg: 2.125rem; /* 34 */
+  --t-xl: 2.5rem; /* 40 */
+  --lh-xl: 2.75rem; /* 44 */
+  --t-2xl: 4rem; /* 64, desktop hero only (40 on mobile) */
+  --lh-2xl: 4rem; /* 64 */
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  /* Space: B.5, 4 px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Grid */
+  --container: 1320px;
+  --gutter: 24px;
+  --page-margin: 16px;
+  --measure: 65ch;
+
+  /* Radius */
+  --r-sm: 4px; /* buttons, inputs, chips */
+  --r-md: 8px; /* cards, drawer */
+
+  /* Shadow: two levels in total */
+  --shadow-1: 0 1px 2px rgb(28 43 42 / 0.08); /* card hover */
+  --shadow-2: 0 8px 24px rgb(28 43 42 / 0.16); /* basket drawer */
+
+  /* Lines */
+  --line: 1px;
+  --line-strong: 2px;
+
+  /* Motion: B.11 */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Interaction */
+  --focus-ring: 2px solid var(--pine);
+  --focus-offset: 2px;
+  --tap: 44px;
+  --icon: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 32px;
+  }
+}
+
+/* Very narrow phones: one step down, so "Sold downstairs." fits on its line. */
+@media (max-width: 359px) {
+  :root {
+    --t-xl: 2.25rem; /* 36 */
+    --lh-xl: 2.5rem; /* 40 */
+  }
+}

@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main, before, after]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Every branch, because the results are checked against before and after.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Lint
+        run: pnpm -r lint
+
+      - name: Unit tests
+        run: pnpm -r test
+
+      - name: Results
+        run: pnpm measure:validate
+
+      - name: Build
+        run: pnpm -r build
+
+      - name: Playwright browser
+        run: pnpm --filter store exec playwright install --with-deps chromium
+
+      - name: Store e2e (styleguide)
+        run: pnpm --filter store test:e2e --grep-invert screens
+
+      - name: Case-study e2e (styleguide)
+        run: pnpm --filter case-study test:e2e --grep-invert screens
+
+      - name: Case-study Lighthouse limits
+        if: github.ref == 'refs/heads/main'
+        run: pnpm --filter case-study lhci
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            store/test-results
+            case-study/test-results
+          retention-days: 7

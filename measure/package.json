@@ -1,0 +1,24 @@
+{
+  "name": "measure",
+  "private": true,
+  "description": "Measurement toolkit: Lighthouse CI, INP user flow, repeat view, pattern checks, aggregator.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "patterns": "node check-patterns.ts",
+    "headers": "bash check-headers.sh",
+    "run": "node run.ts",
+    "refs": "node measure-refs.ts",
+    "summary": "node aggregate.ts summary",
+    "validate": "node aggregate.ts validate"
+  },
+  "dependencies": {
+    "@lhci/cli": "0.18.0",
+    "lighthouse": "13.9.0",
+    "puppeteer-core": "26.3.0",
+    "serve": "14.2.8",
+    "zod": "4.6.7"
+  }
+}

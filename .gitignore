@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+test-results/
+tmp/
+.lighthouseci/
+.DS_Store
+dist/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+measure/.work/
+
+# Styleguide pictures, made on demand
+docs/screens/

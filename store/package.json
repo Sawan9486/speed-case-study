@@ -1,0 +1,36 @@
+{
+  "name": "store",
+  "private": true,
+  "description": "Rowe & Lind, the fictional demo store measured by the speed case study.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p ${PORT:-3000}",
+    "build": "next build",
+    "start": "serve out -c ../serve.json -l ${PORT:-3000}",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:parity": "bash scripts/parity.sh",
+    "fonts": "node scripts/copy-fonts.mjs",
+    "icons": "node scripts/gen-icons.mjs",
+    "icons:font": "node scripts/copy-lucide-font.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/albert-sans": "5.3.1",
+    "@fontsource/zilla-slab": "5.3.1",
+    "@playwright/test": "1.66.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint-config-next": "16.5.3",
+    "lucide-static": "1.94.0",
+    "serve": "14.2.8"
+  }
+}

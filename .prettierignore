@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+dist
+pnpm-lock.yaml
+docs
+**/public/fonts
+**/*.generated.ts
+test-results
+playwright-report
+third-party-sim/public/*.js
+store/public/vendor
+store/public/theme/legacy-theme.css

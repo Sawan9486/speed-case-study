@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Checks the cache headers of a store.
+#   pnpm measure:headers -- <url> before    everything says no-store
+#   pnpm measure:headers -- <url> after     files with a version are kept for a year, pages are not
+set -uo pipefail
+[ "${1:-}" = "--" ] && shift
+base="${1:?Give the address of a store}"; base="${base%/}"
+want="${2:-before}"
+wrong=0
+html="$(curl -fsS "$base/")" || { echo "No answer from $base"; exit 2; }
+first() { grep -oE "$1" <<<"$html" | head -1; }
+check() { # path, pattern
+  local path="$1" pattern="$2" got
+  [ -n "$path" ] || return 0
+  got="$(curl -fsSI "$base$path" | tr -d '\r' | awk 'tolower($1)=="cache-control:"{sub(/^[^ ]+ /,"");print}')"
+  if [[ "$got" =~ $pattern ]]; then echo "ok     $path  ($got)"; else echo "WRONG  $path  (${got:-no header}), expected $pattern"; wrong=1; fi
+}
+script="$(first '/_next/static/[^"]+\.js')"
+if [ "$want" = before ]; then
+  for path in / /about "$script" /fonts/ZillaSlab-SemiBold.ttf /images/originals/hero-mill-interior.jpg; do check "$path" '^no-store$'; done
+else
+  for path in / /about; do check "$path" 'max-age=0.*stale-while-revalidate'; done
+  image="$(first '/images/r/[^" ,]+')"; font="$(first '/fonts/[^"]+\.woff2')"
+  [ -n "$image" ] && [ -n "$font" ] || { echo "WRONG  no resized photo or WOFF2 font in the page"; wrong=1; }
+  for path in "$script" "$image" "$font"; do check "$path" 'max-age=31536000.*immutable'; done
+fi
+exit $wrong

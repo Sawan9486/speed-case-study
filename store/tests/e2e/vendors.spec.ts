@@ -1,0 +1,81 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { visit } from './visit';
+
+const vendor = 'http://localhost:4001';
+
+test.describe('simulated vendor scripts', () => {
+  test('the winning headline is shown, also after coming back to the home page', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await visit(page, '/');
+    const headline = page.getByRole('heading', { level: 1 });
+    await expect(headline).toHaveText('Made upstairs. Sold downstairs.');
+    await expect(page.locator('html')).not.toHaveClass(/ab-hide/);
+    const nav = page.getByRole('navigation', { name: 'Shop' });
+    await nav.getByRole('link', { name: 'Our story' }).click();
+    await expect(headline).toHaveText('Our story');
+    await page.getByRole('banner').getByRole('link', { name: 'Rowe & Lind' }).click();
+    await expect(headline).toHaveText('Made upstairs. Sold downstairs.');
+    expect(errors).toEqual([]);
+  });
+
+  test('the shop still works when the vendor is down', async ({ page }) => {
+    await page.route(`${vendor}/**`, (route) => route.abort());
+    await visit(page, '/');
+    await expect(page.locator('html')).not.toHaveClass(/ab-hide/, { timeout: 4000 });
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('beacons carry an event name and a path, and nothing else', async ({ page, context }) => {
+    const beacons: string[] = [];
+    page.on('request', async (r) => {
+      if (!r.url().includes('/collect')) return;
+      expect(r.method()).toBe('GET');
+      const headers = await r.allHeaders();
+      expect(headers.cookie).toBeUndefined();
+      expect(headers.referer).toBeUndefined();
+      beacons.push(r.url());
+    });
+    await page.goto('/product/pennine-throw', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Add to basket' }).click();
+    const path = '&p=%2Fproduct%2Fpennine-throw';
+    await expect
+      .poll(() => beacons)
+      .toEqual([
+        `${vendor}/collect?e=page_view${path}`,
+        `${vendor}/collect?e=add_to_basket${path}`,
+      ]);
+    expect(await context.cookies()).toEqual([]);
+  });
+
+  test('the chat opens, answers to the keyboard and sends nothing', async ({ page }) => {
+    await page.goto('/shop/living', { waitUntil: 'networkidle' });
+    const launcher = page.getByRole('button', { name: 'Questions? Ask us' });
+    await launcher.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('dialog', { name: 'Ask Rowe & Lind' });
+    await expect(panel).toContainText('This chat is a simulation for the speed demo');
+    const message = panel.getByLabel('Your message');
+    await expect(message).toBeFocused();
+
+    // The shop may still be prefetching its own pages; only the chat's own traffic counts.
+    const sent: string[] = [];
+    page.on('request', (r) => {
+      const all = decodeURIComponent(r.url()) + (r.postData() ?? '');
+      if (r.url().startsWith(vendor) || r.postData() || /oak local/i.test(all)) sent.push(all);
+    });
+    await message.fill('Is the oak local?');
+    await panel.getByRole('button', { name: 'Send' }).click();
+    await expect(panel.getByRole('log')).toContainText('Is the oak local?');
+    expect(sent).toEqual([]);
+
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(launcher).toBeFocused();
+  });
+});

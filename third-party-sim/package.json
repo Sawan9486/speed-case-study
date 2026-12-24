@@ -1,0 +1,17 @@
+{
+  "name": "third-party-sim",
+  "private": true,
+  "description": "Simulated chat, analytics and A/B scripts on their own origin. No real vendor.",
+  "type": "module",
+  "scripts": {
+    "dev": "serve public -c ../serve.json -l ${PORT:-4001} --no-clipboard",
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "serve": "14.2.8"
+  }
+}

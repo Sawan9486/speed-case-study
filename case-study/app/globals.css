@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+/*
+ * Case-study theme (DESIGN.md Part A, sections A.3–A.5).
+ * `--*: initial` removes every Tailwind default (palette, sizes, spacing, radii, shadows),
+ * so only the tokens below compile. This file is the only place with colour values.
+ */
+@theme {
+  --*: initial;
+
+  /* Colour: A.3 */
+  --color-paper: #ffffff;
+  --color-sheet: #f1faf5;
+  --color-ink: #10211a;
+  --color-ink-muted: #46584f;
+  --color-rule: #c9dad1;
+  --color-rule-strong: #74877d;
+  --color-grid: #dff0e7;
+  --color-improve: #007a43;
+  --color-improve-tint: #cff7df;
+  --color-regress: #b3261e;
+  --color-warn: #8a5200;
+  --color-before-frame: #c9d2cd;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type scale: A.4 (px / line height, rem at 16) */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.625rem;
+  --text-md: 1.25rem;
+  --text-md--line-height: 1.75rem;
+  --text-lg: 1.75rem;
+  --text-lg--line-height: 2rem;
+  --text-xl: 2.75rem;
+  --text-xl--line-height: 3rem;
+  --text-num: 4.5rem;
+  --text-num--line-height: 4.5rem;
+  --text-num-xl: 7rem;
+  --text-num-xl--line-height: 6.5rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --tracking-label: 0.04em;
+
+  /* Spacing: A.5, 4 px base. p-1 = 4 px … p-9 = 96 px; nothing in between. */
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 48px;
+  --spacing-8: 64px;
+  --spacing-9: 96px;
+  --spacing-tap: 44px; /* minimum tap target */
+
+  /* Layout */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+  --container-page: 1200px;
+  --container-measure: 40rem;
+
+  /* Radius: square corners; 2 px only for buttons and inputs */
+  --radius-0: 0;
+  --radius-1: 2px;
+
+  /* Shadow: one, for the page-switcher menu only */
+  --shadow-pop: 0 1px 2px rgb(16 33 26 / 0.12);
+
+  /* Motion: A.10 */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Font families come from next/font/local in app/fonts.ts. */
+@theme inline {
+  --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: var(--font-fira-cond-500), var(--font-fira-sans), sans-serif;
+  --font-num: var(--font-fira-cond-300), var(--font-fira-sans), sans-serif;
+  --font-mono: var(--font-fira-mono), ui-monospace, monospace;
+  --default-font-family: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --default-mono-font-family: var(--font-fira-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    /* Every number on a test sheet lines up. */
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-improve);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Small-caps labels: title block and table headers only (A.4).
+   font-synthesis: none, so a font without real small caps shows plain lowercase instead of faking it. */
+@utility label-caps {
+  font-variant-caps: all-small-caps;
+  font-synthesis: none;
+  letter-spacing: var(--tracking-label);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Units next to a measured value: 60% size, muted. */
+@utility unit {
+  font-size: 0.6em;
+  color: var(--color-ink-muted);
+}
+
+/* Hairline rules */
+@utility rule-b {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* Faint measurement grid, title block only (A.3 --grid). Hard-edged 1 px lines. */
+@utility grid-paper {
+  background-color: var(--color-sheet);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Styleguide only: show hover, pressed, focus or visited without the pointer. */
+@custom-variant force-hover (&:hover, &[data-force='hover']);
+@custom-variant force-active (&:active, &[data-force='active']);
+@custom-variant force-focus (&:focus-visible, &[data-force='focus']);
+@custom-variant force-visited (&:visited, &[data-force='visited']);

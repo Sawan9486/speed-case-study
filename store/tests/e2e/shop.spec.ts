@@ -1,0 +1,385 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { catalogue } from '../../content/catalogue';
+import { headingWidths, orphanedHeadings } from './headings';
+import { pages } from './pages';
+import { visit } from './visit';
+
+const drawer = (page: Page) => page.getByRole('dialog', { name: 'Your basket' });
+const openBasket = (page: Page) => page.getByRole('button', { name: /^Basket/ }).click();
+const add = (page: Page) => page.getByRole('button', { name: 'Add to basket' }).click();
+
+test.describe('every page', () => {
+  for (const [name, path] of Object.entries(pages)) {
+    // One window per size: a second load comes from the cache, and Playwright then waits forever.
+    for (const width of [375, 1440]) {
+      test(`${name}: no axe violations at ${width}`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.setViewportSize({ width, height: 900 });
+        await visit(page, path);
+        // The finished page counts. While the slow version loads, axe can catch it half built.
+        await page.waitForLoadState('networkidle');
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
+      });
+    }
+  }
+
+  const all = [...Object.values(pages), ...catalogue.products.map((p) => `/product/${p.slug}`)];
+  for (const width of headingWidths) {
+    test(`at ${width} px: headings wrap well and nothing scrolls sideways`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of new Set(all)) {
+        await visit(page, path);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await orphanedHeadings(page), path).toEqual([]);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, path).toBe(0);
+      }
+    });
+  }
+});
+
+test.describe('basket', () => {
+  test('add two products, change a quantity, remove one', async ({ page }) => {
+    await visit(page, '/product/ancoats-lounge-chair');
+    await add(page);
+    await visit(page, '/product/fika-mug-set');
+    await page.getByRole('button', { name: 'One more Fika mugs, set of 4' }).click();
+    await add(page);
+    await openBasket(page);
+    await expect(page.getByTestId('subtotal')).toHaveText('£771.00');
+
+    await drawer(page).getByRole('button', { name: 'One fewer Fika mugs, set of 4' }).click();
+    await expect(page.getByTestId('subtotal')).toHaveText('£733.00');
+
+    await drawer(page).getByRole('button', { name: 'Remove Ancoats lounge chair' }).click();
+    await expect(page.getByTestId('subtotal')).toHaveText('£38.00');
+    await expect(drawer(page).getByRole('heading', { name: 'Your basket' })).toBeFocused();
+    await expect(
+      drawer(page).getByRole('button', { name: 'Checkout is switched off in this demo store.' }),
+    ).toBeDisabled();
+
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Basket 1 item' })).toBeVisible();
+  });
+
+  test('keeps focus inside, closes on Escape and gives focus back', async ({ page }) => {
+    await visit(page, '/product/pennine-throw');
+    await add(page);
+    const opener = page.getByRole('button', { name: /^Basket/ });
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer(page)).toBeVisible();
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < 9; i++) {
+        await page.keyboard.press(key);
+        const inside = await page.evaluate(
+          () => document.activeElement?.closest('dialog') !== null,
+        );
+        expect(inside, `${key} ${i + 1}`).toBe(true);
+      }
+    }
+    await page.keyboard.press('Escape');
+    await expect(drawer(page)).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
+  test('the basket button keeps its name on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await visit(page, '/');
+    await expect(page.getByRole('button', { name: 'Basket 0 items' })).toBeVisible();
+  });
+
+  test('is empty at first, and says so', async ({ page }) => {
+    await visit(page, '/');
+    await openBasket(page);
+    await expect(drawer(page)).toContainText(
+      'Your basket is empty. The throws are a good place to start.',
+    );
+    await drawer(page).getByRole('link', { name: 'Textiles' }).click();
+    await expect(page).toHaveURL(/\/shop\/textiles$/);
+    await expect(drawer(page)).toBeHidden();
+  });
+
+  test('never holds more than the stock that is left', async ({ page }) => {
+    await visit(page, '/product/fika-stool'); // 2 left
+    await add(page);
+    await page.waitForTimeout(2100);
+    await add(page);
+    const all = page.getByRole('button', { name: 'All 2 are in your basket' });
+    await expect(all).toHaveAttribute('aria-disabled', 'true', { timeout: 4000 });
+    await expect(page.getByRole('button', { name: 'Basket 2 items' })).toBeVisible();
+  });
+});
+
+test.describe('product page', () => {
+  test('a thumbnail swaps the main photo', async ({ page }) => {
+    await visit(page, '/product/ancoats-lounge-chair');
+    const main = page.getByTestId('gallery-main').getByRole('img');
+    await expect(main).toHaveAccessibleName(/^Armchair with a high back/);
+    const second = page.getByRole('button', { name: /^Show photo 2/ });
+    await second.click();
+    await expect(second).toHaveAttribute('aria-pressed', 'true');
+    await expect(main).toHaveAccessibleName(/^Close-up of the oak armrest/);
+  });
+
+  test('"Added to basket" shows for two seconds', async ({ page }) => {
+    await visit(page, '/product/pennine-throw');
+    await add(page);
+    const added = page.getByRole('button', { name: 'Added to basket' });
+    await expect(added).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(added).toBeVisible();
+    await expect(added).toBeHidden({ timeout: 1500 });
+    await expect(page.getByRole('button', { name: 'Add to basket' })).toBeVisible();
+  });
+
+  test('a sold-out product has a disabled button that says so', async ({ page }) => {
+    await visit(page, '/product/hearth-candle-holders');
+    await expect(page.getByRole('button', { name: 'Sold out' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Add to basket' })).toHaveCount(0);
+  });
+
+  test('on a phone the button stays on screen', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await visit(page, '/product/pennine-throw');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.getByRole('button', { name: 'Add to basket' })).toBeInViewport();
+  });
+});
+
+test.describe('category page', () => {
+  const names = (page: Page) => page.locator('.grid .card__name').allInnerTexts();
+  const plain = (list: string[]) => list.map((n) => n.replaceAll(' ', ' '));
+
+  test('filters by material and announces the count', async ({ page }) => {
+    await visit(page, '/shop/living');
+    const count = page.getByRole('status');
+    await expect(count).toHaveText('5 products');
+    const ash = page.getByRole('button', { name: 'Ash' });
+    await ash.click();
+    await expect(ash).toHaveAttribute('aria-pressed', 'true');
+    await expect(count).toHaveText('1 product');
+    const pine = page.getByRole('button', { name: 'Pine' });
+    await pine.click();
+    await expect(count).toHaveText('2 products');
+    expect(plain(await names(page)).sort()).toEqual(['Fika stool', 'Lind bench']);
+    await page.reload(); // the choice is in the address
+    await expect(count).toHaveText('2 products');
+    await ash.click();
+    await pine.click();
+    await expect(count).toHaveText('5 products');
+  });
+
+  test('sorts by price', async ({ page }) => {
+    await visit(page, '/shop/kitchen');
+    await page.getByLabel('Sort by').selectOption('price-asc');
+    await expect(page).toHaveURL(/sort=price-asc/);
+    expect(plain(await names(page))).toEqual([
+      'Glass carafe, 1 L',
+      'Oak serving board',
+      'Enamel coffee pot, 1.2 L',
+      'Fika mugs, set of 4',
+      'Oat bowls, set of 4',
+    ]);
+  });
+
+  test('an empty result offers a way back', async ({ page }) => {
+    await visit(page, '/shop/living?material=steel');
+    await expect(page.getByRole('status')).toHaveText('0 products');
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(page.getByRole('status')).toHaveText('5 products');
+  });
+});
+
+test.describe('header and other pages', () => {
+  test('the mobile menu works from the keyboard and closes on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await visit(page, '/');
+    const button = page.getByRole('button', { name: 'Open menu' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    const nav = page.getByRole('navigation', { name: 'Shop' });
+    await expect(nav.getByRole('link')).toHaveCount(5);
+    await page.keyboard.press('Tab'); // logo
+    await page.keyboard.press('Tab');
+    await expect(nav.getByRole('link', { name: 'Living room' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(nav).toBeHidden();
+    await expect(button).toBeFocused();
+    await button.click();
+    await nav.getByRole('link', { name: 'Lighting' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lighting');
+    await expect(nav).toBeHidden();
+  });
+
+  test('the carousel moves by its buttons and stops at each end', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await visit(page, '/');
+    const previous = page.getByRole('button', { name: 'Previous products' });
+    const next = page.getByRole('button', { name: 'Next products' });
+    await expect(previous).toHaveAttribute('aria-disabled', 'true');
+    await next.click();
+    await expect(previous).toHaveAttribute('aria-disabled', 'false');
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await previous.click();
+    await expect(previous).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  for (const width of [1440, 768, 390]) {
+    test(`the carousel reaches every card at ${width}, by button and by Tab`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await visit(page, '/');
+      const cards = page.locator('.carousel').getByRole('listitem');
+      const next = page.getByRole('button', { name: 'Next products' });
+      await expect(cards).toHaveCount(8);
+      // By key: a click would wait for a button that has just been switched off.
+      while ((await next.getAttribute('aria-disabled')) !== 'true') await next.press('Enter');
+      // The last card ends where the arrow buttons end.
+      const right = async (l: Locator) => {
+        const box = (await l.boundingBox())!;
+        return box.x + box.width;
+      };
+      await expect
+        .poll(async () => Math.abs((await right(cards.last())) - (await right(next))))
+        .toBeLessThan(3);
+
+      await cards.first().getByRole('link').focus();
+      for (let i = 0; i < 8; i++) {
+        await expect(cards.nth(i).getByRole('link')).toBeFocused();
+        await expect(cards.nth(i)).toBeInViewport({ ratio: 0.5 });
+        await page.keyboard.press('Tab');
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    });
+  }
+
+  test('nothing in the carousel is hidden from screen readers', async ({ page }) => {
+    await visit(page, '/');
+    await page.getByRole('button', { name: 'Next products' }).click();
+    await expect(page.locator('.carousel .card').first()).toBeVisible();
+    await expect(page.locator('.carousel [aria-hidden="true"]:not(i)')).toHaveCount(0);
+  });
+
+  test('the 404 page answers 404 and links to all four categories', async ({ page }) => {
+    const response = await visit(page, pages['404']);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'This one’s not on the shop floor.',
+    );
+    await expect(page.getByRole('main').getByRole('link')).toHaveCount(4);
+  });
+
+  test('About text runs 60 to 75 characters a line', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await visit(page, '/about');
+    await page.evaluate(() => document.fonts.ready);
+    // Full lines only: the last line of a paragraph is whatever is left.
+    const average = await page.locator('.about__text p').evaluateAll((paragraphs) => {
+      const lengths = paragraphs.flatMap((p) => {
+        const node = p.firstChild!;
+        const lines = new Map<number, number>();
+        for (let i = 0; i < node.textContent!.length; i++) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const top = Math.round(range.getBoundingClientRect().top);
+          lines.set(top, (lines.get(top) ?? 0) + 1);
+        }
+        return [...lines.values()].slice(0, -1);
+      });
+      return lengths.reduce((a, b) => a + b, 0) / lengths.length;
+    });
+    expect(average).toBeGreaterThanOrEqual(60);
+    expect(average).toBeLessThanOrEqual(75);
+  });
+
+  test('the demo bar is the same height with either text', async ({ page }) => {
+    const longer =
+      'Demo store. This is the slow ‘before’ version of a speed case study, built slow on purpose. ';
+    for (const width of headingWidths) {
+      await page.setViewportSize({ width, height: 900 });
+      await visit(page, '/');
+      const text = page.locator('.demo-bar p > span');
+      const height = async () => (await page.locator('.demo-bar').boundingBox())!.height;
+      const after = await height();
+      await text.evaluate((p, t) => (p.firstChild!.textContent = t), longer);
+      expect(await height(), `${width} px`).toBe(after);
+    }
+  });
+});
+
+test.describe('left over and never cached (SLOW_PATTERNS.md S7 and S9)', () => {
+  test('the old theme and animate.css change nothing on any page', async ({ page }) => {
+    for (const path of Object.values(pages)) {
+      await visit(page, path);
+      await page.locator('main h1').first().waitFor();
+      const used = await page.evaluate(() => {
+        const hits: string[] = [];
+        const check = (rules: CSSRuleList) => {
+          for (const rule of rules) {
+            if (rule instanceof CSSStyleRule && rule.selectorText !== ':root') {
+              if (document.querySelector(rule.selectorText.replace(/:(hover|focus)/g, '')))
+                hits.push(rule.selectorText);
+            } else if (rule instanceof CSSMediaRule) check(rule.cssRules);
+          }
+        };
+        const old = [...document.styleSheets].filter((s) =>
+          /legacy-theme|animate/.test(s.href ?? ''),
+        );
+        for (const sheet of old) check(sheet.cssRules);
+        return { sheets: old.length, hits };
+      });
+      expect(used, path).toEqual({ sheets: 2, hits: [] });
+    }
+  });
+
+  test('every kind of file says no-store', async ({ request }) => {
+    for (const path of [
+      '/',
+      '/about',
+      '/theme/fonts.css',
+      '/fonts/ZillaSlab-SemiBold.ttf',
+      '/images/originals/fika-stool.jpg',
+      '/vendor/jquery/jquery-3.7.1.min.js',
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()['cache-control'], path).toBe('no-store');
+    }
+  });
+});
+
+test.describe('built in the browser (SLOW_PATTERNS.md S5)', () => {
+  test('the HTML has no product names, the page title still does', async ({ page, request }) => {
+    for (const path of ['/', '/shop/living', '/product/ancoats-lounge-chair']) {
+      const html = await (await request.get(path)).text();
+      for (const p of catalogue.products) expect(html, path).not.toContain(p.name);
+    }
+    await visit(page, '/product/ancoats-lounge-chair');
+    await expect(page).toHaveTitle('Ancoats lounge chair · Rowe & Lind');
+    await page.getByRole('link', { name: 'Canal side table' }).click();
+    await expect(page).toHaveTitle('Canal side table · Rowe & Lind');
+    await page.goBack();
+    await expect(page).toHaveTitle('Ancoats lounge chair · Rowe & Lind');
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Our story' }).click();
+    await expect(page).toHaveTitle('Our story · Rowe & Lind');
+    await page.goBack();
+    await expect(page).toHaveTitle('Ancoats lounge chair · Rowe & Lind');
+    await page.getByRole('banner').getByRole('link', { name: 'Rowe & Lind' }).click();
+    await expect(page).toHaveURL('/');
+    await page.waitForTimeout(500);
+    await expect(page).toHaveTitle('Rowe & Lind');
+  });
+
+  test('says so when the catalogue does not arrive', async ({ page }) => {
+    await page.route('**/data/catalogue.json', (route) => route.abort());
+    await page.goto('/shop/living');
+    await expect(page.getByText('The shop did not load.')).toBeVisible();
+  });
+});

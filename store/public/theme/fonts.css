@@ -1,0 +1,3 @@
+/* Slow on purpose: a chain of stylesheets before the first font. SLOW_PATTERNS.md S2. */
+@import url('/theme/zilla-slab.css');
+@import url('/theme/albert-sans.css');

@@ -1,0 +1,73 @@
+name: measure
+
+# Measures versions of the store and offers the results as a pull request. All versions run one after
+# the other in the same job: two GitHub machines are not equally fast, so numbers from different jobs
+# must not be compared. Official numbers come from a quiet Mac first; this is the repeatable check.
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: 'all, ends (before and the last fix), or a list such as S0,C1'
+        default: ends
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Local names for the branches
+        run: git branch --track after origin/after || true
+
+      - name: Measure
+        id: measure
+        env:
+          VERSIONS: ${{ inputs.versions }}
+        run: |
+          rm -rf results/commits results/raw results/filmstrips results/summary.json
+          pnpm measure:refs --machine "GitHub Actions ubuntu-latest" "$VERSIONS"
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: results
+          retention-days: 30
+
+      - name: Offer the results as a pull request
+        if: always() && steps.measure.outcome != 'skipped' && hashFiles('results/summary.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="results/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add results
+          git commit -m "results: $(date -u +%F), GitHub Actions"
+          git push origin "$branch"
+          gh pr create --title "results: $(date -u +%F)" --head "$branch" \
+            --body "Measured by run ${{ github.run_id }}. Compare the machine and the spread with the numbers on main before merging."
