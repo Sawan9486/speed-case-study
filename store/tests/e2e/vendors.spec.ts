@@ -5,27 +5,26 @@ import { visit } from './visit';
 const vendor = 'http://localhost:4001';
 
 test.describe('simulated vendor scripts', () => {
-  test('the winning headline is shown, also after coming back to the home page', async ({
-    page,
-  }) => {
+  test('the winning headline is in the page itself, no testing script needed', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (r) => requests.push(r.url()));
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await visit(page, '/');
     const headline = page.getByRole('heading', { level: 1 });
     await expect(headline).toHaveText('Made upstairs. Sold downstairs.');
-    await expect(page.locator('html')).not.toHaveClass(/ab-hide/);
     const nav = page.getByRole('navigation', { name: 'Shop' });
     await nav.getByRole('link', { name: 'Our story' }).click();
     await expect(headline).toHaveText('Our story');
     await page.getByRole('banner').getByRole('link', { name: 'Rowe & Lind' }).click();
     await expect(headline).toHaveText('Made upstairs. Sold downstairs.');
     expect(errors).toEqual([]);
+    expect(requests.filter((url) => url.includes('/ab.js'))).toEqual([]);
   });
 
   test('the shop still works when the vendor is down', async ({ page }) => {
     await page.route(`${vendor}/**`, (route) => route.abort());
     await visit(page, '/');
-    await expect(page.locator('html')).not.toHaveClass(/ab-hide/, { timeout: 4000 });
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 

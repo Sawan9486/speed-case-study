@@ -21,9 +21,10 @@ export function HomeView() {
         <Photo image={home.heroImage} crop="fill" loading="lazy" className="hero__photo" />
         <div className="container hero__place">
           <div className="hero__sign">
-            {/* The A/B script may change this text before React starts. */}
-            <h1 data-ab="hero-headline" suppressHydrationWarning>
-              {home.headline}
+            <h1>
+              {home.headline.map((line) => (
+                <span key={line}>{line} </span>
+              ))}
             </h1>
             <p>{home.subline}</p>
             <Link className="btn" href="/shop/living">

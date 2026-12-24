@@ -14,17 +14,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-// The usual snippet from an A/B testing tool: hide the page until the tool has run, but show it
-// after 1.5 seconds whatever happens. SLOW_PATTERNS.md S3.
-const antiFlicker = `(function (h) {
-  h.classList.add('ab-hide');
-  setTimeout(function () { h.classList.remove('ab-hide'); }, 1500);
-})(document.documentElement);`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The snippet changes the class on <html> before React starts.
-    <html lang="en-GB" suppressHydrationWarning>
+    <html lang="en-GB">
       {/* eslint-disable @next/next/no-sync-scripts, @next/next/no-css-tags -- slow on purpose, see SLOW_PATTERNS.md */}
       <head>
         <link rel="stylesheet" href="/theme/fonts.css" />
@@ -35,9 +27,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/vendor/slick/slick-theme.css" />
         <script src="/vendor/jquery/jquery-3.7.1.min.js" />
         <script src="/vendor/slick/slick.min.js" />
-        <style>{'.ab-hide { opacity: 0 !important; }'}</style>
-        <script dangerouslySetInnerHTML={{ __html: antiFlicker }} />
-        <script src={`${env.vendorOrigin}/ab.js`} />
         <script src={`${env.vendorOrigin}/analytics.js`} />
       </head>
       <body>

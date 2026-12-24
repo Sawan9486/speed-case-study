@@ -29,9 +29,8 @@ export const shop = {
 };
 
 export const home = {
-  // Headline A of the A/B test. The testing script swaps it for headline B,
-  // "Made upstairs. Sold downstairs.", which is the one visitors end up seeing.
-  headline: 'Furniture and homeware from a Manchester mill',
+  // The winner of the A/B test. Headline A was "Furniture and homeware from a Manchester mill".
+  headline: ['Made upstairs.', 'Sold downstairs.'],
   subline:
     'Oak and ash furniture from our workshop, wool from Lancashire, stoneware from Småland. Dyehouse Yard, Ancoats.',
   button: 'Shop the living room',
