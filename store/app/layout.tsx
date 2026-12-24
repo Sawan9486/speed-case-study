@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { IconSprite } from '@/components/Icon';
 import { env } from '@/lib/env';
@@ -33,7 +34,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/vendor/slick/slick-theme.css" />
         <script src="/vendor/jquery/jquery-3.7.1.min.js" />
         <script src="/vendor/slick/slick.min.js" />
-        <script src={`${env.vendorOrigin}/analytics.js`} />
       </head>
       <body>
         <IconSprite />
@@ -42,6 +42,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <script src={`${env.vendorOrigin}/chat.js`} data-theme="pine" />
+        {/* After the page has loaded and the browser has nothing better to do. */}
+        <Script src={`${env.vendorOrigin}/analytics.js`} strategy="lazyOnload" />
       </body>
     </html>
   );

@@ -28,6 +28,17 @@ test.describe('simulated vendor scripts', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
+  test('analytics waits until the page has loaded', async ({ page, request }) => {
+    expect(await (await request.get('/')).text()).not.toMatch(/<script[^>]*analytics\.js/);
+    const order: string[] = [];
+    page.on('load', () => order.push('load'));
+    page.on('request', (r) => {
+      if (r.url().endsWith('/analytics.js')) order.push('analytics');
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(order).toEqual(['load', 'analytics']);
+  });
+
   test('beacons carry an event name and a path, and nothing else', async ({ page, context }) => {
     const beacons: string[] = [];
     page.on('request', async (r) => {
