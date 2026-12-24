@@ -335,16 +335,13 @@ main:focus {
   .hero__sign {
     width: fit-content;
     max-width: 44rem;
+    /* The sign hangs 48 px below the photo's edge. */
+    margin-top: calc(-1 * (20rem - var(--s-7)));
     margin-left: calc(-1 * var(--page-margin));
     padding: var(--s-6) var(--s-7) 0 var(--page-margin);
     min-height: 20rem;
     align-content: start;
     background: var(--page);
-  }
-
-  /* The sign hangs 48 px below the photo's edge, once there is a photo. */
-  .hero__photo.photo--fill + .hero__place .hero__sign {
-    margin-top: calc(-1 * (20rem - var(--s-7)));
   }
 
   .hero__sign h1 {

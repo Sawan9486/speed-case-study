@@ -1,7 +1,4 @@
-'use client';
-
-import { useCallback, useState, type CSSProperties } from 'react';
-import { flushSync } from 'react-dom';
+import type { CSSProperties } from 'react';
 import type { ImageRef } from '@/content/schema';
 import { sources, type BoxWidth } from '@/lib/photo';
 
@@ -25,10 +22,7 @@ type Props = {
 const shape = { '4x5': 4 / 5, '1x1': 1, '3x2': 3 / 2, fill: undefined };
 const nothing = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
-/**
- * A photo in the size the screen needs. Its dimensions are not in the HTML, so the page makes room
- * only when the first bytes arrive. SLOW_PATTERNS.md S6.
- */
+/** A photo in the size the screen needs. Its room on the page is kept before it arrives. */
 export function Photo({
   image,
   crop,
@@ -39,21 +33,6 @@ export function Photo({
   decorative = false,
   className,
 }: Props) {
-  const [sized, setSized] = useState(false);
-
-  // The crop goes on in the same frame as the browser learns the photo's size, so the page
-  // jumps once per photo, as with any <img> without dimensions, and never twice.
-  const watch = useCallback((img: HTMLImageElement | null) => {
-    if (!img) return;
-    const watcher = new ResizeObserver(() => {
-      if (!img.naturalWidth) return;
-      watcher.disconnect();
-      flushSync(() => setSized(true));
-    });
-    watcher.observe(img);
-    return () => watcher.disconnect();
-  }, []);
-
   const { avif, webp, src, sizes } = sources(image, width, box ?? shape[crop]);
   const style: CSSProperties = {
     objectPosition: image.focal,
@@ -61,16 +40,17 @@ export function Photo({
     transform: image.zoom ? `scale(${image.zoom})` : undefined,
   };
   return (
-    <span className={['photo', sized && `photo--${crop}`, className].filter(Boolean).join(' ')}>
+    <span className={['photo', `photo--${crop}`, className].filter(Boolean).join(' ')}>
       <picture>
         {hoverOnly && <source media="(hover: none)" srcSet={nothing} />}
         <source type="image/avif" srcSet={avif} sizes={sizes} />
         <source type="image/webp" srcSet={webp} sizes={sizes} />
         <img
-          ref={watch}
           loading={priority ? undefined : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           src={src}
+          width={image.width}
+          height={image.height}
           alt={decorative ? '' : image.alt}
           style={style}
         />

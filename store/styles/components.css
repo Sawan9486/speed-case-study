@@ -442,16 +442,11 @@ i.icon {
   display: contents;
 }
 
-/* No room is kept for a photo that has not arrived: SLOW_PATTERNS.md S6. */
+/* Out of the flow, so a photo's own size can never stretch its box. */
 .photo img {
-  width: 100%;
-  height: auto;
-}
-
-/* Once the size is known the crop goes on, and the photo's own size can't stretch its box. */
-.photo[class*='photo--'] img {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }

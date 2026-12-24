@@ -401,4 +401,24 @@ test.describe('photos', () => {
     expect(photos.filter((p) => p.includes('originals'))).toEqual([]);
     await expect(page.locator('main img:not([loading="lazy"])')).toHaveCount(1);
   });
+
+  test('have their room kept, so nothing moves while the page loads', async ({ page }) => {
+    // Shifts without any tap or key press, added up as the browser reports them.
+    await page.addInitScript(() => {
+      const w = window as unknown as { shift: number };
+      w.shift = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          w.shift += (entry as unknown as { value: number }).value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['/', '/shop/living', '/product/ancoats-lounge-chair', '/about']) {
+      await visit(page, path);
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('main img:not([width][height])')).toHaveCount(0);
+      const shift = await page.evaluate(() => (window as unknown as { shift: number }).shift);
+      expect(shift, path).toBeLessThanOrEqual(0.02);
+    }
+  });
 });
