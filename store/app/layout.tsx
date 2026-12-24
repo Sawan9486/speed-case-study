@@ -19,7 +19,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       {/* eslint-disable @next/next/no-sync-scripts, @next/next/no-css-tags -- slow on purpose, see SLOW_PATTERNS.md */}
       <head>
-        <link rel="stylesheet" href="/theme/fonts.css" />
+        <link
+          rel="preload"
+          href="/fonts/zilla-slab-600.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href="/theme/legacy-theme.css" />
         <link rel="stylesheet" href="/vendor/animate/animate.min.css" />
         <link rel="stylesheet" href="/vendor/lucide/lucide.css" />

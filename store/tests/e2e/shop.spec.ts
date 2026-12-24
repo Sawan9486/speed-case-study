@@ -343,8 +343,7 @@ test.describe('left over and never cached (SLOW_PATTERNS.md S7 and S9)', () => {
     for (const path of [
       '/',
       '/about',
-      '/theme/fonts.css',
-      '/fonts/ZillaSlab-SemiBold.ttf',
+      '/fonts/zilla-slab-600.woff2',
       '/images/originals/fika-stool.jpg',
       '/vendor/jquery/jquery-3.7.1.min.js',
     ]) {
@@ -420,5 +419,45 @@ test.describe('photos', () => {
       const shift = await page.evaluate(() => (window as unknown as { shift: number }).shift);
       expect(shift, path).toBeLessThanOrEqual(0.02);
     }
+  });
+});
+
+test.describe('fonts', () => {
+  test('are three small files, and the page waits for none of them', async ({ page }) => {
+    let bytes = 0;
+    const files = new Set<string>();
+    page.on('response', async (r) => {
+      const { pathname } = new URL(r.url());
+      if (!pathname.startsWith('/fonts/')) return;
+      files.add(pathname);
+      bytes += Number(r.headers()['content-length']);
+    });
+    await visit(page, '/');
+    await page.evaluate(() => document.fonts.ready);
+    expect(files.size).toBe(3);
+    expect(bytes).toBeLessThan(90_000);
+    const waits = await page.evaluate(() =>
+      [...document.fonts]
+        .filter((f) => f.family.replaceAll('"', '') !== 'lucide' && f.display === 'block')
+        .map((f) => f.family),
+    );
+    expect(waits).toEqual([]);
+  });
+
+  test('the stand-in fonts take the same room, so no heading or paragraph moves', async ({
+    page,
+  }) => {
+    await page.route('**/fonts/*.woff2', (route) => route.abort());
+    const height = async () => {
+      await visit(page, '/about');
+      return page.locator('.about__body').evaluate((el) => el.getBoundingClientRect().height);
+    };
+    await page.setViewportSize({ width: 390, height: 844 });
+    const before = await height();
+    await page.unroute('**/fonts/*.woff2');
+    await page.goto('about:blank');
+    const after = await height();
+    // One line of text more or less over the whole story is as close as a stand-in gets.
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(56);
   });
 });

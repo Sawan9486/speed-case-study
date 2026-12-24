@@ -1,4 +1,67 @@
-/* Base: reset, type scale. Values come from tokens.css; fonts from public/theme/fonts.css. */
+/* Base: fonts, reset, type scale. All values come from tokens.css. */
+
+@font-face {
+  font-family: 'Zilla Slab';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/zilla-slab-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/zilla-slab-600-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/albert-sans-variable.woff2') format('woff2');
+}
+
+/* Shown until the real font arrives: a font the visitor already has, scaled to the same letter
+   widths and line height, so the text does not move when the fonts swap. The numbers are the
+   real font's average width and ascent and descent, compared with Times New Roman and Arial
+   (measured on Liberation Serif and Sans, which have the same widths). */
+@font-face {
+  font-family: 'Zilla Slab Fallback';
+  font-style: normal;
+  font-weight: 600;
+  src:
+    local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
+  size-adjust: 101.94%;
+  ascent-override: 92.61%;
+  descent-override: 25.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Zilla Slab Fallback';
+  font-style: italic;
+  font-weight: 600;
+  src:
+    local('Times New Roman Bold Italic'), local('TimesNewRomanPS-BoldItalicMT'),
+    local('Liberation Serif Bold Italic');
+  size-adjust: 98.14%;
+  ascent-override: 96.19%;
+  descent-override: 26.09%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Albert Sans Fallback';
+  font-weight: 400 600;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 103.89%;
+  ascent-override: 91.44%;
+  descent-override: 24.06%;
+  line-gap-override: 0%;
+}
 
 *,
 *::before,

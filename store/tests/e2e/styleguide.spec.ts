@@ -22,7 +22,7 @@ test.describe('store styleguide', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 
-  test("loads the shop's five text fonts and the icon font", async ({ page }) => {
+  test("loads the shop's three text fonts and the icon font", async ({ page }) => {
     await page.goto('/styleguide');
     await page.evaluate(() => document.fonts.ready);
     const loaded = await page.evaluate(() =>
@@ -34,9 +34,7 @@ test.describe('store styleguide', () => {
       expect.arrayContaining([
         'Zilla Slab 600 normal',
         'Zilla Slab 600 italic',
-        'Albert Sans 400 normal',
-        'Albert Sans 500 normal',
-        'Albert Sans 600 normal',
+        'Albert Sans 400 600 normal',
         'lucide normal normal',
       ]),
     );

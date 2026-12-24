@@ -19,8 +19,9 @@
   --error: #a3123a; /* form errors, sold out: always with an icon or text */
 
   /* Type: B.4 */
-  --font-display: 'Zilla Slab', 'Rockwell', 'Roboto Slab', 'Georgia', serif;
-  --font-text: 'Albert Sans', 'Helvetica Neue', 'Arial', system-ui, sans-serif;
+  --font-display: 'Zilla Slab', 'Zilla Slab Fallback', 'Rockwell', 'Roboto Slab', 'Georgia', serif;
+  --font-text:
+    'Albert Sans', 'Albert Sans Fallback', 'Helvetica Neue', 'Arial', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace; /* token names on /styleguide */
 
   --t-xs: 0.75rem; /* 12 */
