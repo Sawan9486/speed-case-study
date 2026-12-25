@@ -46,8 +46,9 @@ jobs:
         env:
           VERSIONS: ${{ inputs.versions }}
         run: |
-          rm -rf results/commits results/raw results/filmstrips results/summary.json
+          rm -rf results
           pnpm measure:refs --machine "GitHub Actions ubuntu-latest" "$VERSIONS"
+          pnpm measure:pack
 
       - name: Keep the reports
         if: always()

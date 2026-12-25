@@ -1,0 +1,2900 @@
+{
+  "status": "official",
+  "generatedAt": "2026-12-25T18:37:30.619Z",
+  "before": {
+    "sha": "ddf7afa022a25da629eef457103e342a24383dbd",
+    "ref": "before-v1",
+    "fixId": "S0",
+    "status": "official",
+    "measuredAt": "2026-12-25T18:08:12.407Z",
+    "environment": "local",
+    "machine": {
+      "name": "MacBook Pro M5 Pro",
+      "os": "darwin 27.0.0 arm64",
+      "cpu": "Apple M5 Pro",
+      "benchmarkIndex": {
+        "median": 4863.25,
+        "min": 4809.5,
+        "max": 4941.5,
+        "runs": [
+          4896,
+          4941.5,
+          4928.5,
+          4901.5,
+          4904,
+          4910,
+          4879.5,
+          4884.5,
+          4842.5,
+          4910,
+          4866,
+          4809.5,
+          4856,
+          4860.5,
+          4852,
+          4837.5,
+          4839.5,
+          4836.5,
+          4856,
+          4820.5
+        ]
+      }
+    },
+    "tools": {
+      "lighthouse": "13.9.0",
+      "chrome": "159.0.0.0",
+      "node": "v26.12.1",
+      "lhci": "0.18.0"
+    },
+    "settings": {
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "cpuSlowdown": 4,
+      "runs": 5
+    },
+    "urls": [
+      {
+        "url": "/",
+        "score": {
+          "median": 0.57,
+          "min": 0.49,
+          "max": 0.57,
+          "runs": [
+            0.49,
+            0.57,
+            0.57,
+            0.57,
+            0.57
+          ]
+        },
+        "fcpMs": {
+          "median": 2011.2914,
+          "min": 2010.2746,
+          "max": 2019.0605,
+          "runs": [
+            2019.0605,
+            2011.8393,
+            2011.2914,
+            2010.2746,
+            2010.3204
+          ]
+        },
+        "lcpMs": {
+          "median": 28506.9612,
+          "min": 28431.8742,
+          "max": 28662.1815,
+          "runs": [
+            28662.1815,
+            28508.5179,
+            28431.8742,
+            28506.8238,
+            28506.9612
+          ]
+        },
+        "cls": {
+          "median": 0.3185,
+          "min": 0.3185,
+          "max": 0.8473,
+          "runs": [
+            0.8473,
+            0.3185,
+            0.3185,
+            0.3185,
+            0.3185
+          ]
+        },
+        "tbtMs": {
+          "median": 9,
+          "min": 8,
+          "max": 15,
+          "runs": [
+            15,
+            9,
+            9,
+            8,
+            8
+          ]
+        },
+        "siMs": {
+          "median": 2446.0117,
+          "min": 2427.1914,
+          "max": 2467.1214,
+          "runs": [
+            2467.1214,
+            2439.5494,
+            2452.9091,
+            2427.1914,
+            2446.0117
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 9511106,
+            "min": 9503742,
+            "max": 9515136,
+            "runs": [
+              9515136,
+              9511106,
+              9503742,
+              9511106,
+              9511106
+            ]
+          },
+          "js": {
+            "median": 287004,
+            "min": 283652,
+            "max": 287927,
+            "runs": [
+              287927,
+              287004,
+              283652,
+              287004,
+              287004
+            ]
+          },
+          "css": {
+            "median": 45744,
+            "min": 45744,
+            "max": 45744,
+            "runs": [
+              45744,
+              45744,
+              45744,
+              45744,
+              45744
+            ]
+          },
+          "img": {
+            "median": 8554891,
+            "min": 8554891,
+            "max": 8554891,
+            "runs": [
+              8554891,
+              8554891,
+              8554891,
+              8554891,
+              8554891
+            ]
+          },
+          "font": {
+            "median": 598773,
+            "min": 598773,
+            "max": 598773,
+            "runs": [
+              598773,
+              598773,
+              598773,
+              598773,
+              598773
+            ]
+          },
+          "doc": {
+            "median": 2767,
+            "min": 2767,
+            "max": 2767,
+            "runs": [
+              2767,
+              2767,
+              2767,
+              2767,
+              2767
+            ]
+          },
+          "thirdParty": {
+            "median": 85147,
+            "min": 85147,
+            "max": 85147,
+            "runs": [
+              85147,
+              85147,
+              85147,
+              85147,
+              85147
+            ]
+          }
+        },
+        "requests": {
+          "median": 62,
+          "min": 59,
+          "max": 66,
+          "runs": [
+            66,
+            62,
+            59,
+            62,
+            62
+          ]
+        },
+        "lcpElement": "main#main > section.hero > span.photo > img",
+        "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost--2026_12_25_18_05_19.report.json.gz"
+      },
+      {
+        "url": "/shop/living",
+        "score": {
+          "median": 0.76,
+          "min": 0.72,
+          "max": 0.76,
+          "runs": [
+            0.72,
+            0.76,
+            0.72,
+            0.76,
+            0.76
+          ]
+        },
+        "fcpMs": {
+          "median": 1502.2608,
+          "min": 1502.2189,
+          "max": 1502.5093,
+          "runs": [
+            1502.5093,
+            1502.2608,
+            1502.2259,
+            1502.2189,
+            1502.457
+          ]
+        },
+        "lcpMs": {
+          "median": 7503.6855,
+          "min": 7503.3284,
+          "max": 11180.6459,
+          "runs": [
+            11180.6459,
+            7503.3912,
+            11180.0083,
+            7503.3284,
+            7503.6855
+          ]
+        },
+        "cls": {
+          "median": 0.0011,
+          "min": 0.0011,
+          "max": 0.1077,
+          "runs": [
+            0.1077,
+            0.0011,
+            0.1077,
+            0.0011,
+            0.0011
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "siMs": {
+          "median": 1502.2608,
+          "min": 1502.2189,
+          "max": 1502.5093,
+          "runs": [
+            1502.5093,
+            1502.2608,
+            1502.2259,
+            1502.2189,
+            1502.457
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 3391678,
+            "min": 3391678,
+            "max": 3392971,
+            "runs": [
+              3392971,
+              3391678,
+              3392971,
+              3391678,
+              3391678
+            ]
+          },
+          "js": {
+            "median": 287004,
+            "min": 287004,
+            "max": 287004,
+            "runs": [
+              287004,
+              287004,
+              287004,
+              287004,
+              287004
+            ]
+          },
+          "css": {
+            "median": 45744,
+            "min": 45744,
+            "max": 45744,
+            "runs": [
+              45744,
+              45744,
+              45744,
+              45744,
+              45744
+            ]
+          },
+          "img": {
+            "median": 2558298,
+            "min": 2558298,
+            "max": 2558298,
+            "runs": [
+              2558298,
+              2558298,
+              2558298,
+              2558298,
+              2558298
+            ]
+          },
+          "font": {
+            "median": 479096,
+            "min": 479096,
+            "max": 479096,
+            "runs": [
+              479096,
+              479096,
+              479096,
+              479096,
+              479096
+            ]
+          },
+          "doc": {
+            "median": 2936,
+            "min": 2936,
+            "max": 2936,
+            "runs": [
+              2936,
+              2936,
+              2936,
+              2936,
+              2936
+            ]
+          },
+          "thirdParty": {
+            "median": 85147,
+            "min": 85147,
+            "max": 85147,
+            "runs": [
+              85147,
+              85147,
+              85147,
+              85147,
+              85147
+            ]
+          }
+        },
+        "requests": {
+          "median": 48,
+          "min": 48,
+          "max": 50,
+          "runs": [
+            50,
+            48,
+            50,
+            48,
+            48
+          ]
+        },
+        "lcpElement": "article.card > div.card__photos > span.photo > img",
+        "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-shop_living-2026_12_25_18_05_35.report.json.gz"
+      },
+      {
+        "url": "/product/ancoats-lounge-chair",
+        "score": {
+          "median": 0.53,
+          "min": 0.53,
+          "max": 0.75,
+          "runs": [
+            0.53,
+            0.53,
+            0.75,
+            0.53,
+            0.53
+          ]
+        },
+        "fcpMs": {
+          "median": 1502.1397,
+          "min": 1501.8239,
+          "max": 1502.8233,
+          "runs": [
+            1502.8233,
+            1502.2253,
+            1501.8239,
+            1501.9954,
+            1502.1397
+          ]
+        },
+        "lcpMs": {
+          "median": 10204.8143,
+          "min": 8252.7359,
+          "max": 10206.3524,
+          "runs": [
+            10206.3524,
+            10205.0069,
+            8252.7359,
+            10204.4897,
+            10204.8143
+          ]
+        },
+        "cls": {
+          "median": 0.5686,
+          "min": 0.0302,
+          "max": 0.5698,
+          "runs": [
+            0.5686,
+            0.5686,
+            0.0302,
+            0.5698,
+            0.5686
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "siMs": {
+          "median": 1502.1397,
+          "min": 1501.8239,
+          "max": 1502.8233,
+          "runs": [
+            1502.8233,
+            1502.2253,
+            1501.8239,
+            1501.9954,
+            1502.1397
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 3806199,
+            "min": 3806199,
+            "max": 3806199,
+            "runs": [
+              3806199,
+              3806199,
+              3806199,
+              3806199,
+              3806199
+            ]
+          },
+          "js": {
+            "median": 287004,
+            "min": 287004,
+            "max": 287004,
+            "runs": [
+              287004,
+              287004,
+              287004,
+              287004,
+              287004
+            ]
+          },
+          "css": {
+            "median": 45744,
+            "min": 45744,
+            "max": 45744,
+            "runs": [
+              45744,
+              45744,
+              45744,
+              45744,
+              45744
+            ]
+          },
+          "img": {
+            "median": 2976132,
+            "min": 2976132,
+            "max": 2976132,
+            "runs": [
+              2976132,
+              2976132,
+              2976132,
+              2976132,
+              2976132
+            ]
+          },
+          "font": {
+            "median": 479096,
+            "min": 479096,
+            "max": 479096,
+            "runs": [
+              479096,
+              479096,
+              479096,
+              479096,
+              479096
+            ]
+          },
+          "doc": {
+            "median": 2912,
+            "min": 2912,
+            "max": 2912,
+            "runs": [
+              2912,
+              2912,
+              2912,
+              2912,
+              2912
+            ]
+          },
+          "thirdParty": {
+            "median": 85147,
+            "min": 85147,
+            "max": 85147,
+            "runs": [
+              85147,
+              85147,
+              85147,
+              85147,
+              85147
+            ]
+          }
+        },
+        "requests": {
+          "median": 44,
+          "min": 44,
+          "max": 44,
+          "runs": [
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        "lcpElement": "div.gallery > div > span.photo > img",
+        "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-product_ancoats_lounge_chair-2026_12_25_18_06_06.report.json.gz"
+      },
+      {
+        "url": "/about",
+        "score": {
+          "median": 0.75,
+          "min": 0.53,
+          "max": 0.75,
+          "runs": [
+            0.53,
+            0.75,
+            0.53,
+            0.75,
+            0.75
+          ]
+        },
+        "fcpMs": {
+          "median": 1502.3445,
+          "min": 1502.2679,
+          "max": 1502.9133,
+          "runs": [
+            1502.9133,
+            1502.8268,
+            1502.3238,
+            1502.3445,
+            1502.2679
+          ]
+        },
+        "lcpMs": {
+          "median": 11179.5358,
+          "min": 7803.5168,
+          "max": 11180.8266,
+          "runs": [
+            11180.8266,
+            7804.2402,
+            11179.6476,
+            7803.5168,
+            11179.5358
+          ]
+        },
+        "cls": {
+          "median": 0.0164,
+          "min": 0.0164,
+          "max": 0.5358,
+          "runs": [
+            0.5358,
+            0.0164,
+            0.5358,
+            0.0164,
+            0.0164
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "siMs": {
+          "median": 1502.3445,
+          "min": 1502.2679,
+          "max": 1502.9133,
+          "runs": [
+            1502.9133,
+            1502.8268,
+            1502.3238,
+            1502.3445,
+            1502.2679
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 2855663,
+            "min": 2855663,
+            "max": 2855663,
+            "runs": [
+              2855663,
+              2855663,
+              2855663,
+              2855663,
+              2855663
+            ]
+          },
+          "js": {
+            "median": 282030,
+            "min": 282030,
+            "max": 282030,
+            "runs": [
+              282030,
+              282030,
+              282030,
+              282030,
+              282030
+            ]
+          },
+          "css": {
+            "median": 45744,
+            "min": 45744,
+            "max": 45744,
+            "runs": [
+              45744,
+              45744,
+              45744,
+              45744,
+              45744
+            ]
+          },
+          "img": {
+            "median": 2010465,
+            "min": 2010465,
+            "max": 2010465,
+            "runs": [
+              2010465,
+              2010465,
+              2010465,
+              2010465,
+              2010465
+            ]
+          },
+          "font": {
+            "median": 502641,
+            "min": 502641,
+            "max": 502641,
+            "runs": [
+              502641,
+              502641,
+              502641,
+              502641,
+              502641
+            ]
+          },
+          "doc": {
+            "median": 2789,
+            "min": 2789,
+            "max": 2789,
+            "runs": [
+              2789,
+              2789,
+              2789,
+              2789,
+              2789
+            ]
+          },
+          "thirdParty": {
+            "median": 85147,
+            "min": 85147,
+            "max": 85147,
+            "runs": [
+              85147,
+              85147,
+              85147,
+              85147,
+              85147
+            ]
+          }
+        },
+        "requests": {
+          "median": 39,
+          "min": 39,
+          "max": 39,
+          "runs": [
+            39,
+            39,
+            39,
+            39,
+            39
+          ]
+        },
+        "lcpElement": "main#main > article.about > span.photo > img",
+        "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-about-2026_12_25_18_06_26.report.json.gz"
+      }
+    ],
+    "inp": [
+      {
+        "interaction": "basket-open",
+        "median": 39.423,
+        "min": 38.162,
+        "max": 45.523,
+        "runs": [
+          45.523,
+          39.225,
+          38.162,
+          39.436,
+          39.423
+        ]
+      },
+      {
+        "interaction": "filter-change",
+        "median": 44.936,
+        "min": 44.583,
+        "max": 46.337,
+        "runs": [
+          46.337,
+          44.936,
+          45.837,
+          44.847,
+          44.583
+        ]
+      },
+      {
+        "interaction": "gallery-thumb",
+        "median": 35.917,
+        "min": 35.123,
+        "max": 36.404,
+        "runs": [
+          36.15,
+          35.123,
+          35.626,
+          36.404,
+          35.917
+        ]
+      }
+    ],
+    "repeatViewBytes": {
+      "median": 9423511,
+      "min": 9416147,
+      "max": 9423511,
+      "runs": [
+        9416147,
+        9423511,
+        9423511,
+        9423511,
+        9416147
+      ]
+    },
+    "filmstrip": {
+      "lcpMs": 40112,
+      "stoppedAtMs": 54975,
+      "frames": [
+        {
+          "timingMs": 500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/000500.jpg"
+        },
+        {
+          "timingMs": 2500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/002500.jpg"
+        },
+        {
+          "timingMs": 4000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/004000.jpg"
+        },
+        {
+          "timingMs": 4500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/004500.jpg"
+        },
+        {
+          "timingMs": 5500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/005500.jpg"
+        },
+        {
+          "timingMs": 6500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/006500.jpg"
+        },
+        {
+          "timingMs": 7500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/007500.jpg"
+        },
+        {
+          "timingMs": 8000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/008000.jpg"
+        },
+        {
+          "timingMs": 8500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/008500.jpg"
+        },
+        {
+          "timingMs": 9500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/009500.jpg"
+        },
+        {
+          "timingMs": 10500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/010500.jpg"
+        },
+        {
+          "timingMs": 11500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/011500.jpg"
+        },
+        {
+          "timingMs": 12500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/012500.jpg"
+        },
+        {
+          "timingMs": 13000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/013000.jpg"
+        },
+        {
+          "timingMs": 14000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/014000.jpg"
+        },
+        {
+          "timingMs": 15000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/015000.jpg"
+        },
+        {
+          "timingMs": 16000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/016000.jpg"
+        },
+        {
+          "timingMs": 17000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/017000.jpg"
+        },
+        {
+          "timingMs": 18000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/018000.jpg"
+        },
+        {
+          "timingMs": 19000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/019000.jpg"
+        },
+        {
+          "timingMs": 20000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/020000.jpg"
+        },
+        {
+          "timingMs": 21000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/021000.jpg"
+        },
+        {
+          "timingMs": 22000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/022000.jpg"
+        },
+        {
+          "timingMs": 23000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/023000.jpg"
+        },
+        {
+          "timingMs": 24000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/024000.jpg"
+        },
+        {
+          "timingMs": 25000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/025000.jpg"
+        },
+        {
+          "timingMs": 26000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/026000.jpg"
+        },
+        {
+          "timingMs": 27000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/027000.jpg"
+        },
+        {
+          "timingMs": 28000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/028000.jpg"
+        },
+        {
+          "timingMs": 29000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/029000.jpg"
+        },
+        {
+          "timingMs": 30000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/030000.jpg"
+        },
+        {
+          "timingMs": 31000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/031000.jpg"
+        },
+        {
+          "timingMs": 32000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/032000.jpg"
+        },
+        {
+          "timingMs": 33000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/033000.jpg"
+        },
+        {
+          "timingMs": 34000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/034000.jpg"
+        },
+        {
+          "timingMs": 35000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/035000.jpg"
+        },
+        {
+          "timingMs": 36000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/036000.jpg"
+        },
+        {
+          "timingMs": 37000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/037000.jpg"
+        },
+        {
+          "timingMs": 38000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/038000.jpg"
+        },
+        {
+          "timingMs": 39000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/039000.jpg"
+        },
+        {
+          "timingMs": 40000,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/040000.jpg"
+        },
+        {
+          "timingMs": 40500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/040500.jpg"
+        },
+        {
+          "timingMs": 53500,
+          "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/053500.jpg"
+        }
+      ]
+    }
+  },
+  "after": {
+    "sha": "8343f563c01c2a0a5399586242eb56560cad6a78",
+    "ref": "after",
+    "fixId": "C11",
+    "status": "official",
+    "measuredAt": "2026-12-25T18:37:30.613Z",
+    "environment": "local",
+    "machine": {
+      "name": "MacBook Pro M5 Pro",
+      "os": "darwin 27.0.0 arm64",
+      "cpu": "Apple M5 Pro",
+      "benchmarkIndex": {
+        "median": 4708.25,
+        "min": 4686,
+        "max": 4734.5,
+        "runs": [
+          4719,
+          4719,
+          4703,
+          4719,
+          4705.5,
+          4715,
+          4734.5,
+          4709.5,
+          4711.5,
+          4718.5,
+          4710.5,
+          4714.5,
+          4703,
+          4697,
+          4701.5,
+          4706.5,
+          4686,
+          4707,
+          4692.5,
+          4698.5
+        ]
+      }
+    },
+    "tools": {
+      "lighthouse": "13.9.0",
+      "chrome": "159.0.0.0",
+      "node": "v26.12.1",
+      "lhci": "0.18.0"
+    },
+    "settings": {
+      "formFactor": "mobile",
+      "throttling": "simulate",
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "cpuSlowdown": 4,
+      "runs": 5
+    },
+    "urls": [
+      {
+        "url": "/",
+        "score": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "runs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "fcpMs": {
+          "median": 752.8342,
+          "min": 752.6513,
+          "max": 753.806,
+          "runs": [
+            753.806,
+            752.9099,
+            752.6513,
+            752.7232,
+            752.8342
+          ]
+        },
+        "lcpMs": {
+          "median": 1802.8342,
+          "min": 1802.6513,
+          "max": 1803.806,
+          "runs": [
+            1803.806,
+            1802.9099,
+            1802.6513,
+            1802.7232,
+            1802.8342
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tbtMs": {
+          "median": 0.5,
+          "min": 0.5,
+          "max": 1.5,
+          "runs": [
+            1.5,
+            1,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "siMs": {
+          "median": 752.8342,
+          "min": 752.6513,
+          "max": 753.806,
+          "runs": [
+            753.806,
+            752.9099,
+            752.6513,
+            752.7232,
+            752.8342
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 799128,
+            "min": 799128,
+            "max": 799128,
+            "runs": [
+              799128,
+              799128,
+              799128,
+              799128,
+              799128
+            ]
+          },
+          "js": {
+            "median": 191241,
+            "min": 191241,
+            "max": 191241,
+            "runs": [
+              191241,
+              191241,
+              191241,
+              191241,
+              191241
+            ]
+          },
+          "css": {
+            "median": 7143,
+            "min": 7143,
+            "max": 7143,
+            "runs": [
+              7143,
+              7143,
+              7143,
+              7143,
+              7143
+            ]
+          },
+          "img": {
+            "median": 472167,
+            "min": 472167,
+            "max": 472167,
+            "runs": [
+              472167,
+              472167,
+              472167,
+              472167,
+              472167
+            ]
+          },
+          "font": {
+            "median": 87254,
+            "min": 87254,
+            "max": 87254,
+            "runs": [
+              87254,
+              87254,
+              87254,
+              87254,
+              87254
+            ]
+          },
+          "doc": {
+            "median": 13974,
+            "min": 13974,
+            "max": 13974,
+            "runs": [
+              13974,
+              13974,
+              13974,
+              13974,
+              13974
+            ]
+          },
+          "thirdParty": {
+            "median": 6760,
+            "min": 6760,
+            "max": 6760,
+            "runs": [
+              6760,
+              6760,
+              6760,
+              6760,
+              6760
+            ]
+          }
+        },
+        "requests": {
+          "median": 39,
+          "min": 39,
+          "max": 39,
+          "runs": [
+            39,
+            39,
+            39,
+            39,
+            39
+          ]
+        },
+        "lcpElement": "section.hero > span.photo > picture > img",
+        "medianRunReport": "raw/8343f563c01c2a0a5399586242eb56560cad6a78/localhost--2026_12_25_18_32_59.report.json.gz"
+      },
+      {
+        "url": "/shop/living",
+        "score": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "runs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "fcpMs": {
+          "median": 752.3251,
+          "min": 752.1252,
+          "max": 752.5374,
+          "runs": [
+            752.3251,
+            752.5374,
+            752.1252,
+            752.2691,
+            752.3673
+          ]
+        },
+        "lcpMs": {
+          "median": 902.3251,
+          "min": 902.1252,
+          "max": 902.5374,
+          "runs": [
+            902.3251,
+            902.5374,
+            902.1252,
+            902.2691,
+            902.3673
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0.5,
+          "runs": [
+            0.5,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "siMs": {
+          "median": 752.3251,
+          "min": 752.1252,
+          "max": 752.5374,
+          "runs": [
+            752.3251,
+            752.5374,
+            752.1252,
+            752.2691,
+            752.3673
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 409125,
+            "min": 409125,
+            "max": 409147,
+            "runs": [
+              409125,
+              409147,
+              409125,
+              409125,
+              409125
+            ]
+          },
+          "js": {
+            "median": 192650,
+            "min": 192650,
+            "max": 192650,
+            "runs": [
+              192650,
+              192650,
+              192650,
+              192650,
+              192650
+            ]
+          },
+          "css": {
+            "median": 7143,
+            "min": 7143,
+            "max": 7143,
+            "runs": [
+              7143,
+              7143,
+              7143,
+              7143,
+              7143
+            ]
+          },
+          "img": {
+            "median": 106452,
+            "min": 106452,
+            "max": 106452,
+            "runs": [
+              106452,
+              106452,
+              106452,
+              106452,
+              106452
+            ]
+          },
+          "font": {
+            "median": 59192,
+            "min": 59192,
+            "max": 59192,
+            "runs": [
+              59192,
+              59192,
+              59192,
+              59192,
+              59192
+            ]
+          },
+          "doc": {
+            "median": 10304,
+            "min": 10304,
+            "max": 10304,
+            "runs": [
+              10304,
+              10304,
+              10304,
+              10304,
+              10304
+            ]
+          },
+          "thirdParty": {
+            "median": 6760,
+            "min": 6760,
+            "max": 6760,
+            "runs": [
+              6760,
+              6760,
+              6760,
+              6760,
+              6760
+            ]
+          }
+        },
+        "requests": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "runs": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "lcpElement": "div.card__photos > span.photo > picture > img",
+        "medianRunReport": "raw/8343f563c01c2a0a5399586242eb56560cad6a78/localhost-shop_living-2026_12_25_18_33_14.report.json.gz"
+      },
+      {
+        "url": "/product/ancoats-lounge-chair",
+        "score": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "runs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "fcpMs": {
+          "median": 752.0693,
+          "min": 751.8464,
+          "max": 752.6411,
+          "runs": [
+            752.6411,
+            752.4066,
+            751.8464,
+            752.0693,
+            751.9839
+          ]
+        },
+        "lcpMs": {
+          "median": 1352.0693,
+          "min": 1351.8464,
+          "max": 1352.6411,
+          "runs": [
+            1352.6411,
+            1352.4066,
+            1351.8464,
+            1352.0693,
+            1351.9839
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tbtMs": {
+          "median": 0.5,
+          "min": 0,
+          "max": 0.5,
+          "runs": [
+            0,
+            0,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "siMs": {
+          "median": 752.0693,
+          "min": 751.8464,
+          "max": 752.6411,
+          "runs": [
+            752.6411,
+            752.4066,
+            751.8464,
+            752.0693,
+            751.9839
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 441901,
+            "min": 441901,
+            "max": 441901,
+            "runs": [
+              441901,
+              441901,
+              441901,
+              441901,
+              441901
+            ]
+          },
+          "js": {
+            "median": 192650,
+            "min": 192650,
+            "max": 192650,
+            "runs": [
+              192650,
+              192650,
+              192650,
+              192650,
+              192650
+            ]
+          },
+          "css": {
+            "median": 7143,
+            "min": 7143,
+            "max": 7143,
+            "runs": [
+              7143,
+              7143,
+              7143,
+              7143,
+              7143
+            ]
+          },
+          "img": {
+            "median": 144131,
+            "min": 144131,
+            "max": 144131,
+            "runs": [
+              144131,
+              144131,
+              144131,
+              144131,
+              144131
+            ]
+          },
+          "font": {
+            "median": 59192,
+            "min": 59192,
+            "max": 59192,
+            "runs": [
+              59192,
+              59192,
+              59192,
+              59192,
+              59192
+            ]
+          },
+          "doc": {
+            "median": 11157,
+            "min": 11157,
+            "max": 11157,
+            "runs": [
+              11157,
+              11157,
+              11157,
+              11157,
+              11157
+            ]
+          },
+          "thirdParty": {
+            "median": 6760,
+            "min": 6760,
+            "max": 6760,
+            "runs": [
+              6760,
+              6760,
+              6760,
+              6760,
+              6760
+            ]
+          }
+        },
+        "requests": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33,
+            33,
+            33,
+            33
+          ]
+        },
+        "lcpElement": "div > span.photo > picture > img",
+        "medianRunReport": "raw/8343f563c01c2a0a5399586242eb56560cad6a78/localhost-product_ancoats_lounge_chair-2026_12_25_18_33_34.report.json.gz"
+      },
+      {
+        "url": "/about",
+        "score": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "runs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "fcpMs": {
+          "median": 751.8982,
+          "min": 751.5874,
+          "max": 752.159,
+          "runs": [
+            751.5874,
+            751.8781,
+            751.8982,
+            752.159,
+            751.9955
+          ]
+        },
+        "lcpMs": {
+          "median": 1501.8982,
+          "min": 1501.5874,
+          "max": 1502.159,
+          "runs": [
+            1501.5874,
+            1501.8781,
+            1501.8982,
+            1502.159,
+            1501.9955
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0.5,
+          "runs": [
+            0,
+            0.5,
+            0,
+            0,
+            0
+          ]
+        },
+        "siMs": {
+          "median": 751.8982,
+          "min": 751.5874,
+          "max": 752.159,
+          "runs": [
+            751.5874,
+            751.8781,
+            751.8982,
+            752.159,
+            751.9955
+          ]
+        },
+        "bytes": {
+          "total": {
+            "median": 396737,
+            "min": 396737,
+            "max": 396737,
+            "runs": [
+              396737,
+              396737,
+              396737,
+              396737,
+              396737
+            ]
+          },
+          "js": {
+            "median": 188826,
+            "min": 188826,
+            "max": 188826,
+            "runs": [
+              188826,
+              188826,
+              188826,
+              188826,
+              188826
+            ]
+          },
+          "css": {
+            "median": 7143,
+            "min": 7143,
+            "max": 7143,
+            "runs": [
+              7143,
+              7143,
+              7143,
+              7143,
+              7143
+            ]
+          },
+          "img": {
+            "median": 109316,
+            "min": 109316,
+            "max": 109316,
+            "runs": [
+              109316,
+              109316,
+              109316,
+              109316,
+              109316
+            ]
+          },
+          "font": {
+            "median": 59192,
+            "min": 59192,
+            "max": 59192,
+            "runs": [
+              59192,
+              59192,
+              59192,
+              59192,
+              59192
+            ]
+          },
+          "doc": {
+            "median": 9019,
+            "min": 9019,
+            "max": 9019,
+            "runs": [
+              9019,
+              9019,
+              9019,
+              9019,
+              9019
+            ]
+          },
+          "thirdParty": {
+            "median": 6760,
+            "min": 6760,
+            "max": 6760,
+            "runs": [
+              6760,
+              6760,
+              6760,
+              6760,
+              6760
+            ]
+          }
+        },
+        "requests": {
+          "median": 25,
+          "min": 25,
+          "max": 25,
+          "runs": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ]
+        },
+        "lcpElement": "article.about > span.photo > picture > img",
+        "medianRunReport": "raw/8343f563c01c2a0a5399586242eb56560cad6a78/localhost-about-2026_12_25_18_33_45.report.json.gz"
+      }
+    ],
+    "inp": [
+      {
+        "interaction": "basket-open",
+        "median": 39.256,
+        "min": 35.229,
+        "max": 44.874,
+        "runs": [
+          44.874,
+          39.756,
+          37.364,
+          39.256,
+          35.229
+        ]
+      },
+      {
+        "interaction": "filter-change",
+        "median": 41.276,
+        "min": 38.736,
+        "max": 42.793,
+        "runs": [
+          42.793,
+          38.736,
+          41.906,
+          41.276,
+          40.723
+        ]
+      },
+      {
+        "interaction": "gallery-thumb",
+        "median": 35.27,
+        "min": 33.366,
+        "max": 36.45,
+        "runs": [
+          34.556,
+          33.366,
+          36.45,
+          35.27,
+          35.729
+        ]
+      }
+    ],
+    "repeatViewBytes": {
+      "median": 951,
+      "min": 951,
+      "max": 9360,
+      "runs": [
+        9360,
+        951,
+        951,
+        951,
+        951
+      ]
+    },
+    "filmstrip": {
+      "lcpMs": 1888,
+      "stoppedAtMs": 8828,
+      "frames": [
+        {
+          "timingMs": 500,
+          "file": "filmstrips/8343f563c01c2a0a5399586242eb56560cad6a78/000500.jpg"
+        },
+        {
+          "timingMs": 1500,
+          "file": "filmstrips/8343f563c01c2a0a5399586242eb56560cad6a78/001500.jpg"
+        },
+        {
+          "timingMs": 2000,
+          "file": "filmstrips/8343f563c01c2a0a5399586242eb56560cad6a78/002000.jpg"
+        },
+        {
+          "timingMs": 2500,
+          "file": "filmstrips/8343f563c01c2a0a5399586242eb56560cad6a78/002500.jpg"
+        }
+      ]
+    }
+  },
+  "overall": {
+    "score": {
+      "before": 0.57,
+      "after": 1,
+      "delta": 0.43,
+      "withinNoise": false
+    },
+    "fcpMs": {
+      "before": 2011.2914,
+      "after": 752.8342,
+      "delta": -1258.4572,
+      "withinNoise": false
+    },
+    "lcpMs": {
+      "before": 28506.9612,
+      "after": 1802.8342,
+      "delta": -26704.127,
+      "withinNoise": false
+    },
+    "cls": {
+      "before": 0.3185,
+      "after": 0,
+      "delta": -0.3185,
+      "withinNoise": true
+    },
+    "tbtMs": {
+      "before": 9,
+      "after": 0.5,
+      "delta": -8.5,
+      "withinNoise": false
+    },
+    "siMs": {
+      "before": 2446.0117,
+      "after": 752.8342,
+      "delta": -1693.1775,
+      "withinNoise": false
+    },
+    "totalBytes": {
+      "before": 9511106,
+      "after": 799128,
+      "delta": -8711978,
+      "withinNoise": false
+    },
+    "jsBytes": {
+      "before": 287004,
+      "after": 191241,
+      "delta": -95763,
+      "withinNoise": false
+    },
+    "cssBytes": {
+      "before": 45744,
+      "after": 7143,
+      "delta": -38601,
+      "withinNoise": false
+    },
+    "imgBytes": {
+      "before": 8554891,
+      "after": 472167,
+      "delta": -8082724,
+      "withinNoise": false
+    },
+    "fontBytes": {
+      "before": 598773,
+      "after": 87254,
+      "delta": -511519,
+      "withinNoise": false
+    },
+    "requests": {
+      "before": 62,
+      "after": 39,
+      "delta": -23,
+      "withinNoise": false
+    },
+    "inpMs": {
+      "before": 44.936,
+      "after": 41.276,
+      "delta": -3.66,
+      "withinNoise": true
+    },
+    "repeatViewBytes": {
+      "before": 9423511,
+      "after": 951,
+      "delta": -9422560,
+      "withinNoise": false
+    }
+  },
+  "steps": [
+    {
+      "fixId": "C1",
+      "sha": "870c764f8d900bda8b4fdeedc58301c242d97bf6",
+      "changes": {
+        "score": {
+          "before": 0.57,
+          "after": 0.57,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 2011.2914,
+          "after": 1502.5442,
+          "delta": -508.7472,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 28506.9612,
+          "after": 28357.0425,
+          "delta": -149.9187,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.3185,
+          "after": 0.3185,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 9,
+          "after": 7,
+          "delta": -2,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 2446.0117,
+          "after": 2425.557,
+          "delta": -20.4547,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 9511106,
+          "after": 9508763,
+          "delta": -2343,
+          "withinNoise": true
+        },
+        "jsBytes": {
+          "before": 287004,
+          "after": 285827,
+          "delta": -1177,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 45744,
+          "after": 45744,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 8554891,
+          "after": 8554891,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 598773,
+          "after": 598773,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 62,
+          "after": 61,
+          "delta": -1,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 44.936,
+          "after": 49.603,
+          "delta": 4.667,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 9423511,
+          "after": 9415542,
+          "delta": -7969,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C2",
+      "sha": "59f456037812be325294505bcf5a9e8bf4fd65b1",
+      "changes": {
+        "score": {
+          "before": 0.57,
+          "after": 0.81,
+          "delta": 0.24,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 1502.5442,
+          "after": 1502.8764,
+          "delta": 0.3322,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 28357.0425,
+          "after": 5028.3736,
+          "delta": -23328.6689,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0.3185,
+          "after": 0.0004,
+          "delta": -0.3181,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 7,
+          "after": 4.5,
+          "delta": -2.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 2425.557,
+          "after": 2562.6875,
+          "delta": 137.1305,
+          "withinNoise": false
+        },
+        "totalBytes": {
+          "before": 9508763,
+          "after": 1238857,
+          "delta": -8269906,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 285827,
+          "after": 286735,
+          "delta": 908,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 45744,
+          "after": 45758,
+          "delta": 14,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 8554891,
+          "after": 283532,
+          "delta": -8271359,
+          "withinNoise": false
+        },
+        "fontBytes": {
+          "before": 598773,
+          "after": 598773,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 61,
+          "after": 55,
+          "delta": -6,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 49.603,
+          "after": 39.998,
+          "delta": -9.605,
+          "withinNoise": false
+        },
+        "repeatViewBytes": {
+          "before": 9415542,
+          "after": 1145539,
+          "delta": -8270003,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C3",
+      "sha": "1703dac80600b38092438d38516b97eb42cc8bb2",
+      "changes": {
+        "score": {
+          "before": 0.81,
+          "after": 0.81,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1502.8764,
+          "after": 1502.5107,
+          "delta": -0.3657,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 5028.3736,
+          "after": 4952.823,
+          "delta": -75.5506,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.0004,
+          "after": 0.0004,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 4.5,
+          "after": 3,
+          "delta": -1.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 2562.6875,
+          "after": 2494.3794,
+          "delta": -68.3081,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1238857,
+          "after": 1228903,
+          "delta": -9954,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 286735,
+          "after": 283091,
+          "delta": -3644,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 45758,
+          "after": 45702,
+          "delta": -56,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 283532,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 598773,
+          "after": 598773,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 55,
+          "after": 48,
+          "delta": -7,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 39.998,
+          "after": 39.649,
+          "delta": -0.349,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 1145539,
+          "after": 1033774,
+          "delta": -111765,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C4",
+      "sha": "0358c495496ec6f97860f7e62fafb111757f7292",
+      "changes": {
+        "score": {
+          "before": 0.81,
+          "after": 0.84,
+          "delta": 0.03,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1502.5107,
+          "after": 1352.7546,
+          "delta": -149.7561,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 4952.823,
+          "after": 4429.5075,
+          "delta": -523.3155,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0.0004,
+          "after": 0,
+          "delta": -0.0004,
+          "withinNoise": false
+        },
+        "tbtMs": {
+          "before": 3,
+          "after": 2.5,
+          "delta": -0.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 2494.3794,
+          "after": 2106.0609,
+          "delta": -388.3185,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1228903,
+          "after": 1054371,
+          "delta": -174532,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 283091,
+          "after": 283091,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 45702,
+          "after": 44053,
+          "delta": -1649,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 283532,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 598773,
+          "after": 425462,
+          "delta": -173311,
+          "withinNoise": false
+        },
+        "requests": {
+          "before": 48,
+          "after": 43,
+          "delta": -5,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 39.649,
+          "after": 40.479,
+          "delta": 0.83,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 1033774,
+          "after": 859136,
+          "delta": -174638,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C5",
+      "sha": "d16238ca17896900cc2f5a6bf9c70fbdc509109a",
+      "changes": {
+        "score": {
+          "before": 0.84,
+          "after": 0.91,
+          "delta": 0.07,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 1352.7546,
+          "after": 1352.6547,
+          "delta": -0.0999,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 4429.5075,
+          "after": 3475.4684,
+          "delta": -954.0391,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2.5,
+          "after": 2,
+          "delta": -0.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 2106.0609,
+          "after": 1979.759,
+          "delta": -126.3019,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 1054371,
+          "after": 701097,
+          "delta": -353274,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 283091,
+          "after": 283140,
+          "delta": 49,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 44053,
+          "after": 24935,
+          "delta": -19118,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 283532,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 425462,
+          "after": 87146,
+          "delta": -338316,
+          "withinNoise": false
+        },
+        "requests": {
+          "before": 43,
+          "after": 41,
+          "delta": -2,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 40.479,
+          "after": 40.688,
+          "delta": 0.209,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 859136,
+          "after": 504670,
+          "delta": -354466,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C6",
+      "sha": "17929d2bde3b5b638fe5cc7e82904406261b140e",
+      "changes": {
+        "score": {
+          "before": 0.91,
+          "after": 0.92,
+          "delta": 0.01,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1352.6547,
+          "after": 1202.7322,
+          "delta": -149.9225,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 3475.4684,
+          "after": 3401.0764,
+          "delta": -74.392,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 2,
+          "after": 1.5,
+          "delta": -0.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 1979.759,
+          "after": 1915.1657,
+          "delta": -64.5933,
+          "withinNoise": false
+        },
+        "totalBytes": {
+          "before": 701097,
+          "after": 702928,
+          "delta": 1831,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 283140,
+          "after": 284831,
+          "delta": 1691,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 24935,
+          "after": 24935,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 283532,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87146,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 41,
+          "after": 41,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 40.688,
+          "after": 40.52,
+          "delta": -0.168,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 504670,
+          "after": 506455,
+          "delta": 1785,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C7",
+      "sha": "498826ed78b95b6595a4f115da712e56e6fc67a0",
+      "changes": {
+        "score": {
+          "before": 0.92,
+          "after": 0.92,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1202.7322,
+          "after": 1202.3594,
+          "delta": -0.3728,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 3401.0764,
+          "after": 3305.3614,
+          "delta": -95.715,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 1.5,
+          "after": 0.5,
+          "delta": -1,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 1915.1657,
+          "after": 1909.0536,
+          "delta": -6.1121,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 702928,
+          "after": 657430,
+          "delta": -45498,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 284831,
+          "after": 238935,
+          "delta": -45896,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 24935,
+          "after": 25122,
+          "delta": 187,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 283532,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87146,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 41,
+          "after": 40,
+          "delta": -1,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 40.52,
+          "after": 39.63,
+          "delta": -0.89,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 506455,
+          "after": 538113,
+          "delta": 31658,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C8",
+      "sha": "4d606af8a6a0e5c32485b385eb1a4e6f568e1553",
+      "changes": {
+        "score": {
+          "before": 0.92,
+          "after": 0.92,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 1202.3594,
+          "after": 752.6538,
+          "delta": -449.7056,
+          "withinNoise": false
+        },
+        "lcpMs": {
+          "before": 3305.3614,
+          "after": 3307.298,
+          "delta": 1.9366,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 0.5,
+          "after": 0,
+          "delta": -0.5,
+          "withinNoise": false
+        },
+        "siMs": {
+          "before": 1909.0536,
+          "after": 752.6538,
+          "delta": -1156.3998,
+          "withinNoise": false
+        },
+        "totalBytes": {
+          "before": 657430,
+          "after": 799724,
+          "delta": 142294,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 238935,
+          "after": 195653,
+          "delta": -43282,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 25122,
+          "after": 22903,
+          "delta": -2219,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 283532,
+          "after": 471699,
+          "delta": 188167,
+          "withinNoise": false
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87146,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 40,
+          "after": 40,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 39.63,
+          "after": 40.026,
+          "delta": 0.396,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 538113,
+          "after": 514931,
+          "delta": -23182,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C9",
+      "sha": "fefc806a75213bb27e0924812ae2b9e1ea85b6d0",
+      "changes": {
+        "score": {
+          "before": 0.92,
+          "after": 1,
+          "delta": 0.08,
+          "withinNoise": false
+        },
+        "fcpMs": {
+          "before": 752.6538,
+          "after": 752.5087,
+          "delta": -0.1451,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 3307.298,
+          "after": 1802.5087,
+          "delta": -1504.7893,
+          "withinNoise": false
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 0,
+          "after": 0.5,
+          "delta": 0.5,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 752.6538,
+          "after": 752.5087,
+          "delta": -0.1451,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 799724,
+          "after": 813120,
+          "delta": 13396,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 195653,
+          "after": 190451,
+          "delta": -5202,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 22903,
+          "after": 22812,
+          "delta": -91,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 471699,
+          "after": 471699,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87146,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 40,
+          "after": 41,
+          "delta": 1,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 40.026,
+          "after": 40.928,
+          "delta": 0.902,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 514931,
+          "after": 524954,
+          "delta": 10023,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C10",
+      "sha": "7ff572cb11d7783878e64274a6d64c720de5726c",
+      "changes": {
+        "score": {
+          "before": 1,
+          "after": 1,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 752.5087,
+          "after": 752.487,
+          "delta": -0.0217,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 1802.5087,
+          "after": 1802.487,
+          "delta": -0.0217,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 0.5,
+          "after": 0.5,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 752.5087,
+          "after": 752.487,
+          "delta": -0.0217,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 813120,
+          "after": 797081,
+          "delta": -16039,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 190451,
+          "after": 190451,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "cssBytes": {
+          "before": 22812,
+          "after": 7101,
+          "delta": -15711,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 471699,
+          "after": 471699,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87146,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "requests": {
+          "before": 41,
+          "after": 39,
+          "delta": -2,
+          "withinNoise": false
+        },
+        "inpMs": {
+          "before": 40.928,
+          "after": 41.617,
+          "delta": 0.689,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 524954,
+          "after": 509010,
+          "delta": -15944,
+          "withinNoise": false
+        }
+      }
+    },
+    {
+      "fixId": "C11",
+      "sha": "8343f563c01c2a0a5399586242eb56560cad6a78",
+      "changes": {
+        "score": {
+          "before": 1,
+          "after": 1,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "fcpMs": {
+          "before": 752.487,
+          "after": 752.8342,
+          "delta": 0.3472,
+          "withinNoise": true
+        },
+        "lcpMs": {
+          "before": 1802.487,
+          "after": 1802.8342,
+          "delta": 0.3472,
+          "withinNoise": true
+        },
+        "cls": {
+          "before": 0,
+          "after": 0,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "tbtMs": {
+          "before": 0.5,
+          "after": 0.5,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "siMs": {
+          "before": 752.487,
+          "after": 752.8342,
+          "delta": 0.3472,
+          "withinNoise": true
+        },
+        "totalBytes": {
+          "before": 797081,
+          "after": 799128,
+          "delta": 2047,
+          "withinNoise": false
+        },
+        "jsBytes": {
+          "before": 190451,
+          "after": 191241,
+          "delta": 790,
+          "withinNoise": false
+        },
+        "cssBytes": {
+          "before": 7101,
+          "after": 7143,
+          "delta": 42,
+          "withinNoise": false
+        },
+        "imgBytes": {
+          "before": 471699,
+          "after": 472167,
+          "delta": 468,
+          "withinNoise": false
+        },
+        "fontBytes": {
+          "before": 87146,
+          "after": 87254,
+          "delta": 108,
+          "withinNoise": false
+        },
+        "requests": {
+          "before": 39,
+          "after": 39,
+          "delta": 0,
+          "withinNoise": true
+        },
+        "inpMs": {
+          "before": 41.617,
+          "after": 41.276,
+          "delta": -0.341,
+          "withinNoise": true
+        },
+        "repeatViewBytes": {
+          "before": 509010,
+          "after": 951,
+          "delta": -508059,
+          "withinNoise": false
+        }
+      }
+    }
+  ]
+}

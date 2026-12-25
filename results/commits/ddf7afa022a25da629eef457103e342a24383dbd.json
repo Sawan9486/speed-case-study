@@ -1,0 +1,987 @@
+{
+  "sha": "ddf7afa022a25da629eef457103e342a24383dbd",
+  "ref": "before-v1",
+  "fixId": "S0",
+  "status": "official",
+  "measuredAt": "2026-12-25T18:08:12.407Z",
+  "environment": "local",
+  "machine": {
+    "name": "MacBook Pro M5 Pro",
+    "os": "darwin 27.0.0 arm64",
+    "cpu": "Apple M5 Pro",
+    "benchmarkIndex": {
+      "median": 4863.25,
+      "min": 4809.5,
+      "max": 4941.5,
+      "runs": [
+        4896,
+        4941.5,
+        4928.5,
+        4901.5,
+        4904,
+        4910,
+        4879.5,
+        4884.5,
+        4842.5,
+        4910,
+        4866,
+        4809.5,
+        4856,
+        4860.5,
+        4852,
+        4837.5,
+        4839.5,
+        4836.5,
+        4856,
+        4820.5
+      ]
+    }
+  },
+  "tools": {
+    "lighthouse": "13.9.0",
+    "chrome": "159.0.0.0",
+    "node": "v26.12.1",
+    "lhci": "0.18.0"
+  },
+  "settings": {
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "cpuSlowdown": 4,
+    "runs": 5
+  },
+  "urls": [
+    {
+      "url": "/",
+      "score": {
+        "median": 0.57,
+        "min": 0.49,
+        "max": 0.57,
+        "runs": [
+          0.49,
+          0.57,
+          0.57,
+          0.57,
+          0.57
+        ]
+      },
+      "fcpMs": {
+        "median": 2011.2914,
+        "min": 2010.2746,
+        "max": 2019.0605,
+        "runs": [
+          2019.0605,
+          2011.8393,
+          2011.2914,
+          2010.2746,
+          2010.3204
+        ]
+      },
+      "lcpMs": {
+        "median": 28506.9612,
+        "min": 28431.8742,
+        "max": 28662.1815,
+        "runs": [
+          28662.1815,
+          28508.5179,
+          28431.8742,
+          28506.8238,
+          28506.9612
+        ]
+      },
+      "cls": {
+        "median": 0.3185,
+        "min": 0.3185,
+        "max": 0.8473,
+        "runs": [
+          0.8473,
+          0.3185,
+          0.3185,
+          0.3185,
+          0.3185
+        ]
+      },
+      "tbtMs": {
+        "median": 9,
+        "min": 8,
+        "max": 15,
+        "runs": [
+          15,
+          9,
+          9,
+          8,
+          8
+        ]
+      },
+      "siMs": {
+        "median": 2446.0117,
+        "min": 2427.1914,
+        "max": 2467.1214,
+        "runs": [
+          2467.1214,
+          2439.5494,
+          2452.9091,
+          2427.1914,
+          2446.0117
+        ]
+      },
+      "bytes": {
+        "total": {
+          "median": 9511106,
+          "min": 9503742,
+          "max": 9515136,
+          "runs": [
+            9515136,
+            9511106,
+            9503742,
+            9511106,
+            9511106
+          ]
+        },
+        "js": {
+          "median": 287004,
+          "min": 283652,
+          "max": 287927,
+          "runs": [
+            287927,
+            287004,
+            283652,
+            287004,
+            287004
+          ]
+        },
+        "css": {
+          "median": 45744,
+          "min": 45744,
+          "max": 45744,
+          "runs": [
+            45744,
+            45744,
+            45744,
+            45744,
+            45744
+          ]
+        },
+        "img": {
+          "median": 8554891,
+          "min": 8554891,
+          "max": 8554891,
+          "runs": [
+            8554891,
+            8554891,
+            8554891,
+            8554891,
+            8554891
+          ]
+        },
+        "font": {
+          "median": 598773,
+          "min": 598773,
+          "max": 598773,
+          "runs": [
+            598773,
+            598773,
+            598773,
+            598773,
+            598773
+          ]
+        },
+        "doc": {
+          "median": 2767,
+          "min": 2767,
+          "max": 2767,
+          "runs": [
+            2767,
+            2767,
+            2767,
+            2767,
+            2767
+          ]
+        },
+        "thirdParty": {
+          "median": 85147,
+          "min": 85147,
+          "max": 85147,
+          "runs": [
+            85147,
+            85147,
+            85147,
+            85147,
+            85147
+          ]
+        }
+      },
+      "requests": {
+        "median": 62,
+        "min": 59,
+        "max": 66,
+        "runs": [
+          66,
+          62,
+          59,
+          62,
+          62
+        ]
+      },
+      "lcpElement": "main#main > section.hero > span.photo > img",
+      "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost--2026_12_25_18_05_19.report.json.gz"
+    },
+    {
+      "url": "/shop/living",
+      "score": {
+        "median": 0.76,
+        "min": 0.72,
+        "max": 0.76,
+        "runs": [
+          0.72,
+          0.76,
+          0.72,
+          0.76,
+          0.76
+        ]
+      },
+      "fcpMs": {
+        "median": 1502.2608,
+        "min": 1502.2189,
+        "max": 1502.5093,
+        "runs": [
+          1502.5093,
+          1502.2608,
+          1502.2259,
+          1502.2189,
+          1502.457
+        ]
+      },
+      "lcpMs": {
+        "median": 7503.6855,
+        "min": 7503.3284,
+        "max": 11180.6459,
+        "runs": [
+          11180.6459,
+          7503.3912,
+          11180.0083,
+          7503.3284,
+          7503.6855
+        ]
+      },
+      "cls": {
+        "median": 0.0011,
+        "min": 0.0011,
+        "max": 0.1077,
+        "runs": [
+          0.1077,
+          0.0011,
+          0.1077,
+          0.0011,
+          0.0011
+        ]
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "siMs": {
+        "median": 1502.2608,
+        "min": 1502.2189,
+        "max": 1502.5093,
+        "runs": [
+          1502.5093,
+          1502.2608,
+          1502.2259,
+          1502.2189,
+          1502.457
+        ]
+      },
+      "bytes": {
+        "total": {
+          "median": 3391678,
+          "min": 3391678,
+          "max": 3392971,
+          "runs": [
+            3392971,
+            3391678,
+            3392971,
+            3391678,
+            3391678
+          ]
+        },
+        "js": {
+          "median": 287004,
+          "min": 287004,
+          "max": 287004,
+          "runs": [
+            287004,
+            287004,
+            287004,
+            287004,
+            287004
+          ]
+        },
+        "css": {
+          "median": 45744,
+          "min": 45744,
+          "max": 45744,
+          "runs": [
+            45744,
+            45744,
+            45744,
+            45744,
+            45744
+          ]
+        },
+        "img": {
+          "median": 2558298,
+          "min": 2558298,
+          "max": 2558298,
+          "runs": [
+            2558298,
+            2558298,
+            2558298,
+            2558298,
+            2558298
+          ]
+        },
+        "font": {
+          "median": 479096,
+          "min": 479096,
+          "max": 479096,
+          "runs": [
+            479096,
+            479096,
+            479096,
+            479096,
+            479096
+          ]
+        },
+        "doc": {
+          "median": 2936,
+          "min": 2936,
+          "max": 2936,
+          "runs": [
+            2936,
+            2936,
+            2936,
+            2936,
+            2936
+          ]
+        },
+        "thirdParty": {
+          "median": 85147,
+          "min": 85147,
+          "max": 85147,
+          "runs": [
+            85147,
+            85147,
+            85147,
+            85147,
+            85147
+          ]
+        }
+      },
+      "requests": {
+        "median": 48,
+        "min": 48,
+        "max": 50,
+        "runs": [
+          50,
+          48,
+          50,
+          48,
+          48
+        ]
+      },
+      "lcpElement": "article.card > div.card__photos > span.photo > img",
+      "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-shop_living-2026_12_25_18_05_35.report.json.gz"
+    },
+    {
+      "url": "/product/ancoats-lounge-chair",
+      "score": {
+        "median": 0.53,
+        "min": 0.53,
+        "max": 0.75,
+        "runs": [
+          0.53,
+          0.53,
+          0.75,
+          0.53,
+          0.53
+        ]
+      },
+      "fcpMs": {
+        "median": 1502.1397,
+        "min": 1501.8239,
+        "max": 1502.8233,
+        "runs": [
+          1502.8233,
+          1502.2253,
+          1501.8239,
+          1501.9954,
+          1502.1397
+        ]
+      },
+      "lcpMs": {
+        "median": 10204.8143,
+        "min": 8252.7359,
+        "max": 10206.3524,
+        "runs": [
+          10206.3524,
+          10205.0069,
+          8252.7359,
+          10204.4897,
+          10204.8143
+        ]
+      },
+      "cls": {
+        "median": 0.5686,
+        "min": 0.0302,
+        "max": 0.5698,
+        "runs": [
+          0.5686,
+          0.5686,
+          0.0302,
+          0.5698,
+          0.5686
+        ]
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "siMs": {
+        "median": 1502.1397,
+        "min": 1501.8239,
+        "max": 1502.8233,
+        "runs": [
+          1502.8233,
+          1502.2253,
+          1501.8239,
+          1501.9954,
+          1502.1397
+        ]
+      },
+      "bytes": {
+        "total": {
+          "median": 3806199,
+          "min": 3806199,
+          "max": 3806199,
+          "runs": [
+            3806199,
+            3806199,
+            3806199,
+            3806199,
+            3806199
+          ]
+        },
+        "js": {
+          "median": 287004,
+          "min": 287004,
+          "max": 287004,
+          "runs": [
+            287004,
+            287004,
+            287004,
+            287004,
+            287004
+          ]
+        },
+        "css": {
+          "median": 45744,
+          "min": 45744,
+          "max": 45744,
+          "runs": [
+            45744,
+            45744,
+            45744,
+            45744,
+            45744
+          ]
+        },
+        "img": {
+          "median": 2976132,
+          "min": 2976132,
+          "max": 2976132,
+          "runs": [
+            2976132,
+            2976132,
+            2976132,
+            2976132,
+            2976132
+          ]
+        },
+        "font": {
+          "median": 479096,
+          "min": 479096,
+          "max": 479096,
+          "runs": [
+            479096,
+            479096,
+            479096,
+            479096,
+            479096
+          ]
+        },
+        "doc": {
+          "median": 2912,
+          "min": 2912,
+          "max": 2912,
+          "runs": [
+            2912,
+            2912,
+            2912,
+            2912,
+            2912
+          ]
+        },
+        "thirdParty": {
+          "median": 85147,
+          "min": 85147,
+          "max": 85147,
+          "runs": [
+            85147,
+            85147,
+            85147,
+            85147,
+            85147
+          ]
+        }
+      },
+      "requests": {
+        "median": 44,
+        "min": 44,
+        "max": 44,
+        "runs": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ]
+      },
+      "lcpElement": "div.gallery > div > span.photo > img",
+      "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-product_ancoats_lounge_chair-2026_12_25_18_06_06.report.json.gz"
+    },
+    {
+      "url": "/about",
+      "score": {
+        "median": 0.75,
+        "min": 0.53,
+        "max": 0.75,
+        "runs": [
+          0.53,
+          0.75,
+          0.53,
+          0.75,
+          0.75
+        ]
+      },
+      "fcpMs": {
+        "median": 1502.3445,
+        "min": 1502.2679,
+        "max": 1502.9133,
+        "runs": [
+          1502.9133,
+          1502.8268,
+          1502.3238,
+          1502.3445,
+          1502.2679
+        ]
+      },
+      "lcpMs": {
+        "median": 11179.5358,
+        "min": 7803.5168,
+        "max": 11180.8266,
+        "runs": [
+          11180.8266,
+          7804.2402,
+          11179.6476,
+          7803.5168,
+          11179.5358
+        ]
+      },
+      "cls": {
+        "median": 0.0164,
+        "min": 0.0164,
+        "max": 0.5358,
+        "runs": [
+          0.5358,
+          0.0164,
+          0.5358,
+          0.0164,
+          0.0164
+        ]
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "siMs": {
+        "median": 1502.3445,
+        "min": 1502.2679,
+        "max": 1502.9133,
+        "runs": [
+          1502.9133,
+          1502.8268,
+          1502.3238,
+          1502.3445,
+          1502.2679
+        ]
+      },
+      "bytes": {
+        "total": {
+          "median": 2855663,
+          "min": 2855663,
+          "max": 2855663,
+          "runs": [
+            2855663,
+            2855663,
+            2855663,
+            2855663,
+            2855663
+          ]
+        },
+        "js": {
+          "median": 282030,
+          "min": 282030,
+          "max": 282030,
+          "runs": [
+            282030,
+            282030,
+            282030,
+            282030,
+            282030
+          ]
+        },
+        "css": {
+          "median": 45744,
+          "min": 45744,
+          "max": 45744,
+          "runs": [
+            45744,
+            45744,
+            45744,
+            45744,
+            45744
+          ]
+        },
+        "img": {
+          "median": 2010465,
+          "min": 2010465,
+          "max": 2010465,
+          "runs": [
+            2010465,
+            2010465,
+            2010465,
+            2010465,
+            2010465
+          ]
+        },
+        "font": {
+          "median": 502641,
+          "min": 502641,
+          "max": 502641,
+          "runs": [
+            502641,
+            502641,
+            502641,
+            502641,
+            502641
+          ]
+        },
+        "doc": {
+          "median": 2789,
+          "min": 2789,
+          "max": 2789,
+          "runs": [
+            2789,
+            2789,
+            2789,
+            2789,
+            2789
+          ]
+        },
+        "thirdParty": {
+          "median": 85147,
+          "min": 85147,
+          "max": 85147,
+          "runs": [
+            85147,
+            85147,
+            85147,
+            85147,
+            85147
+          ]
+        }
+      },
+      "requests": {
+        "median": 39,
+        "min": 39,
+        "max": 39,
+        "runs": [
+          39,
+          39,
+          39,
+          39,
+          39
+        ]
+      },
+      "lcpElement": "main#main > article.about > span.photo > img",
+      "medianRunReport": "raw/ddf7afa022a25da629eef457103e342a24383dbd/localhost-about-2026_12_25_18_06_26.report.json.gz"
+    }
+  ],
+  "inp": [
+    {
+      "interaction": "basket-open",
+      "median": 39.423,
+      "min": 38.162,
+      "max": 45.523,
+      "runs": [
+        45.523,
+        39.225,
+        38.162,
+        39.436,
+        39.423
+      ]
+    },
+    {
+      "interaction": "filter-change",
+      "median": 44.936,
+      "min": 44.583,
+      "max": 46.337,
+      "runs": [
+        46.337,
+        44.936,
+        45.837,
+        44.847,
+        44.583
+      ]
+    },
+    {
+      "interaction": "gallery-thumb",
+      "median": 35.917,
+      "min": 35.123,
+      "max": 36.404,
+      "runs": [
+        36.15,
+        35.123,
+        35.626,
+        36.404,
+        35.917
+      ]
+    }
+  ],
+  "repeatViewBytes": {
+    "median": 9423511,
+    "min": 9416147,
+    "max": 9423511,
+    "runs": [
+      9416147,
+      9423511,
+      9423511,
+      9423511,
+      9416147
+    ]
+  },
+  "filmstrip": {
+    "lcpMs": 40112,
+    "stoppedAtMs": 54975,
+    "frames": [
+      {
+        "timingMs": 500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/000500.jpg"
+      },
+      {
+        "timingMs": 2500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/002500.jpg"
+      },
+      {
+        "timingMs": 4000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/004000.jpg"
+      },
+      {
+        "timingMs": 4500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/004500.jpg"
+      },
+      {
+        "timingMs": 5500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/005500.jpg"
+      },
+      {
+        "timingMs": 6500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/006500.jpg"
+      },
+      {
+        "timingMs": 7500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/007500.jpg"
+      },
+      {
+        "timingMs": 8000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/008000.jpg"
+      },
+      {
+        "timingMs": 8500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/008500.jpg"
+      },
+      {
+        "timingMs": 9500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/009500.jpg"
+      },
+      {
+        "timingMs": 10500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/010500.jpg"
+      },
+      {
+        "timingMs": 11500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/011500.jpg"
+      },
+      {
+        "timingMs": 12500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/012500.jpg"
+      },
+      {
+        "timingMs": 13000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/013000.jpg"
+      },
+      {
+        "timingMs": 14000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/014000.jpg"
+      },
+      {
+        "timingMs": 15000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/015000.jpg"
+      },
+      {
+        "timingMs": 16000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/016000.jpg"
+      },
+      {
+        "timingMs": 17000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/017000.jpg"
+      },
+      {
+        "timingMs": 18000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/018000.jpg"
+      },
+      {
+        "timingMs": 19000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/019000.jpg"
+      },
+      {
+        "timingMs": 20000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/020000.jpg"
+      },
+      {
+        "timingMs": 21000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/021000.jpg"
+      },
+      {
+        "timingMs": 22000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/022000.jpg"
+      },
+      {
+        "timingMs": 23000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/023000.jpg"
+      },
+      {
+        "timingMs": 24000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/024000.jpg"
+      },
+      {
+        "timingMs": 25000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/025000.jpg"
+      },
+      {
+        "timingMs": 26000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/026000.jpg"
+      },
+      {
+        "timingMs": 27000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/027000.jpg"
+      },
+      {
+        "timingMs": 28000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/028000.jpg"
+      },
+      {
+        "timingMs": 29000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/029000.jpg"
+      },
+      {
+        "timingMs": 30000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/030000.jpg"
+      },
+      {
+        "timingMs": 31000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/031000.jpg"
+      },
+      {
+        "timingMs": 32000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/032000.jpg"
+      },
+      {
+        "timingMs": 33000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/033000.jpg"
+      },
+      {
+        "timingMs": 34000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/034000.jpg"
+      },
+      {
+        "timingMs": 35000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/035000.jpg"
+      },
+      {
+        "timingMs": 36000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/036000.jpg"
+      },
+      {
+        "timingMs": 37000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/037000.jpg"
+      },
+      {
+        "timingMs": 38000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/038000.jpg"
+      },
+      {
+        "timingMs": 39000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/039000.jpg"
+      },
+      {
+        "timingMs": 40000,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/040000.jpg"
+      },
+      {
+        "timingMs": 40500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/040500.jpg"
+      },
+      {
+        "timingMs": 53500,
+        "file": "filmstrips/ddf7afa022a25da629eef457103e342a24383dbd/053500.jpg"
+      }
+    ]
+  }
+}

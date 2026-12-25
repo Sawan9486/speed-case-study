@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, relative, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { isArchive, unpack } from './lib/archive.ts';
 
 export type Rule = { name: string; test: RegExp };
 
@@ -47,6 +48,11 @@ export function search(text: string, words: Rule[]): string[] {
 
 /** Any file: compressed reports are opened first. */
 export function searchFile(data: Buffer, words: Rule[]): string[] {
+  if (isArchive(data)) {
+    return unpack(data).flatMap((e) =>
+      [...search(e.path, words), ...searchFile(e.data, words)].map((hit) => `${e.path}, ${hit}`),
+    );
+  }
   const open = data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data;
   return open.includes(0) ? searchBinary(open, words) : search(open.toString(), words);
 }

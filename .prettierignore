@@ -9,3 +9,6 @@ docs
 test-results
 playwright-report
 third-party-sim/public/*.js
+
+# Measured files stay as they were written
+results/

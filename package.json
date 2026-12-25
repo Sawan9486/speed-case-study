@@ -20,6 +20,8 @@
     "measure:refs": "node measure/measure-refs.ts",
     "measure:summary": "node measure/aggregate.ts summary",
     "measure:validate": "node measure/aggregate.ts validate",
+    "measure:pack": "node measure/raw.ts pack",
+    "measure:raw": "node measure/raw.ts",
     "check:public": "node measure/check-public.ts"
   },
   "devDependencies": {

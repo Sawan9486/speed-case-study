@@ -14,6 +14,9 @@ next-env.d.ts
 *.tsbuildinfo
 measure/.work/
 
+# Lighthouse reports one by one; the archive next to it is what gets published
+results/raw/
+
 # Styleguide pictures, made on demand
 docs/screens/
 
