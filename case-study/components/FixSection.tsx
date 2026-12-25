@@ -89,8 +89,9 @@ export function FixSection({ fix, step }: { fix: Fix; step: Step }) {
                     <tr key={metric.short} className="rule-b">
                       <th scope="row" className="py-2 text-left font-normal">
                         {metric.short}
-                        {/* On a phone the change stands under the name, so it stays in one piece. */}
-                        <span className="block md:hidden">
+                        {/* On a phone the change stands under the name. No width of its own: it may run on
+                            under the numbers, where the row is empty. */}
+                        <span className="block w-0 whitespace-nowrap md:hidden">
                           <DeltaBadge {...c} kind={metric.kind} />
                         </span>
                       </th>
