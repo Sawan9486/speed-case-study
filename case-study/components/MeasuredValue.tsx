@@ -17,6 +17,7 @@ const valueTone = {
   improved: 'text-improve',
   regressed: 'text-regress',
   noise: 'text-ink',
+  slight: 'text-ink',
   none: 'text-ink',
 } as const;
 

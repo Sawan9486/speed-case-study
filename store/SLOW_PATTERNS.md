@@ -49,7 +49,7 @@ This store was built well first, then made slow with nine patterns that real sma
 
 - **What it is:** no photo has a width or height, so the page makes room only when a photo starts to arrive, and everything below jumps down.
 - **Why sites end up with it:** older themes and hand-written pages leave the sizes out, and it looks fine on a fast office connection.
-- **Real size:** the hero pushes the headline and all that follows down by the height of the photo. In 4 of 12 rough local runs that was a layout shift of 0.31 to 0.32 (0.1 is the limit for "good"). In the other 8 the photo was there before the page showed, and the shift was 0. A slow connection makes the jump far more likely than this test does.
+- **Real size:** the hero pushes the headline and all that follows down by the height of the photo. In the official measurement that was a layout shift of 0.32 in four of five runs and 0.85 in the fifth (0.1 is the limit for "good"). The same photo gives different numbers from run to run, because it does not always arrive at the same moment.
 - **One jump, not two:** the crop goes on in the same frame as the photo's size is known.
 - **Fix:** C3.
 

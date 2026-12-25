@@ -22,6 +22,7 @@
     "measure:validate": "node measure/aggregate.ts validate",
     "measure:pack": "node measure/raw.ts pack",
     "measure:raw": "node measure/raw.ts",
+    "check:numbers": "node case-study/scripts/check-numbers.ts",
     "check:public": "node measure/check-public.ts"
   },
   "devDependencies": {

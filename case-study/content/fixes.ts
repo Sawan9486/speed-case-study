@@ -9,6 +9,8 @@ export type Fix = {
   problem: string;
   seen: string;
   changes: string[];
+  /** What the measurement says, in words. scripts/check-numbers.ts holds each one to the results. */
+  effect: string;
   excerpt: { file: string; lines: { op: '+' | '-'; text: string }[] };
 };
 
@@ -24,6 +26,8 @@ export const fixes: Fix[] = [
       'Removed the snippet and the testing script',
       'Put the winning headline in the page when the site is built',
     ],
+    effect:
+      'It didn’t move the score or the main photo. In most runs the first text came about half a second earlier, but not in all of them, so it counts as noise. It is here because a slow testing service would keep the page blank for longer.',
     excerpt: {
       file: 'store/app/layout.tsx',
       lines: [
@@ -46,6 +50,8 @@ export const fixes: Fix[] = [
       'Photos further down load as you scroll',
       'The second photo of a product, shown when the mouse is over it, is skipped on touch screens',
     ],
+    effect:
+      'The biggest step of all, for the score, the main photo and the amount of data. The page also stopped jumping, because the small photos arrive early enough. Only the Speed Index got slightly worse.',
     excerpt: {
       file: 'store/components/Photo.tsx',
       lines: [
@@ -68,6 +74,8 @@ export const fixes: Fix[] = [
       'Every photo states its size, so the browser leaves the right space',
       'Removed the script that cropped each photo after it had loaded',
     ],
+    effect:
+      'It didn’t move the score here, because the home page had already stopped jumping with the fix before. It was for the other three pages: some of their runs still jumped, and after this fix none did.',
     excerpt: {
       file: 'store/components/Photo.tsx',
       lines: [
@@ -90,6 +98,8 @@ export const fixes: Fix[] = [
       'The heading font is fetched early',
       'Text shows straight away in a font the visitor already has, scaled to take the same room',
     ],
+    effect:
+      'Less to download. The score and the times look a little better, but the gain is within noise.',
     excerpt: {
       file: 'store/styles/base.css',
       lines: [
@@ -112,6 +122,8 @@ export const fixes: Fix[] = [
       'The twelve icons are drawn in the page itself, once',
       'They keep the same line thickness, so they look the same',
     ],
+    effect:
+      'A clear gain. The main photo no longer waits for the icon font’s stylesheet, and there is much less to download.',
     excerpt: {
       file: 'store/components/Icon.tsx',
       lines: [
@@ -136,6 +148,8 @@ export const fixes: Fix[] = [
       'It loads once the page is ready and the browser is idle',
       'The trade-off: a click in the very first moments is no longer counted',
     ],
+    effect:
+      'It didn’t move the score or the main photo. The page fills in slightly sooner. It is here because a slow analytics server could otherwise hold up the whole page.',
     excerpt: {
       file: 'store/app/layout.tsx',
       lines: [
@@ -152,13 +166,15 @@ export const fixes: Fix[] = [
     pattern: 'S3',
     title: 'Load the chat only when someone wants it',
     problem:
-      'A complete chat widget loaded on every page view, for the few visitors who use it. Its script kept the phone busy while people tried to read.',
+      'A complete chat widget loaded on every page view, for the few visitors who use it. The phone had to download and run it while people tried to read.',
     seen: 'Live chat, review and booking widgets',
     changes: [
       'A button with the same look stands in its place',
       'The real chat loads and opens when the button is clicked, or reached with the keyboard',
       'The trade-off: the first opening takes a moment longer',
     ],
+    effect:
+      'It didn’t move the score. There is a little less to download. It is here because visitors who never chat shouldn’t have to load a chat.',
     excerpt: {
       file: 'store/app/layout.tsx',
       lines: [
@@ -178,6 +194,8 @@ export const fixes: Fix[] = [
       'The carousel uses the browser’s own scrolling and snapping, with a few lines of script for its two buttons',
       'Both libraries and their stylesheets are gone from every page',
     ],
+    effect:
+      'The first text appears sooner, but the score stayed the same. The page downloads more than before: the browser’s own carousel loads its photos with the page, and they weigh more than the scripts that went.',
     excerpt: {
       file: 'store/styles/pages.css',
       lines: [
@@ -200,6 +218,8 @@ export const fixes: Fix[] = [
       'Search engines and link previews see product names again',
       'Only the parts that react to a tap still need a script',
     ],
+    effect:
+      'The second big step. The main photo no longer waits for scripts, and the score reaches its maximum.',
     excerpt: {
       file: 'store/components/views/HomeView.tsx',
       lines: [
@@ -220,6 +240,8 @@ export const fixes: Fix[] = [
       'Deleted the old theme’s stylesheet',
       'Deleted the animation library; what remains is the shop’s own stylesheet',
     ],
+    effect:
+      'It didn’t move the score or any of the times. There is a little less to download, and less old code to look after.',
     excerpt: {
       file: 'store/app/layout.tsx',
       lines: [
@@ -240,6 +262,8 @@ export const fixes: Fix[] = [
       'Pages are checked for changes on each visit, and shown from the cache meanwhile',
       'This helps the second page and the second visit, not the first',
     ],
+    effect:
+      'It didn’t move the score, because Lighthouse tests a first visit. It is for people who come back: their second visit downloads almost nothing.',
     excerpt: {
       file: 'store/serve.json',
       lines: [

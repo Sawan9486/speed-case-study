@@ -18,7 +18,7 @@ export function titleBlock({ before, after }: Summary) {
     { label: 'Chrome', value: tools.chrome },
     {
       label: 'Device',
-      value: `Mid-range phone, emulated, processor ${settings.cpuSlowdown}× slower`,
+      value: `Mid-range phone, simulated, processor ${settings.cpuSlowdown}× slower`,
     },
     { label: 'Network', value: 'Slow 4G, simulated' },
     { label: 'Runs', value: `${settings.runs}, median` },

@@ -7,6 +7,7 @@ const tone = {
   improved: 'text-improve',
   regressed: 'text-regress',
   noise: 'text-warn',
+  slight: 'text-ink-muted',
   none: 'text-ink-muted',
 } as const;
 
@@ -19,6 +20,9 @@ export function DeltaBadge({ before, after, spread, kind }: Props) {
   let icon: 'arrow-down' | 'arrow-up' | 'minus';
   if (result === 'noise') {
     text = 'within noise';
+    icon = 'minus';
+  } else if (result === 'slight') {
+    text = 'hardly changed';
     icon = 'minus';
   } else if (result === 'none') {
     text = 'no change';

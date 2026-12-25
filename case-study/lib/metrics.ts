@@ -1,5 +1,5 @@
-import type { Delta, SummaryMetric } from '../../measure/schema.ts';
-import type { MetricKind } from './format';
+import type { Delta, Metric as Runs, SummaryMetric } from '../../measure/schema.ts';
+import { formatMetric, type MetricKind } from './format';
 
 type Metric = {
   name: string;
@@ -94,8 +94,10 @@ export const reportRows: SummaryMetric[] = [
 
 /** What a fix section looks at. */
 export const fixRows: SummaryMetric[] = [
+  'score',
   'lcpMs',
   'fcpMs',
+  'siMs',
   'tbtMs',
   'cls',
   'totalBytes',
@@ -105,6 +107,16 @@ export const fixRows: SummaryMetric[] = [
 export function rating(value: number, limits?: [number, number]): string {
   if (!limits) return '';
   return value <= limits[0] ? 'good' : value <= limits[1] ? 'needs improvement' : 'poor';
+}
+
+/** The fastest and the slowest run, as "8.3 to 10.2 s". Nothing when they read the same. */
+export function range(runs: Runs | undefined, kind: MetricKind): string {
+  if (!runs) return '';
+  const low = formatMetric(runs.min, kind);
+  const high = formatMetric(runs.max, kind);
+  if (low.value === high.value && low.unit === high.unit) return '';
+  const first = low.unit === high.unit ? low.value : `${low.value} ${low.unit}`;
+  return `${first} to ${high.value} ${high.unit}`.trim();
 }
 
 /** The components call a change noise when it is smaller than the spread between the runs. */

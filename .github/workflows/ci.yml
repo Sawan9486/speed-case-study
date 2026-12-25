@@ -46,13 +46,13 @@ jobs:
         run: pnpm -r test
 
       - name: Results
-        run: pnpm measure:validate
+        run: pnpm measure:validate && pnpm measure:raw
 
       - name: Build
         run: pnpm -r build
-        env:
-          # CI publishes nothing. Until the official results are in, the site is tested with samples.
-          ALLOW_SAMPLE_RESULTS: '1'
+
+      - name: Numbers in the report and the README
+        run: pnpm check:numbers
 
       - name: Playwright browser
         run: pnpm --filter store exec playwright install --with-deps chromium

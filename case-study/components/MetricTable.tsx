@@ -1,6 +1,6 @@
-import type { SummaryMetric, Summary } from '../../measure/schema';
+import type { Metric, SummaryMetric, Summary } from '../../measure/schema';
 import { formatMetric, outcome, type MetricKind } from '@/lib/format';
-import { compare, metrics, rating } from '@/lib/metrics';
+import { compare, metrics, range, rating } from '@/lib/metrics';
 import { DeltaBadge } from './DeltaBadge';
 
 const cell = 'rule-b px-3 py-2 align-baseline';
@@ -11,11 +11,14 @@ function Value({
   raw,
   kind,
   limits,
+  runs,
 }: {
   raw: number;
   kind: MetricKind;
   limits?: [number, number];
+  runs?: Metric;
 }) {
+  const between = range(runs, kind);
   const { value, unit } = formatMetric(raw, kind);
   return (
     <>
@@ -24,6 +27,11 @@ function Value({
         {unit && <span className="unit">{` ${unit}`}</span>}
       </span>
       {limits && <span className="block text-xs text-ink-muted">{rating(raw, limits)}</span>}
+      {between && (
+        <span className="block text-xs text-ink-muted min-[375px]:whitespace-nowrap">
+          {between}
+        </span>
+      )}
     </>
   );
 }
@@ -33,10 +41,13 @@ export function MetricTable({
   caption,
   rows,
   changes,
+  runs,
 }: {
   caption: string;
   rows: SummaryMetric[];
   changes: Summary['overall'];
+  /** All runs of both versions, to show how far they lie apart. */
+  runs?: Record<'before' | 'after', Partial<Record<SummaryMetric, Metric>>>;
 }) {
   return (
     <table className="w-full border-collapse bg-paper">
@@ -74,10 +85,10 @@ export function MetricTable({
                 </span>
               </th>
               <td className={`${number} text-ink-muted`}>
-                <Value raw={d.before} kind={m.kind} limits={m.limits} />
+                <Value raw={d.before} kind={m.kind} limits={m.limits} runs={runs?.before[name]} />
               </td>
               <td className={number}>
-                <Value raw={d.after} kind={m.kind} limits={m.limits} />
+                <Value raw={d.after} kind={m.kind} limits={m.limits} runs={runs?.after[name]} />
               </td>
               <td
                 className={`${cell} hidden whitespace-nowrap md:table-cell ${better ? 'bg-improve-tint' : ''}`}

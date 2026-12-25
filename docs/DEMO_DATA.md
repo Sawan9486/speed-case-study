@@ -193,8 +193,8 @@ Never use a photo with a visible real brand logo. Do not use AI-generated photos
 
 ### Title, summary, honest note
 - Title: "Speed case study: Rowe & Lind demo store"
-- Summary (numbers filled from `summary.json`): "Eleven fixes took the home page from {beforeLcp} to {afterLcp} LCP on a mid-range phone, without changing how the store looks."
-- Honest note: "The 'before' store was built slow on purpose to show common problems. It is not a client site. The fixes and measurements are real, and the raw data is linked below."
+- Summary (numbers filled from `summary.json`): "Eleven fixes took the home page from {beforeLcp} to {afterLcp} LCP on a simulated phone with a slow connection, without changing how the store looks."
+- Honest note: "The 'before' store was built slow on purpose to show common problems. It is not a client site. The phone and its slow network are simulated on a Mac. The fixes and measurements are real, and the raw data is linked below."
 - Store links: "Open the slow version", "Open the fast version".
 
 ### Metric glosses

@@ -20,7 +20,8 @@ export default function FixesPage() {
         <p className="mt-3 mb-6 max-w-measure">
           Each fix is one commit, measured against the commit before it. A change smaller than the
           difference between two runs of the same test is called noise. The numbers depend on the
-          order: a fix can look small because an earlier one did most of the work.
+          order: a fix can look small because an earlier one did most of the work. Some fixes did
+          not move the score at all. They stay in, with what they were for.
         </p>
         {fixes.map((fix) => {
           const step = summary.steps.find((s) => s.fixId === fix.id);

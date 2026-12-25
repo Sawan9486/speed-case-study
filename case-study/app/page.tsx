@@ -5,6 +5,7 @@ import { Headline } from '@/components/Headline';
 import { Icon } from '@/components/Icon';
 import { MetricTable } from '@/components/MetricTable';
 import { Page } from '@/components/Page';
+import { PagesTable } from '@/components/PagesTable';
 import { StepDownChart } from '@/components/StepDownChart';
 import { StoreLinks } from '@/components/StoreLinks';
 import { TextLink } from '@/components/TextLink';
@@ -12,7 +13,8 @@ import { TitleBlock } from '@/components/TitleBlock';
 import { approach, honestNote, title, youGet, youSend } from '@/content/site';
 import { env } from '@/lib/env';
 import { formatMetric } from '@/lib/format';
-import { reportRows } from '@/lib/metrics';
+import { range, reportRows } from '@/lib/metrics';
+import { homeMetrics } from '../../measure/stats';
 import { loadSummary } from '@/lib/results';
 import { titleBlock } from '@/lib/title-block';
 
@@ -25,6 +27,13 @@ export default function ReportPage() {
   const { summary } = loadSummary();
   const { lcpMs, score } = summary.overall;
   if (!lcpMs || !score) throw new Error('The summary has no LCP or score.');
+  const { before, after } = summary;
+  const slowPage = (url: string) => {
+    const page = before.urls.find((u) => u.url === url);
+    if (!page) throw new Error(`The summary has no result for ${url}.`);
+    return page;
+  };
+  const about = slowPage('/about').cls;
   const said = (raw: number) => {
     const { value, unit } = formatMetric(raw, 'seconds');
     return `${value} ${unit}`;
@@ -37,8 +46,8 @@ export default function ReportPage() {
           <h1 className="font-cond text-lg font-medium md:text-xl">{title}</h1>
           <p className="max-w-measure text-base md:text-md">
             Eleven fixes took the home page from {said(lcpMs.before)} to {said(lcpMs.after)} LCP
-            (when the biggest thing on screen has loaded) on a mid-range phone, without changing how
-            the store looks.
+            (when the biggest thing on screen has loaded) on a simulated phone with a slow
+            connection, without changing how the store looks.
           </p>
         </div>
         <div className="lg:col-span-5 lg:row-span-2">
@@ -62,13 +71,46 @@ export default function ReportPage() {
           Before and after
         </h2>
         <MetricTable
-          caption="Home page, middle of all runs. Lower is better for every row."
+          caption="Home page, middle of all runs, with the lowest and highest run in small print. Lower is better for every row."
           rows={reportRows}
           changes={summary.overall}
+          runs={{ before: homeMetrics(before), after: homeMetrics(after) }}
         />
+        <div className="mt-4 grid max-w-measure gap-3">
+          <p>
+            Taps and blocking time hardly changed. Both were already good in the slow store on this
+            fast computer, so this study does not show faster taps.
+          </p>
+          <p>
+            The slow home page jumped in every run and the fast one in none. The change still counts
+            as within noise, because one slow run jumped much further than the others.
+          </p>
+        </div>
         <p className="mt-3 text-sm">
           “Good”, “needs improvement” and “poor” are Google’s own limits.{' '}
           <TextLink href="/method">How this was measured</TextLink>
+        </p>
+      </section>
+
+      <section className={`${wide} pb-7`} aria-labelledby="pages">
+        <h2 id="pages" className={heading}>
+          All four pages
+        </h2>
+        <p className="mt-2 max-w-measure">
+          Each page was tested {before.settings.runs} times per version. The large number is the
+          middle run; the small print shows the lowest and the highest.
+        </p>
+        <div className="mt-5 grid gap-6 md:grid-cols-3">
+          <PagesTable metric="score" before={before.urls} after={after.urls} />
+          <PagesTable metric="lcpMs" before={before.urls} after={after.urls} />
+          <PagesTable metric="cls" before={before.urls} after={after.urls} />
+        </div>
+        <p className="mt-4 max-w-measure">
+          The slow store is not equally slow each time. Its product page scored anywhere from{' '}
+          {range(slowPage('/product/ancoats-lounge-chair').score, 'score')}. The jumps make the
+          difference: on the About page the same photo moved the text by{' '}
+          {formatMetric(about.min, 'cls').value} in some runs and by{' '}
+          {formatMetric(about.max, 'cls').value} in others, with the same code.
         </p>
       </section>
 
@@ -80,7 +122,7 @@ export default function ReportPage() {
           <p className="max-w-measure">
             The home page on a phone with a slow connection, one picture for each half second in
             which something changed. This is one recorded load with a real speed limit, so its times
-            differ from the calculated ones above.
+            differ from the calculated ones above. Black means that nothing had been drawn yet.
           </p>
         </div>
         <div className="mx-auto max-w-page">
@@ -100,17 +142,17 @@ export default function ReportPage() {
             kind="seconds"
           />
           <StepDownChart
-            title="TBT, home page, after each fix"
+            title="Score, home page, after each fix"
             steps={summary.steps}
-            metric="tbtMs"
-            kind="millis"
+            metric="score"
+            kind="score"
           />
         </div>
         <FixLog steps={summary.steps} />
         <p className="mt-3 max-w-measure text-sm">
-          LCP is when the biggest thing on screen has loaded, TBT how long the browser was too busy
-          to respond. “Within noise” means the change is smaller than the difference between two
-          runs of the same test. The numbers depend on the order of the fixes.
+          LCP is when the biggest thing on screen has loaded. “Within noise” means the change is
+          smaller than the difference between two runs of the same test. Several fixes did not move
+          the score. <TextLink href="/fixes">What each of them was for</TextLink>
         </p>
       </section>
 

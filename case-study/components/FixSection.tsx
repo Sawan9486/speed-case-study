@@ -21,7 +21,7 @@ export function moved(changes: Step['changes']) {
   });
   return {
     clear: all.filter((m) => m.result === 'improved' || m.result === 'regressed'),
-    rest: all.filter((m) => m.result === 'noise' || m.result === 'none'),
+    rest: all.filter((m) => m.result !== 'improved' && m.result !== 'regressed'),
   };
 }
 
@@ -63,6 +63,7 @@ export function FixSection({ fix, step }: { fix: Fix; step: Step }) {
         <CodeExcerpt file={fix.excerpt.file} lines={fix.excerpt.lines} />
         <div>
           <h3 className="font-medium">What it did to the home page</h3>
+          <p className="mt-1 max-w-measure">{fix.effect}</p>
           {clear.length > 0 ? (
             <table className="mt-2 w-full max-w-measure border-collapse">
               <thead>
@@ -107,14 +108,11 @@ export function FixSection({ fix, step }: { fix: Fix; step: Step }) {
                 })}
               </tbody>
             </table>
-          ) : (
-            <p className="mt-2 max-w-measure">
-              Nothing that stands out from the difference between two runs of the same test.
-            </p>
-          )}
+          ) : null}
           {rest.length > 0 && (
             <p className="mt-2 max-w-measure text-sm text-ink-muted">
-              No change, or within noise: {rest.map((m) => m.metric.short).join(', ')}.
+              No change, within noise, or too small to notice:{' '}
+              {rest.map((m) => m.metric.short).join(', ')}.
             </p>
           )}
         </div>

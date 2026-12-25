@@ -6,6 +6,7 @@ import { Targets } from '@/components/Targets';
 import { TextLink } from '@/components/TextLink';
 import { limits } from '@/content/site';
 import { env } from '@/lib/env';
+import { formatMetric, NOTICEABLE_MS } from '@/lib/format';
 import { loadSummary } from '@/lib/results';
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function MethodPage() {
   const { summary } = loadSummary();
   const { tools, settings, machine, urls } = summary.before;
   const speed = machine.benchmarkIndex;
+  const noticeable = formatMetric(NOTICEABLE_MS, 'millis');
   return (
     <Page current="/method">
       <div className="mx-auto grid max-w-page gap-7 px-4 py-6 md:px-6">
@@ -42,7 +44,8 @@ export default function MethodPage() {
           <p className="mt-3 max-w-measure">
             Every version of the shop was built and tested in the same way, on the same computer,
             one after the other. The numbers on this site are read from the result files when the
-            site is built. None is typed in by hand.
+            site is built. None is typed in by hand. The slow store was made slow on purpose, and
+            the phone and its network are simulated on a Mac.
           </p>
         </div>
         <PipelineDiagram runs={settings.runs} />
@@ -55,7 +58,7 @@ export default function MethodPage() {
               ['Pages', urls.map((u) => u.url).join(', ')],
               [
                 'Device',
-                `Mid-range phone, emulated, processor ${settings.cpuSlowdown} times slower than the computer`,
+                `Lighthouse’s mid-range phone, simulated, processor ${settings.cpuSlowdown} times slower than the computer`,
               ],
               [
                 'Network',
@@ -64,11 +67,15 @@ export default function MethodPage() {
               ['Runs', `${settings.runs} for each page and version`],
               [
                 'The number shown',
-                'The median: the middle one when all runs are sorted. The fastest and slowest are in the data as well.',
+                'The median: the middle one when all runs are sorted. The report shows the lowest and highest next to it.',
               ],
               [
                 'Within noise',
                 'A change smaller than the gap between the fastest and the slowest run, before or after, whichever gap is larger',
+              ],
+              [
+                'Hardly changed',
+                `Taps and blocking time that differ by less than ${noticeable.value} ${noticeable.unit}. Nobody notices that, so it is not called faster. The same goes for any change that rounds to zero.`,
               ],
               [
                 'Scripted taps',
@@ -149,7 +156,7 @@ export default function MethodPage() {
           <ul className="mt-3 grid gap-2">
             <li>
               <TextLink href={`${env.repoUrl}/tree/main/results`} external>
-                All results and raw Lighthouse reports
+                All results, with the raw Lighthouse reports in one archive
               </TextLink>
             </li>
             <li>

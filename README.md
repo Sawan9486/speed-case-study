@@ -32,7 +32,25 @@ What was made slow, how, and why real sites have it: [`store/SLOW_PATTERNS.md`](
 
 ## Results
 
-Measured numbers live in `results/`, next to the raw Lighthouse reports. The report site in `case-study/` reads them from there. None is typed in by hand. If there is no `results/` folder yet, the official measurement has not been made.
+Measured on 25 December 2026 on a MacBook Pro M5 Pro, with a simulated phone and a simulated slow 4G connection. Each number is the middle of five runs; the lowest and highest run are in brackets where they differ.
+
+| Page                            | Score before  | Score after | LCP before            | LCP after |
+| ------------------------------- | ------------- | ----------- | --------------------- | --------- |
+| `/`                             | 57 (49 to 57) | 100         | 28.5 s (28.4 to 28.7) | 1.8 s     |
+| `/shop/living`                  | 76 (72 to 76) | 100         | 7.5 s (7.5 to 11.2)   | 0.9 s     |
+| `/product/ancoats-lounge-chair` | 53 (53 to 75) | 100         | 10.2 s (8.3 to 10.2)  | 1.4 s     |
+| `/about`                        | 75 (53 to 75) | 100         | 11.2 s (7.8 to 11.2)  | 1.5 s     |
+
+LCP is when the biggest thing on screen, usually the main photo, has loaded.
+
+What the numbers also say:
+
+- **Taps and blocking time hardly changed.** They were already good in the slow store on this fast computer. This study does not show faster taps.
+- **Five fixes did not move the home page score:** C1, C6, C7, C10 and C11 changed it by one point at most. C3 and C8 did not change it either, but C3 stopped the other pages jumping and C8 made the first text appear sooner. The [fix list](case-study/content/fixes.ts) says what each one was for.
+- **The slow store varies from run to run.** How far a page jumps depends on when its photo arrives. The About page shifts by 0.02 or by 0.54 with the same code.
+- **One goal was missed:** the finished home page makes 39 requests, and the goal was 25.
+
+The numbers live in `results/`, and the report site in `case-study/` reads them from there. All 240 raw Lighthouse reports are in `results/raw-reports.tar.zst`. `pnpm measure:raw` calculates the results from them again, and `pnpm check:numbers` compares the report site and this page with the results.
 
 ## How it is measured
 

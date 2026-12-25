@@ -75,7 +75,7 @@ case-study/                 the report site
 
 - `results/commits/<sha>.json`: one version. Every metric has its median, smallest and largest value and all runs. The file also names the computer, its speed during the test, the versions of Lighthouse, Chrome and Node, and the settings.
 - `results/summary.json`: before, after, and the change made by each fix, with a mark for changes that are smaller than the difference between runs.
-- `results/raw/`: every Lighthouse report.
+- `results/raw-reports.tar.zst`: every raw Lighthouse report, in one archive. One by one they would take 40 MB; together they take under 2 MB, with nothing left out. `pnpm measure:raw` calculates every Lighthouse number again from them and compares. To read them: `tar -xf results/raw-reports.tar.zst`. Where a result file names a report as `raw/….json.gz`, the archive has it without `.gz`.
 - `results/filmstrips/`: pictures of one recorded load.
 
 A result is `official`, `rough` or `fixture`. Only official ones may be in `results/`. The report site can be built with sample numbers for development. It then shows a large notice, and a normal build stops with an error.
@@ -95,6 +95,8 @@ flowchart LR
 
 - `pnpm measure:refs -- --machine "<computer>" all` measures `before-v1` and every fix, one after the other on one computer. Numbers from different computers are never compared.
 - Lighthouse uses its mobile defaults: simulated slow 4G and a processor four times slower.
+- `pnpm measure:pack` puts the raw reports of a new measurement into the archive.
+- `pnpm check:numbers` checks every number and every result named in the built report site and the README against `results/`.
 - `pnpm measure:patterns` checks which of the nine slow patterns a build has. After each fix, exactly the expected ones must be gone.
 - `pnpm --filter store test:parity before-v1` compares screenshots with the slow version. Less than 1% of the pixels may differ.
 

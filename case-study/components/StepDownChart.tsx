@@ -1,9 +1,9 @@
 import type { Summary } from '../../measure/schema';
-import { formatMetric, type MetricKind } from '@/lib/format';
+import { formatMetric, lowerIsBetter, type MetricKind } from '@/lib/format';
 
 type Props = {
   steps: Summary['steps'];
-  metric: 'lcpMs' | 'tbtMs';
+  metric: 'lcpMs' | 'score';
   kind: MetricKind;
   title: string;
 };
@@ -23,9 +23,10 @@ export function StepDownChart({ steps, metric, kind, title }: Props) {
     }),
   ];
   const max = Math.max(...bars.map((b) => b.value), 1);
+  const gain = (v: number) => (lowerIsBetter(kind) ? v < first.before : v > first.before);
   const say = (v: number) => {
     const { value, unit } = formatMetric(v, kind);
-    return `${value} ${unit}`;
+    return `${value} ${unit}`.trim();
   };
   return (
     <figure>
@@ -46,7 +47,7 @@ export function StepDownChart({ steps, metric, kind, title }: Props) {
                 className={
                   i === 0
                     ? 'fill-ink'
-                    : i === bars.length - 1 && b.value < first.before
+                    : i === bars.length - 1 && gain(b.value)
                       ? 'fill-improve'
                       : 'fill-rule-strong'
                 }

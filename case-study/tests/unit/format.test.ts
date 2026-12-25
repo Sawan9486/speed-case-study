@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { directionWord, formatMetric, outcome, signed } from '@/lib/format';
+import { range } from '@/lib/metrics';
 
 describe('formatMetric', () => {
   it('writes times in seconds with one decimal', () => {
@@ -42,6 +43,16 @@ describe('outcome', () => {
     expect(outcome(0.97, 0.9, 0.02, 'score')).toBe('regressed');
   });
 
+  it('does not call a response faster when nobody can notice it', () => {
+    expect(outcome(45, 41, 2, 'millis')).toBe('slight');
+    expect(outcome(41, 45, 2, 'millis')).toBe('slight');
+    expect(outcome(400, 41, 2, 'millis')).toBe('improved');
+  });
+
+  it('does not call a change a gain when it would be written as zero', () => {
+    expect(outcome(0.0004, 0, 0, 'cls')).toBe('slight');
+  });
+
   it('reports no change when nothing moved', () => {
     expect(outcome(5, 5, 0, 'count')).toBe('none');
   });
@@ -53,5 +64,19 @@ describe('directionWord', () => {
     expect(directionWord(-1, 'bytes')).toBe('smaller');
     expect(directionWord(1, 'cls')).toBe('more shift');
     expect(directionWord(1, 'score')).toBe('higher');
+  });
+});
+
+describe('range', () => {
+  const runs = (min: number, max: number) => ({ median: min, min, max, runs: [min, max] });
+
+  it('shows the lowest and the highest run', () => {
+    expect(range(runs(0.53, 0.75), 'score')).toBe('53 to 75');
+    expect(range(runs(8253, 10_206), 'seconds')).toBe('8.3 to 10.2 s');
+    expect(range(runs(951, 2_000_000), 'bytes')).toBe('1 KB to 1.9 MB');
+  });
+
+  it('says nothing when all runs read the same', () => {
+    expect(range(runs(1802, 1804), 'seconds')).toBe('');
   });
 });

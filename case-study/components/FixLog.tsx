@@ -3,7 +3,7 @@ import { fixes } from '@/content/fixes';
 import { compare } from '@/lib/metrics';
 import { DeltaBadge } from './DeltaBadge';
 
-/** Every commit in order, with what it did to the two metrics people feel most. */
+/** Every commit in order, with what it did to the score and to the main photo. */
 export function FixLog({ steps }: { steps: Summary['steps'] }) {
   return (
     <table className="w-full border-collapse">
@@ -16,10 +16,10 @@ export function FixLog({ steps }: { steps: Summary['steps'] }) {
             Fix
           </th>
           <th scope="col" className="px-3 py-2 text-left">
-            LCP
+            Score
           </th>
           <th scope="col" className="py-2 pl-3 text-left">
-            TBT
+            LCP
           </th>
         </tr>
       </thead>
@@ -38,10 +38,10 @@ export function FixLog({ steps }: { steps: Summary['steps'] }) {
                 </a>
               </th>
               <td className="px-3 py-2">
-                {s.changes.lcpMs && <DeltaBadge {...compare(s.changes.lcpMs)} kind="seconds" />}
+                {s.changes.score && <DeltaBadge {...compare(s.changes.score)} kind="score" />}
               </td>
               <td className="py-2 pl-3">
-                {s.changes.tbtMs && <DeltaBadge {...compare(s.changes.tbtMs)} kind="millis" />}
+                {s.changes.lcpMs && <DeltaBadge {...compare(s.changes.lcpMs)} kind="seconds" />}
               </td>
             </tr>
           );

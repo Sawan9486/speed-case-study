@@ -49,16 +49,23 @@ export function lowerIsBetter(kind: MetricKind): boolean {
   return kind !== 'score';
 }
 
-export type Outcome = 'improved' | 'regressed' | 'noise' | 'none';
+export type Outcome = 'improved' | 'regressed' | 'noise' | 'slight' | 'none';
+
+/** Nobody notices a response that is this much quicker or slower, so it is not called a gain. */
+export const NOTICEABLE_MS = 50;
 
 /**
  * Classifies a change. A change smaller than the run spread (max − min of the runs)
- * is "within noise".
+ * is "within noise". Response times that differ by less than NOTICEABLE_MS,
+ * and changes that would be written as zero, "hardly changed".
  */
 export function outcome(before: number, after: number, spread: number, kind: MetricKind): Outcome {
   const delta = after - before;
   if (delta === 0) return 'none';
   if (Math.abs(delta) < spread) return 'noise';
+  if (kind === 'millis' && Math.abs(delta) < NOTICEABLE_MS) return 'slight';
+  // Too small to show up in the way it is written: "0.00 less shift" says nothing.
+  if (!/[1-9]/.test(formatMetric(delta, kind).value)) return 'slight';
   const better = lowerIsBetter(kind) ? delta < 0 : delta > 0;
   return better ? 'improved' : 'regressed';
 }

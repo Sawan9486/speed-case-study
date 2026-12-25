@@ -25,7 +25,7 @@ describe('StepDownChart', () => {
 
   it('writes nothing when the metric was not measured', () => {
     expect(
-      renderToStaticMarkup(<StepDownChart steps={[]} metric="tbtMs" kind="millis" title="TBT" />),
+      renderToStaticMarkup(<StepDownChart steps={[]} metric="score" kind="score" title="Score" />),
     ).toBe('');
   });
 });
