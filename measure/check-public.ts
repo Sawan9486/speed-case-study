@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, relative, resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 export type Rule = { name: string; test: RegExp };
 
@@ -42,6 +43,12 @@ export function search(text: string, words: Rule[]): string[] {
     if ([...line.matchAll(address)].some(([a]) => !allowed.test(a))) hits.push('email address');
     return hits.map((name) => `line ${i + 1}: ${name}`);
   });
+}
+
+/** Any file: compressed reports are opened first. */
+export function searchFile(data: Buffer, words: Rule[]): string[] {
+  const open = data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data;
+  return open.includes(0) ? searchBinary(open, words) : search(open.toString(), words);
 }
 
 /** Photos and fonts can carry text as well, such as a name or a program. */
@@ -114,7 +121,7 @@ function run() {
     const [sha = '', , size] = all.toString('latin1', at, end).split(' ');
     const data = all.subarray(end + 1, end + 1 + Number(size));
     const where = blobs.get(sha) ?? sha;
-    add(where, data.includes(0) ? searchBinary(data, words) : search(data.toString(), words));
+    add(where, searchFile(data, words));
     at = end + 2 + Number(size);
   }
 

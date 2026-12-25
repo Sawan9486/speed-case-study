@@ -1,5 +1,6 @@
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { readWords, search, searchBinary } from '../check-public.ts';
+import { readWords, search, searchBinary, searchFile } from '../check-public.ts';
 
 const words = readWords('# made up for this test\nblue ?whale\n');
 
@@ -24,6 +25,12 @@ describe('the search for words that must not be published', () => {
   it('looks for text inside photos and fonts', () => {
     const photo = Buffer.concat([Buffer.from([0, 255]), Buffer.from('by Blue Whale Studio')]);
     expect(searchBinary(photo, words)).toEqual(['text inside: line 2 of the list']);
+  });
+
+  it('opens compressed reports', () => {
+    expect(searchFile(gzipSync('{"by":"Blue Whale"}'), words)).toEqual([
+      'line 1: line 2 of the list',
+    ]);
   });
 
   it('refuses an empty list', () => {
