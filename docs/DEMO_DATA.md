@@ -225,16 +225,8 @@ Never use a photo with a visible real brand logo. Do not use AI-generated photos
 | C10 | Delete CSS nobody uses | 144 KB of styles from an old theme, plus an animation library, blocked the first paint. | Sites that changed themes without cleaning up | Deleted. One stylesheet under 20 KB remains. |
 | C11 | Let browsers keep files | Every file was marked "never store", so the browser downloaded everything again on every page. | Misconfigured hosting, caching plugins or CDN rules | Files with a version in their name are kept for a year. Pages are checked for changes but served from cache meanwhile. |
 
-### How I'd approach your site
-1. **Measure.** Real-user data from PageSpeed Insights if your site has enough traffic, then lab tests on a mid-range phone profile.
-2. **Find what delays the main content.** Usually the hero image, a font, or a script that blocks the page.
-3. **List the fixes by impact and effort.** You see the list before I change anything.
-4. **Fix one thing at a time and re-measure.** So we know what each change did.
-5. **Send you a short note.** What was wrong, what changed, the before and after numbers.
-
-What you send: your URL, the platform (Shopify, WordPress, Next.js, other), and access to a staging copy or the code. What you get: the numbers and the note.
-
-Call to action: "Ask me about your site →"
+### Link under the two stores
+"Code on GitHub"
 
 ## 6. Test data
 

@@ -51,9 +51,9 @@ test('a line of the fix log leads to its fix', async ({ page }) => {
   await expect(page.locator('#C6')).toBeInViewport();
 });
 
-test('both shops and the call to action are linked', async ({ page }) => {
+test('both shops and the code are linked', async ({ page }) => {
   await page.goto('/');
-  for (const name of [/Open the slow version/, /Open the fast version/, /Ask me about your site/]) {
+  for (const name of [/Open the slow version/, /Open the fast version/, /^Code on GitHub/]) {
     await expect(page.getByRole('link', { name })).toHaveAttribute('href', /^https?:/);
   }
 });

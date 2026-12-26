@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Filmstrip } from '@/components/Filmstrip';
 import { FixLog } from '@/components/FixLog';
 import { Headline } from '@/components/Headline';
-import { Icon } from '@/components/Icon';
 import { MetricTable } from '@/components/MetricTable';
 import { Page } from '@/components/Page';
 import { PagesTable } from '@/components/PagesTable';
@@ -10,7 +9,7 @@ import { StepDownChart } from '@/components/StepDownChart';
 import { StoreLinks } from '@/components/StoreLinks';
 import { TextLink } from '@/components/TextLink';
 import { TitleBlock } from '@/components/TitleBlock';
-import { approach, honestNote, title, youGet, youSend } from '@/content/site';
+import { honestNote, title } from '@/content/site';
 import { env } from '@/lib/env';
 import { formatMetric } from '@/lib/format';
 import { range, reportRows } from '@/lib/metrics';
@@ -161,44 +160,11 @@ export default function ReportPage() {
           See for yourself
         </h2>
         <StoreLinks />
-      </section>
-
-      <section className={`${wide} py-7`} aria-labelledby="your-site">
-        <h2 id="your-site" className={heading}>
-          How I’d approach your site
-        </h2>
-        <ol className="mt-4 max-w-measure border-t-2 border-ink">
-          {approach.map((a, i) => (
-            <li key={a.step} className="rule-b grid grid-cols-[3rem_1fr] py-3">
-              <span aria-hidden="true" className="font-num text-lg font-light text-improve">
-                {i + 1}
-              </span>
-              <span>
-                <strong className="font-medium">{a.step}</strong> {a.text}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <dl className="mt-4 grid max-w-measure gap-3">
-          <div>
-            <dt className="font-medium">What you send</dt>
-            <dd>{youSend}</dd>
-          </div>
-          <div>
-            <dt className="font-medium">What you get</dt>
-            <dd>{youGet}</dd>
-          </div>
-        </dl>
-        <a
-          href={env.contactUrl}
-          target="_blank"
-          rel="noopener"
-          className="mt-5 inline-flex min-h-tap items-center gap-2 rounded-1 bg-improve px-5 py-3 text-md font-medium text-paper hover:bg-ink"
-        >
-          Ask me about your site
-          <Icon name="external-link" size={20} />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+        <p className="mt-5 text-md">
+          <TextLink href={env.repoUrl} external>
+            Code on GitHub
+          </TextLink>
+        </p>
       </section>
     </Page>
   );

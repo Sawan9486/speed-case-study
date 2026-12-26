@@ -38,7 +38,7 @@ White page, near-black green ink and one strong green.
 | `--rule` | `#C9DAD1` | Hairline table rules and grid lines (decorative) |
 | `--rule-strong` | `#74877D` | Section rules, input borders (3.8:1, non-text) |
 | `--grid` | `#DFF0E7` | Faint background measurement grid on the title block only |
-| `--improve` | `#007A43` | The one highlight: the headline panel, improved numbers, the call to action, focus ring (5.4:1 on paper, and white on it the same) |
+| `--improve` | `#007A43` | The one highlight: the headline panel, improved numbers, focus ring (5.4:1 on paper, and white on it the same) |
 | `--improve-tint` | `#CFF7DF` | Background of an improved table cell (improve text on it: 4.7:1) |
 | `--regress` | `#B3261E` | A number that got worse, and the sample-numbers notice (6.5:1) |
 | `--warn` | `#8A5200` | "Within noise" and caveats (6.4:1) |
@@ -107,13 +107,11 @@ Focus ring everywhere: `outline: 2px solid var(--improve); outline-offset: 2px`.
 
 ## A.7 Page-by-page layout
 
-**`/` Report.** Not a centred hero. Top: the title block runs full width as a ruled grid (two rows of cells). Below it, an asymmetric split: left 7 columns hold the page title and the one-sentence summary; right 5 columns hold two measured values stacked (LCP, score) as before → after. Then the honest note in a ruled box, set in italic text. Then the metric table, full container width, dense (row height 40 px). Then the filmstrip breaks the grid and runs full bleed with horizontal scroll on mobile. Then the fix log: a numbered list as a two-column table (fix name, score change, LCP change). Then the two store link cards side by side. Then "How I'd approach your site" as a numbered procedure in a narrow 7-column measure.
+**`/` Report.** Not a centred hero. Top: the title block runs full width as a ruled grid (two rows of cells). Below it, an asymmetric split: left 7 columns hold the page title and the one-sentence summary; right 5 columns hold two measured values stacked (LCP, score) as before → after. Then the honest note in a ruled box, set in italic text. Then the metric table, full container width, dense (row height 40 px). Then the filmstrip breaks the grid and runs full bleed with horizontal scroll on mobile. Then the fix log: a numbered list as a two-column table (fix name, score change, LCP change). Then the two store link cards side by side, and under them a plain link, "Code on GitHub". The page is a study: it offers no service.
 
 **`/fixes`.** One section per fix, with its own link. Engineering change notice layout: a narrow left column (3 cols) with the change number `C04`, the commit SHA and the pattern ID `S2`; the main column (8 cols) with problem, where you see it, change, code excerpt, and a small "was / is" table of the metrics that moved.
 
 **`/method`.** Dense reference page: definition list for test conditions, a table of tool versions, a numbered "limits of this method" list, and download links to raw data. Two-column on desktop (labels left in small caps, values right), one column on mobile.
-
-**"How I'd approach your site"**, the last section of `/`. A procedure sheet: five steps as a numbered table with "what I do" and "what you get" columns. One call-to-action button at the end. No illustrations.
 
 **`/styleguide`.** Every token as a swatch row with hex and contrast ratio, the type scale as a specimen, every component in every state.
 

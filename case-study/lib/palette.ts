@@ -30,7 +30,7 @@ export const textPairs: TextPair[] = [
   { fg: 'warn', bg: 'paper', min: 4.5, where: '“Within noise”' },
   { fg: 'warn', bg: 'sheet', min: 4.5, where: '“Within noise” in tables' },
   { fg: 'paper', bg: 'ink', min: 4.5, where: 'Primary button label' },
-  { fg: 'paper', bg: 'improve', min: 4.5, where: 'The headline panel, the call to action' },
+  { fg: 'paper', bg: 'improve', min: 4.5, where: 'The headline panel' },
   { fg: 'paper', bg: 'regress', min: 4.5, where: 'The sample-numbers notice' },
   { fg: 'rule-strong', bg: 'paper', min: 3, where: 'Input borders (non-text)' },
   { fg: 'improve', bg: 'paper', min: 3, where: 'Focus ring (non-text)' },

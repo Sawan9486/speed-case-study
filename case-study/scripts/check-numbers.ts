@@ -600,11 +600,6 @@ const claims: [sentence: string, holds: () => boolean][] = [
     describes,
   ],
   ['An earlier draft used the downloads from Unsplash at full size.', describes],
-  [
-    'Real-user data from PageSpeed Insights if your site has enough traffic, then lab tests on a mid-range phone profile.',
-    describes,
-  ],
-  ['What was wrong, what changed, the before and after numbers.', describes],
 
   // Fixes
   ['Each fix is one commit, measured against the commit before it.', describes],

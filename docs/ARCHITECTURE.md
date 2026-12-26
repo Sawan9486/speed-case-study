@@ -124,7 +124,6 @@ Every app has a `.env.example` with comments.
 | `NEXT_PUBLIC_CASE_STUDY_URL` | store | Link in the demo bar |
 | `NEXT_PUBLIC_BEFORE_URL`, `NEXT_PUBLIC_AFTER_URL` | case-study | Links to the two stores |
 | `NEXT_PUBLIC_REPO_URL` | case-study | Links to commits and data |
-| `NEXT_PUBLIC_CONTACT_URL` | case-study | The contact link |
 | `PSI_API_KEY` | measure | Reserved for PageSpeed Insights. Not used yet, and the only secret |
 
 ## 9. Tests
@@ -137,4 +136,4 @@ Every app has a `.env.example` with comments.
 | Accessibility on every page of both apps | Playwright and axe |
 | Same look in the slow and the fast store, at 1440 and 390 px | Playwright screenshots |
 | Report: numbers, links, notice, no jump when fonts arrive | Playwright |
-| Speed and accessibility of the report site | Lighthouse CI |
+| Speed and accessibility of the report site: the middle of five runs, at least 95 and 100 | Lighthouse CI |

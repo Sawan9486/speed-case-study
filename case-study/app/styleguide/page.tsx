@@ -100,7 +100,7 @@ const typeSteps = [
     token: 'text-lg',
     px: '28 / 32',
     role: 'Page section headings',
-    sample: 'How I’d approach your site',
+    sample: 'What each fix did',
   },
   {
     cls: 'text-md font-medium',
