@@ -16,6 +16,8 @@ const valueTone = {
   default: 'text-ink',
   improved: 'text-improve',
   regressed: 'text-regress',
+  better: 'text-ink',
+  worse: 'text-ink',
   noise: 'text-ink',
   slight: 'text-ink',
   none: 'text-ink',

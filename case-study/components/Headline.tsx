@@ -1,15 +1,14 @@
-import type { Delta } from '../../measure/schema';
-import { compare } from '@/lib/metrics';
+import { compare, type Change } from '@/lib/metrics';
 import { formatMetric, outcome, type MetricKind } from '@/lib/format';
 import { DeltaBadge } from './DeltaBadge';
 
-type Row = { label: string; kind: MetricKind; delta: Delta };
+type Row = { label: string; kind: MetricKind; delta: Change };
 
 /** The two numbers that matter most. The panel is green only if both got better. */
 export function Headline({ rows }: { rows: Row[] }) {
   const better = rows.every(
     ({ delta, kind }) =>
-      outcome(delta.before, delta.after, compare(delta).spread, kind) === 'improved',
+      outcome(delta.before, delta.after, compare(delta).spread, kind, delta.apart) === 'improved',
   );
   return (
     <div

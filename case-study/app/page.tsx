@@ -81,8 +81,8 @@ export default function ReportPage() {
             fast computer, so this study does not show faster taps.
           </p>
           <p>
-            The slow home page jumped in every run and the fast one in none. The change still counts
-            as within noise, because one slow run jumped much further than the others.
+            The slow home page jumped in every run and the fast one in none. By how much it got
+            better is uncertain, because one slow run jumped much further than the others.
           </p>
         </div>
         <p className="mt-3 text-sm">
@@ -150,8 +150,9 @@ export default function ReportPage() {
         <FixLog steps={summary.steps} />
         <p className="mt-3 max-w-measure text-sm">
           LCP is when the biggest thing on screen has loaded. “Within noise” means the change is
-          smaller than the difference between two runs of the same test. Several fixes did not move
-          the score. <TextLink href="/fixes">What each of them was for</TextLink>
+          smaller than the difference between two runs of the same test. “Better in every run, size
+          uncertain” means that too, but every run after the fix beat every run before it. Several
+          fixes did not move the score. <TextLink href="/fixes">What each of them was for</TextLink>
         </p>
       </section>
 

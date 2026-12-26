@@ -1,5 +1,5 @@
 import type { Delta, Metric as Runs, SummaryMetric } from '../../measure/schema.ts';
-import { formatMetric, type MetricKind } from './format';
+import { formatMetric, type MetricKind } from './format.ts';
 
 type Metric = {
   name: string;
@@ -119,11 +119,19 @@ export function range(runs: Runs | undefined, kind: MetricKind): string {
   return `${first} to ${high.value} ${high.unit}`.trim();
 }
 
+/** A change, and whether the runs before and after lie apart: not one of them overlaps. */
+export type Change = Delta & { apart: boolean };
+export type Changes = Partial<Record<SummaryMetric, Change>>;
+
+export const apart = (before: Runs, after: Runs) =>
+  before.min > after.max || before.max < after.min;
+
 /** The components call a change noise when it is smaller than the spread between the runs. */
-export const compare = (d: Delta) => ({
+export const compare = (d: Change) => ({
   before: d.before,
   after: d.after,
   spread: d.withinNoise ? Infinity : 0,
+  apart: d.apart,
 });
 
 /** What the finished shop was meant to reach. Missed ones are shown too. */

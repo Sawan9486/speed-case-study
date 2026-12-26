@@ -108,7 +108,7 @@ flowchart LR
 ## 7. Hosting, caching and safety
 
 - Four static sites: slow store, fast store, report, and the simulator on its own origin.
-- The fast store lets browsers keep photos, fonts, scripts and styles for a year, because their names change with their content. Pages are checked on each visit. The slow store sends `no-store` with everything.
+- The fast store lets browsers keep photos, fonts, scripts and styles for a year, because their names change with their content. Pages are checked on each visit. The slow store sends `no-store` with everything, but on Vercel the files in `/_next/static/immutable/` are kept for a year all the same: Vercel sets that header itself.
 - No accounts, no payments, no forms that send anything. The basket lives in the visitor's browser.
 - The simulator stores nothing: `/collect` is an empty file.
 - The slow store contains jQuery and Slick on purpose. The report site and the fast store don't use them.

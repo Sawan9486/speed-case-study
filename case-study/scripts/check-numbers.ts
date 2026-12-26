@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 type Runs = { median: number; min: number; max: number; runs: number[] };
 type Kind = 's' | 'ms' | 'cls' | 'bytes' | 'score' | 'count';
-type Change = { before: number; after: number; withinNoise: boolean };
+type Change = { before: number; after: number; withinNoise: boolean; apart?: boolean };
 type Page = Record<'score' | 'fcpMs' | 'lcpMs' | 'cls' | 'tbtMs' | 'siMs' | 'requests', Runs> & {
   url: string;
   bytes: Record<string, Runs>;
@@ -101,10 +101,13 @@ const words: Record<Kind, [down: string, up: string]> = {
 function change(c: Change, kind: Kind): string {
   const d = c.after - c.before;
   if (d === 0) return 'no change';
-  if (c.withinNoise) return 'within noise';
+  if (c.withinNoise && !c.apart) return 'within noise';
   if (kind === 'ms' && Math.abs(d) < 50) return 'hardly changed';
   const size = write(d, kind);
   if (parseFloat(size) === 0) return 'hardly changed';
+  if (c.withinNoise) {
+    return `${d > 0 === (kind === 'score') ? 'better' : 'worse'} in every run, size uncertain`;
+  }
   const sign = d < 0 ? '−' : '+';
   return `${sign}${size} ${words[kind][d < 0 ? 0 : 1]}`;
 }
@@ -142,6 +145,17 @@ const at = (r: Result) =>
     r.urls.find((u) => u.url === '/'),
     'home page',
   );
+
+/** Whether all runs of one version lie on one side of all runs of the other. */
+function mark(changes: Record<string, Change>, from: Result, to: Result) {
+  for (const [name, { of }] of Object.entries(home)) {
+    const [a, b] = [of(from).runs, of(to).runs];
+    must(changes[name], name).apart =
+      a.every((x) => b.every((y) => x > y)) || a.every((x) => b.every((y) => x < y));
+  }
+}
+mark(summary.overall, version('S0'), version('C11'));
+summary.steps.forEach((s, i) => mark(s.changes, version(ids[i - 1] ?? 'S0'), version(s.fixId)));
 
 // --- Reading the pages -------------------------------------------------------------------------
 
@@ -433,7 +447,9 @@ function method() {
     Network: `Slow 4G, simulated: ${settings.rttMs} ms round trip, ${mbit} Mbit/s down`,
     Runs: `${settings.runs} for each page and version`,
     'Hardly changed':
-      'Taps and blocking time that differ by less than 50 ms. Nobody notices that, so it is not called faster. The same goes for any change that rounds to zero.',
+      'Taps and blocking time that differ by less than 50 ms. Nobody notices that, so it is not called faster. The same goes for any change that rounds to zero. This comes before the label above.',
+    'Better in every run, size uncertain':
+      'The change is within noise by the rule above, but the worst run after is still better than the best run before. The direction is clear, the size is not. The same rule holds for every metric, and for worse. This label was added after the results were in. The rule for calling something faster or smaller did not change.',
     Lighthouse: tools.lighthouse,
     'Lighthouse CI': tools.lhci,
     Chrome: tools.chrome,
@@ -550,9 +566,9 @@ const claims: [sentence: string, holds: () => boolean][] = [
     () => S0.cls.min > 0.1 && C11.cls.max === 0,
   ],
   [
-    'The change still counts as within noise, because one slow run jumped much further than the others.',
+    'By how much it got better is uncertain, because one slow run jumped much further than the others.',
     () =>
-      must(summary.overall.cls, 'cls').withinNoise &&
+      change(must(summary.overall.cls, 'cls'), 'cls').startsWith('better in every run') &&
       S0.cls.runs.filter((v) => v > 2 * S0.cls.median).length === 1,
   ],
   [
@@ -590,6 +606,10 @@ const claims: [sentence: string, holds: () => boolean][] = [
     describes,
   ],
   [
+    '“Better in every run, size uncertain” means that too, but every run after the fix beat every run before it.',
+    describes,
+  ],
+  [
     'Several fixes did not move the score.',
     () => ids.filter((id) => still(id, 'score')).length >= 3,
   ],
@@ -604,9 +624,10 @@ const claims: [sentence: string, holds: () => boolean][] = [
   // Fixes
   ['Each fix is one commit, measured against the commit before it.', describes],
   [
-    'A change smaller than the difference between two runs of the same test is called noise.',
+    'A change smaller than the difference between two runs of the same test is called noise, unless every run after the fix beat every run before it.',
     describes,
   ],
+  ['Then the direction is clear and only the size is uncertain.', describes],
   [
     'The numbers depend on the order: a fix can look small because an earlier one did most of the work.',
     describes,
@@ -669,9 +690,13 @@ const claims: [sentence: string, holds: () => boolean][] = [
   ['The site came with thirteen complete font files.', describes],
   ['Less to download.', () => gained('C4', 'totalBytes')],
   [
-    'The score and the times look a little better, but the gain is within noise.',
+    'The main photo and the Speed Index were better in every run, but the runs differ too much to say by how much.',
+    () => ['lcpMs', 'siMs'].every((m) => change(step('C4', m), 's').startsWith('better in every')),
+  ],
+  [
+    'The score looks a little better too, but that gain is within noise.',
     () =>
-      still('C4', 'score', ...times) &&
+      change(step('C4', 'score'), 'score') === 'within noise' &&
       step('C4', 'score').after > step('C4', 'score').before &&
       times.every((m) => step('C4', m).after < step('C4', m).before),
   ],
@@ -689,6 +714,10 @@ const claims: [sentence: string, holds: () => boolean][] = [
   ['It is here because a slow analytics server could otherwise hold up the whole page.', describes],
   // C7
   ['It didn’t move the score.', () => still('C7', 'score')],
+  [
+    'The main photo came a little sooner in every run, but by how much is uncertain.',
+    () => change(step('C7', 'lcpMs'), 's').startsWith('better in every'),
+  ],
   ['There is a little less to download.', () => gained('C7', 'totalBytes')],
   // C8
   [

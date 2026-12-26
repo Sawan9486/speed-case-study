@@ -74,8 +74,12 @@ export default function MethodPage() {
                 'A change smaller than the gap between the fastest and the slowest run, before or after, whichever gap is larger',
               ],
               [
+                'Better in every run, size uncertain',
+                'The change is within noise by the rule above, but the worst run after is still better than the best run before. The direction is clear, the size is not. The same rule holds for every metric, and for worse. This label was added after the results were in. The rule for calling something faster or smaller did not change.',
+              ],
+              [
                 'Hardly changed',
-                `Taps and blocking time that differ by less than ${noticeable.value} ${noticeable.unit}. Nobody notices that, so it is not called faster. The same goes for any change that rounds to zero.`,
+                `Taps and blocking time that differ by less than ${noticeable.value} ${noticeable.unit}. Nobody notices that, so it is not called faster. The same goes for any change that rounds to zero. This comes before the label above.`,
               ],
               [
                 'Scripted taps',

@@ -92,7 +92,7 @@ Section headings are sentence case. Small caps only for labels, never for sectio
 | Measured value | default, improved, regressed, within-noise | Big number + unit + small-caps label; improved shows green value and "−7.9 s" delta with a down arrow |
 | Before/after pair | default | Before value muted with a thin strike-free rule, arrow, after value in ink or green |
 | Metric table | default, row hover, sorted column | Columns: metric, gloss, before, after, change; improved change cell uses `--improve-tint` |
-| Delta badge | improved, regressed, noise | Text plus arrow icon, never colour alone |
+| Delta badge | improved, regressed, better or worse with the size uncertain (ink or red, no amount), noise, hardly changed | Text plus arrow icon, never colour alone |
 | Filmstrip | loading (frame-shaped skeletons), loaded, error ("Frames could not load. The raw report is here.") | Two rows, ruler in seconds, LCP marker as a vertical ink line with label |
 | Step-down chart | default | Horizontal bars in inline SVG, one per commit, name and value written beside each bar. Slow store ink, last fix green, the rest grey. No hover or focus state, because every value is already visible |
 | Fix section | default, deep-linked (`:target` gets a 2px left rule in green) | Layout of an engineering change notice: change number, "was / is", reason, diff excerpt, commit link, measured change |

@@ -4,6 +4,17 @@ One small online shop, built slow in the ways real shops are slow, then fixed on
 
 > **Honest note.** The slow store was built slow on purpose to show common problems. It is not a client site, and Rowe & Lind is a fictional shop. There are no artificial delays anywhere.
 
+**Live**
+
+- Report: <https://rowe-lind-report.vercel.app>
+- Slow store: <https://rowe-lind-before.vercel.app>
+- Fast store: <https://rowe-lind-after.vercel.app>
+- Simulated scripts: <https://rowe-lind-scripts.vercel.app>
+
+The live stores won't give exactly the numbers below, which come from a test on one computer. One known difference: Vercel lets browsers keep the scripts and the stylesheet that Next.js builds for the slow store, and in the test the slow store let them keep nothing.
+
+For comparison, one Lighthouse run each against the live sites on 26 December 2026. These are single runs and not part of the study: slow store 48 (LCP 26.9 s), fast store 98 (LCP 2.4 s), report 100.
+
 ## The problem
 
 Many small shops are slow for the same few reasons: photos far larger than the screen, too many font files, other companies' scripts that hold up the page, a library loaded everywhere for one feature, pages put together in the browser, no room kept for photos, no caching. A red score doesn't tell the owner which of them matters.

@@ -28,14 +28,16 @@ import { summarySchema } from '../../../measure/schema';
 import { contrastRatio } from '@/lib/contrast';
 import { formatMetric } from '@/lib/format';
 import { palette, textPairs } from '@/lib/palette';
+import { withRuns } from '@/lib/results';
 import { colourTokens } from '@/lib/tokens';
 
-const sampleSummary = summarySchema.parse(sampleResults);
+const sampleSummary = withRuns(summarySchema.parse(sampleResults));
 const delta = (before: number, after: number, withinNoise = false) => ({
   before,
   after,
   delta: after - before,
   withinNoise,
+  apart: false,
 });
 
 export const metadata: Metadata = {
@@ -466,6 +468,9 @@ export default function StyleguidePage() {
           </State>
           <State label="Within noise">
             <DeltaBadge {...s.noise} />
+          </State>
+          <State label="No run overlaps, size uncertain">
+            <DeltaBadge {...s.noise} apart />
           </State>
         </div>
       </Section>

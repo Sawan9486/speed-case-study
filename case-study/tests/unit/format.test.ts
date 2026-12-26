@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { directionWord, formatMetric, outcome, signed } from '@/lib/format';
-import { range } from '@/lib/metrics';
+import { apart, range } from '@/lib/metrics';
 
 describe('formatMetric', () => {
   it('writes times in seconds with one decimal', () => {
@@ -53,6 +53,19 @@ describe('outcome', () => {
     expect(outcome(0.0004, 0, 0, 'cls')).toBe('slight');
   });
 
+  it('gives no size when no run overlaps but the runs differ more than the change', () => {
+    expect(outcome(0.32, 0, 0.53, 'cls', true)).toBe('better');
+    expect(outcome(0.32, 0, 0.53, 'cls', false)).toBe('noise');
+    expect(outcome(4950, 4430, 700, 'seconds', true)).toBe('better');
+    expect(outcome(4430, 4950, 700, 'seconds', true)).toBe('worse');
+    expect(outcome(0.6, 0.8, 0.3, 'score', true)).toBe('better');
+    expect(outcome(9600, 1700, 300, 'seconds', true)).toBe('improved');
+  });
+
+  it('still calls a change that nobody notices hardly changed', () => {
+    expect(outcome(45, 41, 5, 'millis', true)).toBe('slight');
+  });
+
   it('reports no change when nothing moved', () => {
     expect(outcome(5, 5, 0, 'count')).toBe('none');
   });
@@ -78,5 +91,16 @@ describe('range', () => {
 
   it('says nothing when all runs read the same', () => {
     expect(range(runs(1802, 1804), 'seconds')).toBe('');
+  });
+});
+
+describe('apart', () => {
+  const runs = (min: number, max: number) => ({ median: min, min, max, runs: [min, max] });
+
+  it('is true only when no run overlaps or touches', () => {
+    expect(apart(runs(0.32, 0.85), runs(0, 0))).toBe(true);
+    expect(apart(runs(1, 2), runs(3, 4))).toBe(true);
+    expect(apart(runs(1, 3), runs(2, 4))).toBe(false);
+    expect(apart(runs(1, 2), runs(2, 3))).toBe(false);
   });
 });

@@ -1,10 +1,10 @@
-import type { Summary } from '../../measure/schema';
 import { fixes } from '@/content/fixes';
 import { compare } from '@/lib/metrics';
+import type { Step } from '@/lib/results';
 import { DeltaBadge } from './DeltaBadge';
 
 /** Every commit in order, with what it did to the score and to the main photo. */
-export function FixLog({ steps }: { steps: Summary['steps'] }) {
+export function FixLog({ steps }: { steps: Step[] }) {
   return (
     <table className="w-full border-collapse">
       <caption className="pb-3 text-left text-sm text-ink-muted">

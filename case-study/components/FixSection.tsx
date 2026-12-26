@@ -1,27 +1,27 @@
-import type { Summary } from '../../measure/schema';
 import type { Fix } from '@/content/fixes';
 import { env } from '@/lib/env';
 import { formatMetric, outcome } from '@/lib/format';
 import { compare, fixRows, metrics } from '@/lib/metrics';
+import type { Step } from '@/lib/results';
 import { CodeExcerpt } from './CodeExcerpt';
 import { DeltaBadge } from './DeltaBadge';
 import { Icon } from './Icon';
 import { TextLink } from './TextLink';
 
-type Step = Summary['steps'][number];
+const still = new Set(['none', 'noise', 'slight']);
 
-/** Splits the metrics into those that moved more than the runs differ, and the rest. */
+/** Splits the metrics into those that clearly moved one way, and the rest. */
 export function moved(changes: Step['changes']) {
   const all = fixRows.flatMap((name) => {
     const metric = metrics[name];
     const change = changes[name];
     if (!metric || !change) return [];
     const c = compare(change);
-    return [{ metric, c, result: outcome(c.before, c.after, c.spread, metric.kind) }];
+    return [{ metric, c, result: outcome(c.before, c.after, c.spread, metric.kind, c.apart) }];
   });
   return {
-    clear: all.filter((m) => m.result === 'improved' || m.result === 'regressed'),
-    rest: all.filter((m) => m.result !== 'improved' && m.result !== 'regressed'),
+    clear: all.filter((m) => !still.has(m.result)),
+    rest: all.filter((m) => still.has(m.result)),
   };
 }
 

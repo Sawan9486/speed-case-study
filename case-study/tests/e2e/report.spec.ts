@@ -51,6 +51,15 @@ test('a line of the fix log leads to its fix', async ({ page }) => {
   await expect(page.locator('#C6')).toBeInViewport();
 });
 
+test('the site has an icon', async ({ page, request }) => {
+  await page.goto('/');
+  const icons = page.locator('link[rel="icon"]');
+  expect(await icons.count()).toBeGreaterThan(0);
+  for (const href of ['/favicon.ico', await icons.last().getAttribute('href')]) {
+    expect((await request.get(href ?? '')).status()).toBe(200);
+  }
+});
+
 test('both shops and the code are linked', async ({ page }) => {
   await page.goto('/');
   for (const name of [/Open the slow version/, /Open the fast version/, /^Code on GitHub/]) {

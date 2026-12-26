@@ -11,6 +11,6 @@ export const limits = [
   'The computer is fast, and even slowed down its processor is quicker than that of many phones. Scripts and taps can take longer on a real phone, in both stores.',
   'Lighthouse loads the page at full speed and then calculates how long a phone on a slow connection would have taken. That is an estimate, and it can miss a page jumping about, which mostly happens on slow connections.',
   'The numbers of one fix depend on the order. A later fix can look small because an earlier one already did most of the work, or because it only helps once something else is out of the way.',
-  'The tests run against a local server that sends the same cache headers as the live site. The live site is on Vercel, whose servers add their own caching and distance.',
+  'The tests ran against a local server. The live shops are on Vercel, whose servers add their own caching and distance, so they won’t give exactly these numbers. One known difference: Vercel lets browsers keep the scripts and the stylesheet that Next.js builds for the slow shop, and in the test the slow shop let them keep nothing.',
   'Interaction to Next Paint is a measure from real visitors. Ours comes from three scripted taps with the processor slowed down.',
 ];

@@ -99,7 +99,7 @@ export const fixes: Fix[] = [
       'Text shows straight away in a font the visitor already has, scaled to take the same room',
     ],
     effect:
-      'Less to download. The score and the times look a little better, but the gain is within noise.',
+      'Less to download. The main photo and the Speed Index were better in every run, but the runs differ too much to say by how much. The score looks a little better too, but that gain is within noise.',
     excerpt: {
       file: 'store/styles/base.css',
       lines: [
@@ -174,7 +174,7 @@ export const fixes: Fix[] = [
       'The trade-off: the first opening takes a moment longer',
     ],
     effect:
-      'It didn’t move the score. There is a little less to download. It is here because visitors who never chat shouldn’t have to load a chat.',
+      'It didn’t move the score. The main photo came a little sooner in every run, but by how much is uncertain. There is a little less to download. It is here because visitors who never chat shouldn’t have to load a chat.',
     excerpt: {
       file: 'store/app/layout.tsx',
       lines: [

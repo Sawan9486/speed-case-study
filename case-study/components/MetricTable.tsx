@@ -1,6 +1,6 @@
-import type { Metric, SummaryMetric, Summary } from '../../measure/schema';
+import type { Metric, SummaryMetric } from '../../measure/schema';
 import { formatMetric, outcome, type MetricKind } from '@/lib/format';
-import { compare, metrics, range, rating } from '@/lib/metrics';
+import { compare, metrics, range, rating, type Changes } from '@/lib/metrics';
 import { DeltaBadge } from './DeltaBadge';
 
 const cell = 'rule-b px-3 py-2 align-baseline';
@@ -45,7 +45,7 @@ export function MetricTable({
 }: {
   caption: string;
   rows: SummaryMetric[];
-  changes: Summary['overall'];
+  changes: Changes;
   /** All runs of both versions, to show how far they lie apart. */
   runs?: Record<'before' | 'after', Partial<Record<SummaryMetric, Metric>>>;
 }) {
@@ -74,7 +74,7 @@ export function MetricTable({
           const d = changes[name];
           if (!m || !d) return null;
           const c = compare(d);
-          const better = outcome(c.before, c.after, c.spread, m.kind) === 'improved';
+          const better = outcome(c.before, c.after, c.spread, m.kind, c.apart) === 'improved';
           return (
             <tr key={name} className="hover:bg-sheet">
               <th scope="row" className={`${cell} text-left font-normal`}>
